@@ -7,7 +7,7 @@ from glob import glob
 from datetime import datetime
 from collections import namedtuple
 
-Post = namedtuple('Post', ['title', 'url', 'date', 'description'])
+Post = namedtuple('Post', ['title', 'url', 'date', 'description', 'kind', 'order'])
 
 
 def parse_frontmatter(content):
@@ -93,14 +93,31 @@ def copytree(src, dst):
 
 def generate_index_html(posts):
 	"""Generate index.html content from post metadata"""
-	# Sort posts by date (newest first)
-	sorted_posts = sorted(posts, key=lambda p: p.date, reverse=True)
+	projects = sorted(
+		(post for post in posts if post.kind == 'project'),
+		key=lambda post: (post.order, post.title.lower()),
+	)
+	notes = sorted(
+		(post for post in posts if post.kind == 'note'),
+		key=lambda post: post.date,
+		reverse=True,
+	)
 
-	# Build HTML list items
-	items = []
-	for post in sorted_posts:
+	project_items = []
+	for post in projects:
+		project_items.append(
+			f'''                <li>
+                    <a class="item-link" href="/{post.url}">
+                        <span class="title">{post.title}</span>
+                        <span class="description">{post.description}</span>
+                    </a>
+                </li>'''
+		)
+
+	note_items = []
+	for post in notes:
 		date_str = post.date.strftime('%Y‑%m')
-		items.append(
+		note_items.append(
 			f'''                <li>
                     <a class="item-link" href="/{post.url}">
                         <span class="date">{date_str}</span>
@@ -123,10 +140,29 @@ def generate_index_html(posts):
                 </p>
             </section>
 
-            <!-- LIST -->
-            <ul class="item-list">
-{chr(10).join(items)}
-            </ul>
+            <section class="home-section" aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Projects</h2>
+                <p class="section-description">Things I've built for fun outside of work.</p>
+                <ul class="item-list project-list">
+{chr(10).join(project_items)}
+                </ul>
+            </section>
+
+            <section class="home-section" aria-labelledby="notes-heading">
+                <h2 id="notes-heading">Notes</h2>
+                <p class="section-description">Ideas I've explored and things I wanted to understand better.</p>
+                <ul class="item-list note-list">
+{chr(10).join(note_items)}
+                </ul>
+            </section>
+
+            <div class="home-links">
+                <a class="github-link" href="https://github.com/lazydancer" rel="me" aria-label="James Pucula on GitHub">
+                    <svg aria-hidden="true" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                </a>
+            </div>
         </div>'''
 
 
@@ -173,6 +209,17 @@ def main(incl_drafts=False):
 		title = metadata.get('title', url.replace('-', ' ').title())
 		date_str = metadata.get('date', datetime.now().strftime('%Y-%m-%d'))
 		description = metadata.get('description', extract_description(body))
+		kind = metadata.get('type', 'note').lower()
+		if kind not in ('project', 'note'):
+			print(f"Warning: Invalid type for {url}, treating it as a note", file=sys.stderr)
+			kind = 'note'
+
+		order = sys.maxsize
+		if kind == 'project':
+			try:
+				order = int(metadata['order'])
+			except (KeyError, ValueError):
+				print(f"Warning: Invalid or missing project order for {url}, placing it last", file=sys.stderr)
 
 		# Parse date
 		try:
@@ -184,7 +231,7 @@ def main(incl_drafts=False):
 				print(f"Warning: Invalid date format for {url}, using current date", file=sys.stderr)
 				date = datetime.now()
 
-		posts.append(Post(title, url, date, description))
+		posts.append(Post(title, url, date, description, kind, order))
 		write_post(title, url, body)
 
 	# Copy static assets

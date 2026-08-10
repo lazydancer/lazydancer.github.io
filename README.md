@@ -56,6 +56,8 @@ Posts can include optional YAML frontmatter for metadata:
 title: My Post Title
 date: 2025-02-01
 description: A brief description of the post
+type: project
+order: 1
 ---
 
 <h1>My Post Title</h1>
@@ -67,6 +69,8 @@ description: A brief description of the post
 - `title` - Post title (defaults to directory name with title case)
 - `date` - Publication date in `YYYY-MM-DD` or `YYYY-MM` format (defaults to current date)
 - `description` - Short description (defaults to extracted first paragraph)
+- `type` - Homepage section: `project` or `note` (defaults to `note`)
+- `order` - Manual homepage position for projects; lower numbers appear first
 
 ### Without Frontmatter
 
@@ -106,7 +110,7 @@ Example:
 </html>
 ```
 
-The homepage is auto-generated with a list of all posts sorted by date (newest first).
+The homepage is split into two understated sections. Projects use their explicit `order` and do not display dates. Notes display dates and are sorted newest first.
 
 ## Build Process
 
@@ -115,7 +119,7 @@ The homepage is auto-generated with a list of all posts sorted by date (newest f
 3. Parses frontmatter from each post
 4. Wraps each post with `template.html`
 5. Copies static assets (favicon.ico, CNAME, style.css)
-6. Auto-generates index.html with sorted post list
+6. Auto-generates `index.html` with manually ordered projects and reverse-chronological notes
 
 ## Error Handling
 
@@ -143,6 +147,7 @@ Warnings are printed to stderr, critical errors exit with status 1.
    title: My New Post
    date: 2025-10-01
    description: This is my new post about something cool
+   type: note
    ---
 
    <h1>My New Post</h1>

@@ -185,6 +185,48 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
     font-size: 0.9rem;
 }
 
+.home-section + .home-section {
+    margin-top: 3rem;
+}
+
+.home-section h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.home-links {
+    margin-top: 3rem;
+}
+
+.github-link {
+    display: inline-flex;
+    color: var(--color-text);
+}
+
+.github-link svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    transition: transform 0.18s ease;
+}
+
+.github-link:hover svg,
+.github-link:focus-visible svg {
+    transform: scale(1.08);
+}
+
+.github-link:focus-visible {
+    outline: 2px solid var(--color-link-hover);
+    outline-offset: 4px;
+}
+
+.section-description {
+    margin: -0.3rem 0 1rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
 .item-list {
     list-style: none;
     padding: 0;
@@ -206,6 +248,10 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
     text-decoration: none;
     color: inherit;
     white-space: nowrap;
+}
+
+.project-list .item-link {
+    grid-template-columns: 28ch 1fr;
 }
 
 .item-list .item-link:hover .title,
@@ -249,6 +295,9 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
     .item-list .description {
         display: none;
     }
+    .project-list .item-link {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,8 +305,14 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
         transition: none;
     }
 
+    .github-link svg {
+        transition: none;
+    }
+
     .item-list .item-link:hover .title,
-    .item-list .item-link:focus-visible .title {
+    .item-list .item-link:focus-visible .title,
+    .github-link:hover svg,
+    .github-link:focus-visible svg {
         transform: none;
     }
 }
