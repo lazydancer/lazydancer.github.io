@@ -4,33 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Altitude</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
@@ -44,50 +30,16 @@
     </a>
 </div>
 
-<p>Altitude is a time-budgeting app making you more productive.</p>
+<p>Altitude is a time-budgeting app designed to make you more productive.</p>
 
-<p>In this project I used React, Redux and Electron. After starting this project in Angular, I changed my path to React. I found Angular to be too rigid and I got to a point where I couldn't add anything except the simplest actions. I tried Redux; I would recommend not using it to start a new project. It adds more complexity while not offsetting the benefits.</p>
+<p>In this project, I used React, Redux, and Electron. After starting in Angular, I switched to React. I found Angular too rigid and reached a point where I could not add anything beyond the simplest actions. I also tried Redux, but would not recommend starting a new project with it: the benefits did not offset the added complexity.</p>
 
-<img src='altitude.png' width="100%" style="margin-top:18px"/>
+<img src='altitude.png' width="100%" style="margin-top:18px" alt="Altitude time-budgeting interface"/>
 
-<p>Electron was an interesting test and I would use it in the future. It is great to have the same environment across all operating systems and to write in HTML, CSS and JavaScript.</p>
+<p>Electron was an interesting experiment, and I would use it again. It is useful to have the same environment across operating systems while writing in HTML, CSS, and JavaScript.</p>
 
 
-<img src='work.png' width="100%"/>
+<img src='work.png' width="100%" alt="Altitude activity-tracking view"/>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

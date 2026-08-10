@@ -1,7 +1,7 @@
 ---
 title: idk
 date: 2023-09-01
-description: Minecraft inventory bot (deposit & withdraw)
+description: Minecraft inventory bot for deposits and withdrawals
 ---
 
 <h1 id="title">idk: Automating Storage in Minecraft with Bots, Shulkers, and a Web UI</h1>
@@ -50,7 +50,7 @@ description: Minecraft inventory bot (deposit & withdraw)
     if (current.key === target.key) return reconstructPath(current);
 
     for (const neighbor of neighbors(current)) {
-      if (!visited.has(neighbor.key) && !neighbor.isBlocked) {
+      if (!visited.has(neighbor.key) &amp;&amp; !neighbor.isBlocked) {
         neighbor.prev = current;
         visited.add(neighbor.key);
         queue.push(neighbor);
@@ -63,9 +63,9 @@ description: Minecraft inventory bot (deposit & withdraw)
 
 <h2>Keeping track of every stack</h2>
 <p>
-    A SQLite database sits behind the web API. Each row stores the item id, item
+    A SQLite database sits behind the web API. Each row stores the item ID, item
     count, the chest coordinate, and whether that slot contains a shulker box. On
-    deposit the bot updates the record; on withdrawal the web UI shows the new
+    deposit, the bot updates the record; on withdrawal, the web UI shows the new
     count via server-sent events. Nothing beats seeing the numbers tick down while
     the bot jogs back with your netherite scraps.
 </p>
@@ -107,7 +107,7 @@ description: Minecraft inventory bot (deposit & withdraw)
 <p>
     TypeScript powers the bot service and Svelte drives the dashboard because I
     wanted type safety on both sides and a lightweight UI. Mineflayer handles the
-    Minecraft protocol, Express exposes the API, and a small websocket layer
+    Minecraft protocol, Express exposes the API, and a small WebSocket layer
     streams status updates to whoever requested the items. Building it forced me
     to learn far more about synchronising game state, dealing with tick timing,
     and shipping real tooling for a sandbox game.
@@ -115,7 +115,7 @@ description: Minecraft inventory bot (deposit & withdraw)
 
 <h2>What I would still tweak</h2>
 <p>
-    Speed is the obvious next knob to turn--either by caching more routes or by
+    Speed is the obvious next knob to turn—either by caching more routes or by
     dedicating a second bot to run parallel jobs. Bulk exports for building
     projects and a smarter sorter for mixed shulkers are also on the list. Even
     without them, idk has turned storage duty into something I look forward to

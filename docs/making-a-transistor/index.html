@@ -4,39 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Making a Transistor</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
 <h1 id="title">Making a Transistor</h1>
 
-<p>I recently finished the book CODE - a book on how to build a computer from scratch. The book was awesome and I wanted to learn more about how a physical computer was built.</p>
+<p>I recently finished <em>Code</em>, a book about how to build a computer from first principles. The book was excellent, and I wanted to learn more about how a physical computer is built.</p>
 
 <p><em>Disclaimer:</em> These are personal learning notes meant to build intuition, not a fabrication recipe.</p>
 
@@ -67,19 +53,17 @@
 
 <p>Silicon is a semiconductor, which means it can act like a conductor or an insulator depending on how we treat it. That tunability lets us control how easily electrons leave their atoms or how eagerly nearby atoms accept them.</p>
 
-<p>The energy difference between “it wants to hold the electron” and “it happily lets it go” is the <strong>band gap</strong>. Metals have almost no gap, so electrons flow easily. Insulators have a large gap and strongly resist current. Semiconductors land in the middle, which is perfect for building switches.</p>
+<p>The <strong>band gap</strong> is the energy difference between a material's valence band and conduction band. Conductors have overlapping bands or no effective gap, so electrons can move easily. Insulators have a large gap and strongly resist current. Semiconductors have a smaller gap that lets us control their conductivity, which makes them useful for building switches.</p>
 
 <p>The diagram below shows where silicon sits on that spectrum.</p>
 
 <img src="351px-Band_filling_diagram.svg.png" alt="Band gap comparison between conductors, semiconductors, and insulators" />
 
-<p>
-<span style="font-size: 10px"> https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Band_filling_diagram.svg</span>
-</p>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:Band_filling_diagram.svg">Band-filling diagram</a> by Nanite, CC0.</small></p>
 
 <h3>Building a PN Junction</h3>
 
-<p>You can shift the band gap in useful ways by <em>doping</em> silicon—mixing in a tiny amount of other atoms.</p>
+<p>You can change the concentration of mobile charge carriers by <em>doping</em> silicon—adding a tiny amount of other atoms. Doping introduces energy levels within the existing band structure rather than substantially changing silicon's band gap.</p>
 
 <ul>
   <li>Adding boron creates <strong>p-type</strong> silicon (holes ready to accept electrons).</li>
@@ -87,13 +71,13 @@
 </ul>
 
 <img src="Silicon_doping_-_Type_P_and_N.svg" alt="Silicon doping P and N" />
-<p><span style="font-size: 10px">Silicon doping diagram: https://commons.wikimedia.org/wiki/File:Silicon_doping_-_Type_P_and_N.svg</span></p>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:Silicon_doping_-_Type_P_and_N.svg">Silicon-doping diagram</a> by VectorVoyager, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></p>
 
-<p>Now place a block of p-type silicon against a block of n-type silicon. Where they meet, electrons drift from the n-side toward the p-side because the n-side holds them more loosely. As those electrons move, the region near the junction on the n-side becomes positively charged, while the p-side gains extra electrons and becomes negatively charged.</p>
+<p>Now place p-type silicon against n-type silicon. Where they meet, electrons diffuse from the n-side into the p-side and recombine with holes. This leaves fixed, positively charged donor ions on the n-side and negatively charged acceptor ions on the p-side, forming a region depleted of mobile carriers.</p>
 
 <p>
 <svg viewBox="0 0 420 350" width="100%">
-  <rect width="200px" height="140px" y="40px" fill="#1070CA" /> 
+  <rect width="200px" height="140px" y="40px" fill="#1070CA" />
   <rect width="200px" height="140px" x="220px" y="40px"  fill="#F7D154" />
   <rect width="200px" height="140px" x="10px" y="200px" fill="#1070CA" />
   <rect width="200px" height="140px" x="210px" y="200px" fill="#F7D154" />
@@ -101,19 +85,14 @@
   <rect width="20px" height="140px" x="210px" y="200px" fill="white" opacity="0.5" />
 </svg>
 </p>
-<!--
-<p><img src="https://www.electronics-tutorials.ws/diode/diode4a.gif" />
--->
-
-
 <p>This charge separation creates an electric field across the junction. The field pushes back on any additional carriers that try to diffuse, so the movement of electrons settles into an equilibrium at a certain distance.</p>
 
 <p>Because the field is produced by displaced charge, you can also view it as a built-in electrical potential (voltage) inside the material.</p>
 
 <p>
-<img margin-top="20px" width="100%" src="pn-junction.png" alt="Energy band diagram of a PN junction at equilibrium" />
+<img style="margin-top: 20px; width: 100%" src="pn-junction.png" alt="Energy band diagram of a PN junction at equilibrium" />
 </p>
-<span style="font-size:10pt">https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Pn-junction-equilibrium-graphs.png</span>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:Pn-junction-equilibrium-graphs.png">PN-junction equilibrium diagram</a> by TheNoise, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></p>
 
 <hr />
 
@@ -121,7 +100,7 @@
 
 <p>What happens if we try to put electricity through the junction?</p>
 
-<p>First, focus on voltage. When you put a positive voltage on the p-type side (forward bias) it pulls electrons back toward the junction and pushes holes in the opposite direction. The depletion region becomes thinner, the built-in potential drops, and current can flow.</p>
+<p>First, focus on voltage. Under forward bias, the p-type side is connected to the positive terminal and the n-type side to the negative terminal. Holes and electrons are pushed toward the junction, narrowing the depletion region and lowering the potential barrier so current can flow.</p>
 
 <p>Flip the polarity so the p-type side is negative (reverse bias) and the electric field grows. The depletion region widens, the potential barrier increases, and charge carriers have a much harder time crossing.</p>
 
@@ -144,8 +123,8 @@
 
 <input type="range" min="-5" max="5" value="0" step="0.1" class="slider" id="myRange" aria-label="Diode bias voltage">
 <p class="diagram-status">
-  <span id="diode_bias">Forward bias (0.0 V)</span><br>
-  <span id="diode_width">Approx. depletion width: 0 nm</span>
+  <span id="diode_bias">No applied bias (0.0 V)</span><br>
+  <span id="diode_width">Illustrative depletion width: 160 nm</span>
 </p>
 
 <script>
@@ -174,7 +153,7 @@
     const value = parseFloat(slider.value);
     voltageLabel.textContent = `${Math.abs(value).toFixed(1)} V`;
 
-    const biasType = value >= 0 ? 'Forward bias' : 'Reverse bias';
+    const biasType = value > 0 ? 'Forward bias' : value < 0 ? 'Reverse bias' : 'No applied bias';
     biasLabel.textContent = `${biasType} (${value.toFixed(1)} V)`;
 
     const width = clamp(12, 80, 40 - value * 6); // shrink when forward biased
@@ -182,7 +161,7 @@
     diffusionArea.setAttribute('x', (centerX - width / 2).toFixed(1));
 
     const depletionNm = (width * 4).toFixed(0); // simple visual scaling
-    widthLabel.textContent = `Approx. depletion width: ${depletionNm} nm`;
+    widthLabel.textContent = `Illustrative depletion width: ${depletionNm} nm`;
 
     updateBatteryDirection(value);
   };
@@ -192,7 +171,7 @@
 })();
 </script>
 
-<p>When you try to push electrons the “wrong” way, the junction’s electric field pushes back with an equal and opposite potential.</p>
+<p>Under reverse bias, the applied voltage reinforces the junction's built-in field and increases the barrier to carrier flow. A small leakage current still exists, and a sufficiently high reverse voltage causes breakdown.</p>
 
 <hr />
 
@@ -207,7 +186,7 @@
   <rect width="200px" height="140px" x="30px" y="20px" fill="#F7D154" />
   <rect width="200px" height="140px" x="230px" y="20px" fill="#1070CA" />
   <rect width="200px" height="140px" x="430px" y="20px" fill="#F7D154" />
-  <rect id="svgTransistor_diffusionArea" width="40px" height="140px" x="210px" 
+  <rect id="svgTransistor_diffusionArea" width="40px" height="140px" x="210px"
  y="20px" fill="white" opacity="0.5" />
   <rect id="svgTransistor_diffusionArea2" width="40px" height="140px" x="410px"
   y="20px" fill="white" opacity="0.5" />
@@ -281,10 +260,7 @@
 <p>Drive the gate positive relative to the p-type body and the electric field pulls electrons toward the surface. When enough carriers pile up they form a thin inversion layer that behaves like an n-type channel linking the two n+ regions. Remove the voltage and the field collapses, the channel disappears, and the device switches off again.</p>
 
 
-<p>
-
-
-<p>Tie it all together by biasing the drain slightly positive and raising the gate above threshold. The pinch-off point slides toward the drain, the channel settles into saturation, and the device now behaves like a current-controlled current source—a full MOSFET ready to slot into a logic gate or amplifier.</p>
+<p>Tie it all together by biasing the drain positive and raising the gate above threshold. At a sufficiently large drain voltage, the channel pinches off near the drain and the device enters saturation. In that region, it behaves approximately like a voltage-controlled current source—a MOSFET ready to become part of a logic gate or amplifier.</p>
 
 <p>The slider below lets you vary the gate voltage and watch the channel appear.</p>
 
@@ -303,7 +279,7 @@
   <rect width="200px" height="140px" x="430px" y="170px" fill="#F7D154" />
   <rect id="svgMOSFET_diffusionArea" width="200px" height="20px" x="230px"  y="170px" fill="white" opacity="0.5" />
   <rect id="svgMOSFET_diffusionArea2" width="200px" height="100px" x="230px"  y="170px" fill="white" opacity="0.5" />
-  
+
 </svg>
 </p>
 
@@ -355,14 +331,14 @@
 
 <p>The starting material is quartz rock, a naturally occurring form of silicon dioxide.</p>
 
-<p>Silicon makes up roughly 28% of the Earth’s crust by mass—the second most abundant element after oxygen. In practice fabs favour quartzite, a very pure sandstone that has been baked and compressed until most of the impurities are driven out.</p>
+<p>Silicon makes up roughly 28% of the Earth's crust by mass, making it the second most abundant element after oxygen. In practice, producers select high-purity quartz or quartzite with very low concentrations of contaminating elements.</p>
 
-<p>Quartzite begins life as ordinary sand. Over geological time the layers are buried, heated, and welded into a dense rock with fewer contaminants, which makes the later purification steps a lot easier.</p>
+<p>Quartzite forms when quartz-rich sandstone is buried, heated, and recrystallized into dense rock. Semiconductor production begins with deposits selected for their unusually low impurity levels, which makes later purification easier.</p>
 
 <p>
 <img src="Quartzite.jpg" style="max-width: 480px; width: 100%" alt="Quartzite rock" />
 </p>
-<span style="font-size:12px">https://commons.wikimedia.org/wiki/File:Quartzite_Solli%C3%A8res.jpg</span>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:Quartzite_Solli%C3%A8res.jpg">Quartzite photograph</a> by Gabriel Haute Maurienne, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></p>
 
 
 <h3>Metallurgical Silicon</h3>
@@ -379,7 +355,7 @@
 
 <p><a href="https://en.wikipedia.org/wiki/Silicon#Metallurgical_grade">More on metallurgical-grade silicon</a></p>
 
-<h3>Ultra Pure Silicon (poly-silicon)</h3>
+<h3>Ultra-Pure Silicon (Polysilicon)</h3>
 
 <p>To drive the purity even higher, the metallurgical silicon is converted into volatile chemicals, purified, and then reduced back into solid silicon.</p>
 
@@ -397,13 +373,13 @@
 
 <p>Both routes produce shiny polysilicon rods that are vastly purer than the furnace output.</p>
 
-<h3>Single Crystal Silicon (mono-silicon)</h3>
+<h3>Single-Crystal Silicon (Monosilicon)</h3>
 
 <p>The polysilicon still contains many small crystals. The Czochralski process melts that material, dips in a tiny seed crystal, and slowly lifts and rotates it to grow a single large ingot.</p>
 
-<img src="Schematic_of_allotropic_forms_of_silcon.svg.png" height="400px" alt="Diagram of polycrystalline and single-crystal silicon" />    
+<img src="Schematic_of_allotropic_forms_of_silcon.svg.png" height="400px" alt="Diagram of polycrystalline and single-crystal silicon" />
 
-<span style="font-size:12px">https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Schematic_of_allotropic_forms_of_silcon.svg/800px-Schematic_of_allotropic_forms_of_silcon.svg.png</span>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:Schematic_of_allotropic_forms_of_silcon.svg">Silicon-structure diagram</a> by Cdang, Sbyrnes321, and Rfassbind, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></p>
 
 <p>As the ingot grows, the crystal structure rejects many of the remaining impurities. Some facilities run additional zone-refining passes that sweep heaters along the ingot to push contamination to one end for removal.</p>
 
@@ -413,7 +389,7 @@
 
 <img src="1024px-Siliziumwafer.JPG" style="max-width:420px; width:100%;" alt="Stack of polished silicon wafers" />
 
-<span style="font-size:12px"> https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Siliziumwafer.JPG/1024px-Siliziumwafer.JPG</span>
+<p><small><a href="https://commons.wikimedia.org/wiki/File:Siliziumwafer.JPG">Silicon-wafer photograph</a> by Hebbe, public domain.</small></p>
 
 <h3>Fabrication Walkthrough</h3>
 
@@ -439,7 +415,7 @@
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 <text x="260" y="110">Side View</text>
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#1070CA"/>
 <text x="260" y="284">Top View</text>
 <rect x="399.5" y="100.5" width="160" height="200"
@@ -456,13 +432,13 @@
 <h2>Oxide Grown</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 <rect x="20" y="65.5" width="200" height="20" fill="#C7CED4" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 
@@ -490,14 +466,14 @@
 <h2>Photoresist Coated</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 <rect x="20" y="65.5" width="200" height="20" fill="#C7CED4" />
 <rect x="20" y="45.5" width="200" height="20" fill="#47B881" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 
@@ -527,7 +503,7 @@
 <h2>Photoresist Developed</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 <rect x="20" y="65.5" width="200" height="20" fill="#C7CED4" />
@@ -536,7 +512,7 @@
 <rect x="180" y="45.5" width="40" height="20" fill="#47B881" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <rect x="60" y="260.5" width="40" height="40" fill="#C7CED4" />
@@ -564,14 +540,14 @@
 <text x="440" y="246">Photoresist</text>
 
 </svg>
-<p class="slide-caption">After exposure the developer washes away the exposed resist, leaving oxide windows where dopants will eventually land.</p>
+<p class="slide-caption">After exposure, the developer washes away the exposed positive resist, leaving oxide windows where dopants will eventually be introduced.</p>
 </div>
 
 <div class="slide">
 <h2>Oxide Etched</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -585,7 +561,7 @@
 <rect x="180" y="45.5" width="40" height="20" fill="#47B881" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <rect x="60" y="260.5" width="40" height="40" fill="#1070CA" />
@@ -619,7 +595,7 @@
 <h2>Photoresist Removed</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -629,7 +605,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 <rect x="60" y="260.5" width="40" height="40" fill="#1070CA" />
@@ -662,7 +638,7 @@
 <h2>Phosphorus Diffused</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -676,7 +652,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 <rect x="60" y="260.5" width="40" height="40" fill="#F7D154" />
@@ -710,7 +686,7 @@
 <h2>Oxide Grown</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -725,7 +701,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 <!-- Legend  -->
@@ -757,7 +733,7 @@
 <h2>PR Applied</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -774,7 +750,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <!-- Legend  -->
@@ -806,7 +782,7 @@
 <h2>Photoresist Developed</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -823,7 +799,7 @@
 <rect x="135" y="85.5" width="50" height="10" fill="#F7D154" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <rect x="100" y="260.5" width="40" height="40" fill="#C7CED4" />
@@ -850,14 +826,14 @@
 <text x="440" y="246">Photoresist</text>
 
 </svg>
-<p class="slide-caption">After development, only the window above the channel remains open—that’s where the polysilicon gate will later make contact.</p>
+<p class="slide-caption">After development, only the window above the channel remains open; this is where the thin gate oxide and gate electrode will later be formed.</p>
 </div>
 
 <div class="slide">
 <h2>Oxide Etched</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -876,7 +852,7 @@
 <rect x="135" y="85.5" width="50" height="10" fill="#F7D154" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <rect x="100" y="260.5" width="40" height="40" fill="#1070CA" />
@@ -906,14 +882,14 @@
 <text x="440" y="246">Photoresist</text>
 
 </svg>
-<p class="slide-caption">Etch away the thin oxide in that central opening so the future gate material can couple directly to the silicon channel.</p>
+<p class="slide-caption">Etch the oxide in the central opening to prepare a clean channel surface on which a thin, high-quality gate oxide can be grown.</p>
 </div>
 
 <div class="slide">
 <h2>PR Stripped</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -929,7 +905,7 @@
 <rect x="135" y="85.5" width="50" height="10" fill="#F7D154" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 <rect x="100" y="260.5" width="40" height="40" fill="#1070CA" />
@@ -966,7 +942,7 @@
 <h2>Gate Oxide Grown</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -985,7 +961,7 @@
 <rect x="135" y="85.5" width="50" height="10" fill="#F7D154" />
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 
@@ -1018,7 +994,7 @@
 <h2>Photoresist Added</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1041,7 +1017,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 
@@ -1067,14 +1043,14 @@
 <text x="440" y="246">Photoresist</text>
 
 </svg>
-<p class="slide-caption">Coat the wafer with photoresist again to prepare for the small contact cuts that will connect metal to the source, drain, and body.</p>
+<p class="slide-caption">Coat the wafer with photoresist again to prepare the contact cuts that will connect metal to the source and drain.</p>
 </div>
 
 <div class="slide">
 <h2>Photoresist Developed</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1100,7 +1076,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <rect x="80" y="275.5" width="10" height="10" fill="#C7CED4" />
@@ -1137,7 +1113,7 @@
 <h2>Oxide Etched</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1167,7 +1143,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 <rect x="80" y="275.5" width="10" height="10" fill="#F7D154" />
@@ -1204,7 +1180,7 @@
 <h2>Photoresist Removed</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1229,7 +1205,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
 <rect x="80" y="275.5" width="10" height="10" fill="#F7D154" />
@@ -1266,7 +1242,7 @@
 <h2>Aluminium Film Deposited</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1296,7 +1272,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#66788A"/>
 
 
@@ -1324,16 +1300,16 @@
 <text x="440" y="246">Photoresist</text>
 <rect x="410" y="270.5" width="20" height="20"
     fill="#66788A" />
-<text x="440" y="286">Aluminum</text>
+<text x="440" y="286">Aluminium</text>
 </svg>
-<p class="slide-caption">Blanket the wafer with aluminum by evaporation or sputtering so there is metal everywhere the contacts will later be patterned.</p>
+<p class="slide-caption">Blanket the wafer with aluminium by evaporation or sputtering so there is metal everywhere the contacts will later be patterned.</p>
 </div>
 
 <div class="slide">
 <h2>Photoresist Patterned</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1365,7 +1341,7 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#47B881"/>
 
 
@@ -1393,16 +1369,16 @@
 <text x="440" y="246">Photoresist</text>
 <rect x="410" y="270.5" width="20" height="20"
     fill="#66788A" />
-<text x="440" y="286">Aluminum</text>
+<text x="440" y="286">Aluminium</text>
 </svg>
-<p class="slide-caption">Spin-coat photoresist on top of the aluminum so the upcoming mask can carve the wiring pattern.</p>
+<p class="slide-caption">Spin-coat photoresist on top of the aluminium so the upcoming mask can define the wiring pattern.</p>
 </div>
 
 <div class="slide">
 <h2>Photoresist Applied</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1438,10 +1414,10 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#66788A"/>
 
-<rect x="105" y="185.5" width="30" height="200" 
+<rect x="105" y="185.5" width="30" height="200"
     fill="#47B881"/>
 
 <rect x="45" y="270.5" width="50" height="20" fill="#47B881" />
@@ -1477,10 +1453,10 @@
 </div>
 
 <div class="slide">
-<h2>Aluminum Etched</h2>
+<h2>Aluminium Etched</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1516,10 +1492,10 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
-<rect x="105" y="185.5" width="30" height="200" 
+<rect x="105" y="185.5" width="30" height="200"
     fill="#47B881"/>
 
 <rect x="45" y="270.5" width="50" height="20" fill="#47B881" />
@@ -1549,16 +1525,16 @@
 <text x="440" y="246">Photoresist</text>
 <rect x="410" y="270.5" width="20" height="20"
     fill="#66788A" />
-<text x="440" y="286">Aluminum</text>
+<text x="440" y="286">Aluminium</text>
 </svg>
-<p class="slide-caption">Etch the exposed aluminum, leaving behind only the metal protected by resist.</p>
+<p class="slide-caption">Etch the exposed aluminium, leaving behind only the metal protected by resist.</p>
 </div>
 
 <div class="slide">
 <h2>Photoresist Removed</h2>
 <svg width="722" height="451">
 
-<!-- Side View --> 
+<!-- Side View -->
 <rect x="20" y="85.5" width="200" height="40"
     fill="#1070CA"/>
 
@@ -1588,10 +1564,10 @@
 
 
 <!-- Top View -->
-<rect x="20" y="185.5" width="200" height="200" 
+<rect x="20" y="185.5" width="200" height="200"
     fill="#C7CED4"/>
 
-<rect x="105" y="185.5" width="30" height="200" 
+<rect x="105" y="185.5" width="30" height="200"
     fill="#66788A"/>
 
 <rect x="45" y="270.5" width="50" height="20" fill="#66788A" />
@@ -1621,7 +1597,7 @@
 <text x="440" y="246">Photoresist</text>
 <rect x="410" y="270.5" width="20" height="20"
     fill="#66788A" />
-<text x="440" y="286">Aluminum</text>
+<text x="440" y="286">Aluminium</text>
 </svg>
 <p class="slide-caption">Strip the final resist to reveal finished metal contacts and interconnects.</p>
 </div>
@@ -1677,55 +1653,21 @@ showSlide()
 </script>
 
 
-<p>From raw quartz to patterned aluminum, every step above protects or exposes tiny regions so dopants and metals end up exactly where the circuit diagram needs them. Once you have a working MOSFET, millions of identical copies become logic gates, memory cells, and the rest of the computer.</p>
+<p>From raw quartz to patterned aluminium, every step above protects or exposes tiny regions so dopants and metals end up where the circuit diagram needs them. Once you have a working MOSFET, millions or billions of copies can become logic gates, memory cells, and the rest of a computer.</p>
 
 <div id="Resources"></div>
 <h2>Resources</h2>
 <ul>
   <li>Charles Petzold, <em>CODE: The Hidden Language of Computer Hardware and Software</em></li>
-  <li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/Semiconductors/pnjun.html">HyperPhysics – PN Junctions</a></li>
+  <li><a href="https://hyperphysics.phy-astr.gsu.edu/hbase/Solids/pnjun.html">HyperPhysics – PN Junctions</a></li>
   <li><a href="https://en.wikipedia.org/wiki/MOSFET">Wikipedia – MOSFET overview and fabrication steps</a></li>
   <li><a href="https://en.wikipedia.org/wiki/Czochralski_process">Wikipedia – Czochralski process</a></li>
   <li><a href="https://en.wikipedia.org/wiki/Photolithography">Wikipedia – Photolithography</a></li>
-  <li><a href="https://commons.wikimedia.org/wiki/File:Silicon_doping_-_Type_P_and_N.svg">Silicon doping illustration (CC BY-SA)</a></li>
-  <li><a href="https://commons.wikimedia.org/wiki/File:Siliziumwafer.JPG">Silicon wafer photo (CC BY-SA)</a></li>
+  <li><a href="https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information">U.S. Geological Survey – Silicon statistics and information</a></li>
+  <li><a href="https://people.eecs.berkeley.edu/~boser/courses/40/labs/docs/semi_primer.pdf">UC Berkeley – Semiconductor primer</a></li>
 </ul>
 
 <p>Thank you for reading. I enjoyed making this summary and learnt so much.</p>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

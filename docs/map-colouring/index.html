@@ -4,113 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Map Colouring</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
 <h1>Map Colouring</h1>
 
-<p>Map colouring is a puzzle where you assign different colours to different features (in this case counties) on a map with the goal of having no 2 colours share a border. It was first introduced in 1852 to determine the minimum number of colours when trying to colour a map of England. It was postulated that 4 colours were the minimum number of colours to fill a map so that no regions sharing a common border had the same colour.</p>
+<p>Map colouring is a problem in which you assign colours to regions—counties, in this example—so that no two regions sharing a border have the same colour. In 1852, Francis Guthrie asked whether four colours would always be enough to colour a map. The resulting four-colour theorem states that any planar map can be coloured with at most four colours, and some maps do require all four.</p>
 
-<img src="English_ceremonial_counties_1998.svg" style="max-width: 500px;" /> 
+<img src="English_ceremonial_counties_1998.svg" style="max-width: 500px;" alt="Map of English ceremonial counties coloured so adjacent counties differ" />
 
 
-<p>This problem is called the <a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a> and was the first major theorem to be proved using a computer in 1976.</p>
+<p>This result is called the <a href="https://thomas.math.gatech.edu/FC/fourcolor.html">four-colour theorem</a>. Its 1976 proof was the first major theorem proved with extensive computer assistance.</p>
 
-<p>You can represent the map as a graph, with the counties as nodes and the borders as connections. This type of problem can be generalized and used in other problems such as scheduling, register allocation and pattern matching; these are all examples where graph colouring applies.</p>
+<p>You can represent the map as a graph, with counties as vertices and shared borders as edges. Graph colouring also applies to problems such as scheduling, register allocation, and pattern matching.</p>
 
 <h2 id="solving">Solving</h2>
 
-<p>As I go through the Discrete Optimization course, I'm learning new techniques to use and get an understanding of the working space of the problem. Like the other problems in this course, this is an NP problem.</p>
+<p>As I work through a discrete-optimization course, I am learning techniques for understanding a problem's search space. Finding the chromatic number of a general graph is NP-hard, while deciding whether a graph can be coloured with a given number of colours is NP-complete.</p>
 
-<h2 id="brute-force">Brute force</h2>
+<h2 id="brute-force">Brute Force</h2>
 
-<p>I would start by trying every single combination and returning the best solution. Computers are great with numbers and I want to be lazy. But looking at the table above there is no way to complete this in a reasonable time.</p>
+<p>The simplest approach is to try every colour assignment and return the best valid solution. Computers are great with numbers, and I want to be lazy, but the search space grows too quickly to finish in a reasonable time.</p>
 
-<p>Small Example, 20 Nodes, 3 Colours, has 3,486,784,401 possible states or 19^9. <strong>2 seconds to solve</strong>*</p> 
+<p>A small example with 20 vertices and three colours has 3<sup>20</sup> = 3,486,784,401 possible assignments. <strong>About 2 seconds to test them all.</strong>*</p>
 
-<p>Counties of England, 83 Nodes, 4 Colours, has 10^50 possible states<strong>10^36 years to solve</strong>*</p> 
+<p>An example with 83 vertices and four colours has 4<sup>83</sup> ≈ 9.35 × 10<sup>49</sup> possible assignments. <strong>About 1.5 × 10<sup>33</sup> years to test them all.</strong>*</p>
 
-<p>*Assuming 2GHz computer, very optimistically checking 1 combination a cycle</p>
+<p>*Assuming a 2 GHz computer and, very optimistically, one assignment per clock cycle.</p>
 
 
-<p>We need another way</p>
+<p>We need another way.</p>
 
-<h2 id="pick-most-connected">Pick most connected</h2>
+<h2 id="pick-most-connected">Pick the Most Connected</h2>
 
-<p>Instead of trying every combination, let's order the way we select the nodes we colour. Starting from the node which has the most connections, choosing its colour and moving to the next, adding a new colour if neighbouring nodes used all the previous colours. This will run until all the colours are chosen</p>
+<p>Instead of trying every combination, we can choose the order in which to colour the vertices. Start with the vertex that has the most connections, assign the lowest available colour, and move to the next vertex. Introduce a new colour only when its neighbours already use every existing colour, and continue until every vertex is coloured.</p>
 
-<p>This is so much faster! It is a greedy algorithm so it doesn't give us an optimal result, but the speed is important here. When you add a new node, it adds only a small amount of time and is close to linear.</p>
+<p>This greedy algorithm is much faster. It does not guarantee the minimum number of colours, but that trade-off can be worthwhile. On sparse graphs, its runtime can be close to linear when the vertices are already ordered.</p>
 
 <h2 id="saturation">Saturation</h2>
 
-<p>This method is very similar to the "most connected" but in this case the next node to select will update each time. When a node is coloured the connected nodes are updated with a new saturation number. This saturation number tells how many different colours a node neighbours with. The other name for this algorithm is DSATUR and is a well-known algorithm for completing this problem</p>
+<p>This method is similar to “most connected,” but it re-evaluates the next vertex after every assignment. When a vertex is coloured, its uncoloured neighbours receive an updated saturation value: the number of different colours already present among their neighbours. DSATUR selects the vertex with the highest saturation, using degree as a common tie-breaker.</p>
 
 <h2 id="continuing">Next...</h2>
 
-<p>So far it has been interesting on how large NP problems can get and we have to try different algorithms. A good enough solution is much easier to get than a perfect solution. There is some possibility of using local search to further optimize these solutions.</p>
+<p>It has been interesting to see how quickly these search spaces grow and why different algorithms are necessary. A good solution is often much easier to find than a provably optimal one. Local search may improve the greedy solutions further.</p>
 
-<p>Thank you for reading</p>
+<p>Thank you for reading.</p>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

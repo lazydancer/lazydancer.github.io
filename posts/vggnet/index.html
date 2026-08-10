@@ -7,7 +7,7 @@ description: Visual analysis of VGGNet activations on CIFAR-10
 <h1>Visualizing VGGNet Activations</h1>
 
 <p>
-    While working through a neural network optimisation course I wanted to see
+    While working through a neural-network optimisation course, I wanted to see
     what a pruned VGG-style model actually latches onto. This post is a log of
     the setup, the dataset, and the quirks I noticed while poking at the
     activations.
@@ -15,7 +15,7 @@ description: Visual analysis of VGGNet activations on CIFAR-10
 
 <h2>Model setup</h2>
 <p>
-    The backbone is a VGG19-inspired network trimmed to accept 32x32 inputs. It
+    The backbone is a VGG19-inspired network trimmed to accept 32 × 32 inputs. It
     clocks in at 9.23 million parameters and about 606 million MACs before any
     pruning. I ran granular pruning to zero out weights below a learned
     threshold, which cut the parameter count nearly in half without breaking the
@@ -27,7 +27,7 @@ description: Visual analysis of VGGNet activations on CIFAR-10
 <p>
     Hooks were registered on every convolutional block immediately after the
     ReLU. During a forward pass the tensors are copied to CPU, normalised per
-    channel, and saved as PNG grids. Nothing fancy--just PyTorch hooks feeding a
+    channel, and saved as PNG grids. Nothing fancy—just PyTorch hooks feeding a
     small Matplotlib helper.
 </p>
 
@@ -46,7 +46,7 @@ description: Visual analysis of VGGNet activations on CIFAR-10
     The example below uses a frog image from the test set. Darker green indicates
     stronger positive activation after the ReLU.
     <br />
-    <img src="output/0-4.png" height="100px" />
+    <img src="output/0-4.png" height="100px" alt="CIFAR-10 frog used to inspect VGG activations" />
 </p>
 
 <p>
@@ -54,9 +54,9 @@ description: Visual analysis of VGGNet activations on CIFAR-10
     curved outline of the body. Mid-level blocks start to separate the frog from
     the background water ripple thanks to the narrow receptive fields focusing on
     texture. By the time the signal hits the deeper layers the activations look
-    nothing like the original image--mostly sparse highlights where the network is
+    nothing like the original image—mostly sparse highlights where the network is
     convinced it has found amphibian skin. The classifier head still hedges a bit
-    (frog vs deer), but the high-confidence channels correspond to filters that
+    (frog versus deer), but the high-confidence channels correspond to filters that
     survived pruning, which was a nice sanity check.
 </p>
 

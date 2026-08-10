@@ -37,7 +37,7 @@ the <code>NavigationGraph</code> class soak up ship quirks, warp curves, and
 my personal collection of "don't go there" systems. Instead of
 showing raw distances, each edge is weighted by how it <em>feels</em> to fly it.
 Once the graph learns those preferences, I cache the resulting paths so the server
-can answer questions instantly-even when I am spamming route requests out of
+    can answer questions instantly—even when I am spamming route requests out of
 curiosity.
 </p>
 
@@ -61,11 +61,11 @@ refresh.
 </p>
 
 <p>
-I wrote a Rust sidecar for the hot path as an experiment, but it earned its 
-keep immediately. The performance jump was undeniable; when the market API drags 
-its feet, the Rust service powers through the backlog in a way the Python loop 
-couldn't. Better yet, the rewrite acted as a sanity check: Rust’s strictness 
-forced me to align the data models perfectly across both languages. It now 
+I wrote a Rust sidecar for the hot path as an experiment, but it earned its
+keep immediately. The performance jump was undeniable; when the market API drags
+its feet, the Rust service powers through the backlog in a way the Python loop
+couldn't. Better yet, the rewrite acted as a sanity check: Rust’s strictness
+forced me to align the data models perfectly across both languages. It now
 handles the heavy computation, leaving Python to manage the orchestration.
 </p>
 
@@ -78,10 +78,14 @@ imagination. The trimmed version looks like this:
 </p>
 
 <pre><code class="language-python">def pathfinder(order_matches, graph, ship):
-order_matches = filter_order_matches_not_in_graph(order_matches, graph)
-order_matches = filter_order_matches_same_region(order_matches, graph)
-order_matches = calculate_net_profit(order_matches, graph, ship)
-return [match for match in order_matches if match.net_profit and match.net_profit > 0]
+    order_matches = filter_order_matches_not_in_graph(order_matches, graph)
+    order_matches = filter_order_matches_same_region(order_matches, graph)
+    order_matches = calculate_net_profit(order_matches, graph, ship)
+    return [
+        match
+        for match in order_matches
+        if match.net_profit and match.net_profit > 0
+    ]
 </code></pre>
 
 <p>
@@ -107,58 +111,62 @@ second" decide what to keep.
 </p>
 
 <pre><code class="language-python">def route(trades: list[Trade], graph: Graph, ship: Ship) -> tuple[Optional[Route], Optional[dict]]:
-trades.sort(
-key=lambda trade: trade.gross_profit / (trade.from_price * trade.quantity)
-if trade.from_price * trade.quantity > 0 else 0,
-reverse=True
-)
+    trades.sort(
+        key=lambda trade: trade.gross_profit / (trade.from_price * trade.quantity)
+        if trade.from_price * trade.quantity > 0 else 0,
+        reverse=True
+    )
 
-best_profit_rate = 0.0
-best_route: Optional[Route] = None
-best_route_info: Optional[dict] = None
-seen_routes = set()
+    best_profit_rate = 0.0
+    best_route: Optional[Route] = None
+    best_route_info: Optional[dict] = None
+    seen_routes = set()
 
-for trade in tqdm(trades[:MAX_TRADES_TO_CONSIDER], desc="Evaluating trades"):
-route_stations = (ship.location, trade.from_station, trade.to_station)
-if route_stations in seen_routes:
-continue
-seen_routes.add(route_stations)
+    for trade in tqdm(trades[:MAX_TRADES_TO_CONSIDER], desc="Evaluating trades"):
+        route_stations = (ship.location, trade.from_station, trade.to_station)
+        if route_stations in seen_routes:
+            continue
+        seen_routes.add(route_stations)
 
-optimized_trades = select_trades(list(route_stations), trades, ship)
-total_profit = sum(t.gross_profit for t in optimized_trades)
-if not optimized_trades or total_profit <= 0:
-continue
+        optimized_trades = select_trades(list(route_stations), trades, ship)
+        total_profit = sum(t.gross_profit for t in optimized_trades)
+        if not optimized_trades or total_profit <= 0:
+            continue
 
-try:
-path = graph.shortest_path(ship.location, trade.from_station)[:-1]
-path += graph.shortest_path(trade.from_station, trade.to_station)
-except Exception as exc:
-logger.error("Error finding path: %s", exc)
-continue
+        try:
+            path = graph.shortest_path(ship.location, trade.from_station)[:-1]
+            path += graph.shortest_path(trade.from_station, trade.to_station)
+        except Exception as exc:
+            logger.error("Error finding path: %s", exc)
+            continue
 
-risk = sum(graph.graph[u][v]["risk"] for u, v in zip(path, path[1:]))
-transport_time = sum(graph.graph[u][v]["time"] for u, v in zip(path, path[1:]))
-capital = getattr(ship, "ship_cost", 0.0) + sum(t.from_price * t.quantity for t in optimized_trades)
-if transport_time == 0:
-logger.warning("Transport time is zero, skipping this route to avoid division by zero.")
-continue
+        risk = sum(graph.graph[u][v]["risk"] for u, v in zip(path, path[1:]))
+        transport_time = sum(graph.graph[u][v]["time"] for u, v in zip(path, path[1:]))
+        capital = getattr(ship, "ship_cost", 0.0) + sum(
+            t.from_price * t.quantity for t in optimized_trades
+        )
+        if transport_time == 0:
+            logger.warning(
+                "Transport time is zero, skipping this route to avoid division by zero."
+            )
+            continue
 
-net_profit = total_profit - risk * capital
-profit_rate = net_profit / transport_time
-if profit_rate &gt; best_profit_rate:
-formatted_route = graph.formatted_route(path)
-best_route = set_actions(formatted_route, optimized_trades)
-best_route_info = {
-"profit_rate": profit_rate,
-"risk": risk,
-"capital": capital,
-"transport_time": transport_time,
-"gross_profit": total_profit,
-"net_profit": net_profit,
-}
-best_profit_rate = profit_rate
+        net_profit = total_profit - risk * capital
+        profit_rate = net_profit / transport_time
+        if profit_rate &gt; best_profit_rate:
+            formatted_route = graph.formatted_route(path)
+            best_route = set_actions(formatted_route, optimized_trades)
+            best_route_info = {
+                "profit_rate": profit_rate,
+                "risk": risk,
+                "capital": capital,
+                "transport_time": transport_time,
+                "gross_profit": total_profit,
+                "net_profit": net_profit,
+            }
+            best_profit_rate = profit_rate
 
-return best_route, best_route_info
+    return best_route, best_route_info
 </code></pre>
 
 <p>

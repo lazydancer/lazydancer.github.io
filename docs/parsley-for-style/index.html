@@ -4,33 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Parsley for Style</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
@@ -44,50 +30,16 @@
     </a>
 </div>
 
-<p>Parsley for Style is an app in development to reduce the amount of time it takes to prepare food, promoting healthy eating by reducing barriers to cooking.</p>
+<p>Parsley for Style was an app designed to reduce meal-preparation time and promote healthy eating by removing some of the barriers to cooking.</p>
 
-<img src='home.png' width="100%"/>
+<img src='home.png' width="100%" alt="Parsley for Style home page"/>
 
-<p>This was my first Django app, using a web framework built on top of Python. Although not the prettiest interface I've ever designed, it could register users and keep a list of user choices.</p>
+<p>This was my first Django app. Although it was not the prettiest interface I had designed, it could register users and retain their choices.</p>
 
-<img src='slow_cooker_sesame_beef.png' width="100%"/>
+<img src='slow_cooker_sesame_beef.png' width="100%" alt="Slow-cooker sesame beef recipe page"/>
 
 
-<p>The site was hosted on AWS and used the Elastic Beanstalk service—with EC2 servers, load balancing and S3 for static data. The database, also hosted on AWS as an RDS instance, runs Postgres and allows flexibility to develop the app further. </p>
+<p>The site was hosted on AWS Elastic Beanstalk, with EC2 servers, load balancing, and S3 for static assets. A PostgreSQL database ran in Amazon RDS, leaving room to develop the app further.</p>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

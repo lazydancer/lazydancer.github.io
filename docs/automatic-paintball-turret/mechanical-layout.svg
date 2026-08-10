@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title description">
+  <title id="title">Simplified pan-and-tilt mechanical layout</title>
+  <desc id="description">A payload rotates around a horizontal tilt shaft. The upper assembly rests on a Lazy Susan bearing and rotates around a vertical pan axis above a tripod.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27364b"/>
+    </marker>
+    <style>
+      .structure { fill: #eef2f7; stroke: #27364b; stroke-width: 3; }
+      .accent { fill: #e8f2ff; stroke: #225c9a; stroke-width: 3; }
+      .bearing { fill: #fff1e8; stroke: #a64b22; stroke-width: 3; }
+      .axis { fill: none; stroke: #27364b; stroke-width: 3; stroke-dasharray: 8 6; }
+      .motion { fill: none; stroke: #225c9a; stroke-width: 3; marker-end: url(#arrow); }
+      .heading { fill: #111827; font: 600 21px Inter, Arial, sans-serif; }
+      .copy { fill: #475569; font: 16px Inter, Arial, sans-serif; }
+      .leader { fill: none; stroke: #64748b; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="960" height="520" rx="16" fill="#ffffff"/>
+
+  <line class="axis" x1="480" y1="64" x2="480" y2="430"/>
+  <text class="copy" x="500" y="83">pan axis</text>
+
+  <rect class="structure" x="315" y="130" width="330" height="150" rx="10"/>
+  <rect class="accent" x="365" y="170" width="230" height="55" rx="8"/>
+  <text class="heading" x="444" y="205">Payload</text>
+
+  <line x1="295" y1="245" x2="665" y2="245" stroke="#27364b" stroke-width="12" stroke-linecap="round"/>
+  <circle class="bearing" cx="320" cy="245" r="24"/>
+  <circle class="bearing" cx="640" cy="245" r="24"/>
+  <text class="copy" x="80" y="239">tilt shaft and bearings</text>
+  <path class="leader" d="M 270 234 L 300 240"/>
+
+  <rect class="accent" x="665" y="215" width="95" height="62" rx="9"/>
+  <text class="copy" x="680" y="251">tilt servo</text>
+  <path class="motion" d="M 680 146 A 205 100 0 0 1 710 198"/>
+  <text class="copy" x="695" y="128">tilt</text>
+
+  <rect class="bearing" x="300" y="295" width="360" height="38" rx="19"/>
+  <text class="copy" x="670" y="319">Lazy Susan bearing carries axial load</text>
+
+  <rect class="accent" x="430" y="342" width="100" height="62" rx="9"/>
+  <text class="copy" x="442" y="379">pan servo</text>
+  <path class="motion" d="M 390 374 A 90 35 0 1 0 570 374"/>
+
+  <line class="structure" x1="480" y1="404" x2="330" y2="487"/>
+  <line class="structure" x1="480" y1="404" x2="630" y2="487"/>
+  <line class="structure" x1="480" y1="404" x2="480" y2="492"/>
+  <text class="heading" x="680" y="465">Steel-pipe tripod</text>
+  <text class="copy" x="680" y="492">wide stance and low centre of gravity</text>
+</svg>

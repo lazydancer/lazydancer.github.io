@@ -1,178 +1,211 @@
 ---
 title: Pathfinding
 date: 2020-04-01
-description: Comparing path-finding algorithms' speed, memory & optimality
+description: Comparing pathfinding algorithms' speed, memory, and optimality
 ---
 
-<h1>Path Finding</h1>
+<h1>Pathfinding</h1>
 
-<p>I'm working on a project where I want to connect blocks together using paths. The paths can't overlap and the algorithm needs to run fast as there are a lot of them.</p>
+<p>I am working on a project that connects blocks with non-overlapping paths. Because it needs to create many paths, the algorithm must run quickly.</p>
 
-<img src="BlockConnect.svg" style="max-width: 500px;" /> 
+<img src="BlockConnect.svg" style="max-width: 500px;" alt="Blocks connected by non-overlapping paths" />
 
 
-<p>In this post I will show various methods in pathfinding and look at the different trade-offs in speed, memory and solution quality of the different approaches to take when pathfinding.</p>
+<p>In this post, I compare several pathfinding methods and their trade-offs in speed, memory use, and solution quality.</p>
 
 <h2 id="common-elements">Common Elements</h2>
 
-<p>Each of the following algorithms require two variables.</p>
+<p>Each of the following algorithms requires two collections.</p>
 
-<p>The first is a list of visited locations. I'll call this <strong>visited</strong> and it's coloured <strong>Blue</strong> below.</p>
+<p>The first contains visited locations. I call it <strong>visited</strong>, and it is coloured <strong>blue</strong> below.</p>
 
-<p>The second is a list which contains locations to check. I'll call this <strong>queue</strong>. For each element of the queue there will be the location and the path which lead to the location. Order is important, so this is best represented as a list of tuple elements. This is coloured <strong>Light Blue</strong> below.</p>
+<p>The second contains locations that remain to be checked. I call it <strong>queue</strong>. Each entry stores a location and the path that led to it. The order depends on the algorithm. This collection is coloured <strong>light blue</strong> below.</p>
 
-<pre><code>visited = []
+<pre><code>visited = set()
 
 queue = [(board.start, [board.start])]
 </code></pre>
 
 <p><strong>Examples</strong></p>
 
-<pre><code>visited = [(0,0), (1,0), (2,0)]
-queue = [((0,0), [0,0]),
-         ((0,1), [(0,0), (0,1)])
-         ((0,2), [(0,0), (0,1), (0,2)])]
+<pre><code>visited = {(0, 0), (1, 0), (2, 0)}
+queue = [((0, 0), [(0, 0)]),
+         ((0, 1), [(0, 0), (0, 1)]),
+         ((0, 2), [(0, 0), (0, 1), (0, 2)])]
 </code></pre>
-<h2 id="random-walk-depth-first">Random Walk (Depth-First)</h2>
+<h2 id="random-walk-depth-first">Depth-First Search</h2>
 
-<p>Grab the location from the next in queue, add the neighbours to the front of the queue in random order. Grab the location from the next in queue, add the neighbours to the front of the queue in random order. Repeat till you land on your destination or your queue is empty.</p>
+<p>Take the most recently added location from the queue, then add its unvisited neighbours. Repeat until you reach the destination or the queue is empty. Randomizing the neighbour order changes which branch is explored first, but it does not turn the method into a random walk.</p>
 
-<video autoplay="" loop="">
+<video autoplay="" loop="" muted="" playsinline="">
 
 <source src="depth.webm" type="video/webm" />
 
 </video>
 
-<pre><code>while queue != []:
+<pre><code>while queue:
     (vertex, path) = queue.pop()
 
+    if vertex in visited:
+        continue
+    visited.add(vertex)
+
     if vertex == board.end:
-        return path + [board.end]
+        return path
 
     for neighbour in add_neighbours(vertex):
-        queue.append((neighbour, path + [neighbour]))
-
-    visited.append(vertex)
+        if neighbour not in visited:
+            queue.append((neighbour, path + [neighbour]))
 </code></pre>
 
-<p>This is an effective algorithm for small problems where any path will do. It has the benefit of being very simple to implement and can be faster to find a solution than a breadth-first search.</p>
+<p>This is effective for small problems where any path will do. It is simple to implement, uses relatively little memory, and may find a solution faster than breadth-first search. It does not guarantee the shortest path.</p>
 
-<h2 id="brute-force-breadth-first">Brute Force (Breadth-First)</h2>
+<h2 id="brute-force-breadth-first">Breadth-First Search</h2>
 
-<p>If the optimal path is needed, you need to check each possible path and return the first path which finds the destination. This is very similar to brute-force in a combinatoric problem.</p>
+<p>When every move has the same cost, breadth-first search returns a shortest path. It explores locations in layers according to their distance from the start.</p>
 
-<video autoplay="" loop="">
+<video autoplay="" loop="" muted="" playsinline="">
 
 <source src="breadth.webm" type="video/webm" />
 
 </video>
 
-<p>Instead of adding new neighbours to the front of the queue they are put at the end. This ensures we have visited all the neighbours before we introduce new ones.</p>
+<p>New neighbours go at the end of the queue, while locations are removed from the front. This ensures that all locations at one distance are visited before the algorithm moves to the next distance.</p>
 
-<pre><code>while queue != []:
-    (vertex, path) = queue.pop()
+<pre><code>from collections import deque
+
+queue = deque([(board.start, [board.start])])
+
+while queue:
+    (vertex, path) = queue.popleft()
+
+    if vertex in visited:
+        continue
+    visited.add(vertex)
 
     if vertex == board.end:
-        return path + [board.end]
+        return path
 
     for neighbour in add_neighbours(vertex):
-        queue.insert(0, (neighbour, path + [neighbour]))  # Key difference
-
-    visited.append(vertex)
+        if neighbour not in visited:
+            queue.append((neighbour, path + [neighbour]))
 </code></pre>
 
-<p>This algorithm finds the best path through taking a step in each direction until it lands on the solution.</p>
+<p>The algorithm finds a shortest path by expanding one step in every available direction until it reaches the destination.</p>
 
-<p>To improve the algorithm, each "step" is not always equal. An algorithm where we can change the value of each step is called Dijkstra's algorithm.</p>
+<p>In some problems, however, moves have different costs. Dijkstra's algorithm handles these weighted paths.</p>
 
-<h2 id="flexibility-from-dijkstra">Flexibility from (Dijkstra)</h2>
+<h2 id="flexibility-from-dijkstra">Weighted Paths (Dijkstra's Algorithm)</h2>
 
-<p>The same as above, we are going to explicitly define how far we have travelled. This allows us to vary the "weight" of moving from one location to another.</p>
+<p>As above, we track how far we have travelled, but now each move can have a different non-negative weight.</p>
 
-<p>In the code below, I added a weight variable in each element in the queue. This will be used to compare what location to check next.</p>
+<p>In the code below, each queue entry includes the accumulated cost. The lowest-cost location is checked next.</p>
 
-<p>In this case, with a step being "1", the results are exactly the same as breadth-first search. Replacing this value will change which locations are visited first.</p>
+<p>When every step costs 1, the result is the same as breadth-first search. Changing the move costs changes the order in which locations are visited.</p>
 
-<pre><code>while queue != []:
-    queue = sorted(queue, lambda x: x[2], reverse=True)  # Sort by weight
+<pre><code>queue = [(board.start, [board.start], 0)]
+best_cost = {board.start: 0}
+
+while queue:
+    queue.sort(key=lambda item: item[2], reverse=True)
 
     (vertex, path, weight) = queue.pop()
 
+    if weight > best_cost[vertex]:
+        continue
+
     if vertex == board.end:
-        return path + [board.end]
+        return path
 
     for neighbour in add_neighbours(vertex):
-        queue.insert(0, (neighbour, path + [neighbour], weight + 1))
-
-    visited.append(vertex)
+        new_weight = weight + move_cost(vertex, neighbour)
+        if new_weight < best_cost.get(neighbour, float("inf")):
+            best_cost[neighbour] = new_weight
+            queue.append((neighbour, path + [neighbour], new_weight))
 </code></pre>
 
 <p>Instead of taking a step in every direction, what if we could take a step in the direction towards our target?</p>
 
-<h2 id="with-a-little-help-from-a-heuristic-best-first">With a Little Help From A Heuristic (Best-First)</h2>
+<h2 id="with-a-little-help-from-a-heuristic-best-first">With a Little Help from a Heuristic (Best-First)</h2>
 
-<p>In this algorithm, we look at all of the neighbours that have been added to the queue and go to the one that is closest to the final solution. Closest referring to the linear distance between the location and the target.</p>
+<p>In this algorithm, we choose the queued location that appears closest to the destination according to a heuristic. For a four-directional grid, Manhattan distance is a simple choice:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>distance(a, b) = ((b[0] - a[0]), (b[1] - a[1]))
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>def distance(a, b):
+    return abs(b[0] - a[0]) + abs(b[1] - a[1])
 </code></pre></div></div>
 
-<p>In some cases this is the best solution, but when a wall is between the start and the destination, the solution is not optimal as the path walks into a wall then has to back up.</p>
+<p>This can find a route quickly, but it does not guarantee a shortest path. If a wall lies between the start and destination, the search may head into the wall and then backtrack.</p>
 
-<video autoplay="" loop="">
+<video autoplay="" loop="" muted="" playsinline="">
 
 <source src="best.webm" type="video/webm" />
 
 </video>
 
-<p>To change this from Dijkstra's algorithm, instead of ordering the queue by "weight distance", you order the queue by distance from the destination with the closest being at the front of the queue.</p>
+<p>Unlike Dijkstra's algorithm, greedy best-first search orders the queue only by the estimated distance to the destination.</p>
 
-<pre><code>while queue != []:
-    queue = sorted(queue, lambda x: distance(x[0], board.end), reverse=True)  # Sort by distance to goal
+<pre><code>queue = [(board.start, [board.start])]
 
-    (vertex, path, weight) = queue.pop()
+while queue:
+    queue.sort(key=lambda item: distance(item[0], board.end), reverse=True)
+
+    (vertex, path) = queue.pop()
+
+    if vertex in visited:
+        continue
+    visited.add(vertex)
 
     if vertex == board.end:
-        return path + [board.end]
+        return path
 
     for neighbour in add_neighbours(vertex):
-        queue.insert(0, (neighbour, path + [neighbour], weight + 1))
-
-    visited.append(vertex)
+        if neighbour not in visited:
+            queue.append((neighbour, path + [neighbour]))
 </code></pre>
 
-<h2 id="mix-for-taste-a">Mix For Taste (A*)</h2>
+<h2 id="mix-for-taste-a">Mix for Taste (A*)</h2>
 
-<p>We can balance the idealness of Dijkstra's algorithm with the speed of the Best-First search by combining both metrics for ordering the queue.</p>
+<p>A* combines Dijkstra's accumulated path cost with best-first search's estimate of the remaining distance.</p>
 
-<video autoplay="" loop="">
+<video autoplay="" loop="" muted="" playsinline="">
 
 <source src="astar.webm" type="video/webm" />
 
 </video>
 
-<p>When determining the queue order, both the weight from the start and the distance to the destination are used.</p>
+<p>The queue is ordered by the cost from the start plus the heuristic estimate to the destination.</p>
 
-<pre><code>while queue != []:
-    queue = sorted(queue, lambda x: x[2] + distance(x[0], board.end), reverse=True)  # A*: weight + heuristic
+<pre><code>queue = [(board.start, [board.start], 0)]
+best_cost = {board.start: 0}
+
+while queue:
+    queue.sort(
+        key=lambda item: item[2] + distance(item[0], board.end),
+        reverse=True,
+    )
     (vertex, path, weight) = queue.pop()
 
+    if weight > best_cost[vertex]:
+        continue
+
     if vertex == board.end:
-        return path + [board.end]
+        return path
 
     for neighbour in add_neighbours(vertex):
-        queue.insert(0, (neighbour, path + [neighbour], weight + 1))
-
-    visited.append(vertex)
+        new_weight = weight + move_cost(vertex, neighbour)
+        if new_weight < best_cost.get(neighbour, float("inf")):
+            best_cost[neighbour] = new_weight
+            queue.append((neighbour, path + [neighbour], new_weight))
 </code></pre>
 
-<p>This balance directs the search while looking at multiple solutions in that direction to find a close-to-ideal solution.</p>
+<p>This balance directs the search towards the goal while preserving alternate routes. With non-negative edge costs and an admissible, consistent heuristic, A* returns an optimal path.</p>
 
 <h2 id="graph-theory-and-networks">Graph Theory and Networks</h2>
 
-<p>Pathfinding is an important method in connecting two nodes in a network. Networks are found everywhere. From the chemical reaction pathways inside a cell, transportation systems, and to the trade and political networks that shape our world.</p>
+<p>Pathfinding connects two vertices in a network. Networks appear everywhere, from chemical-reaction pathways inside a cell to transportation systems and the trade and political relationships that shape our world.</p>
 
-<p>These algorithms give an introduction to the costs and benefits of each to help solve real challenges in these networks.</p>
+<p>These algorithms introduce several trade-offs that matter when solving real problems on those networks.</p>
 
 <p>Thank you for reading.</p>
 
-<p>If you enjoyed this post, I would recommend checking out my post on <a href="/map-colouring">Map Coloring</a>. Also, I have posted all of the code on <a href="https://github.com/lazydancer/path-finding">github</a></p>
+<p>If you enjoyed this post, I recommend <a href="/map-colouring">Map Colouring</a>. I have also posted all the code on <a href="https://github.com/lazydancer/path-finding">GitHub</a>.</p>

@@ -4,33 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Home</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
@@ -73,7 +59,7 @@
                     <a class="item-link" href="/idk">
                         <span class="date">2023‑09</span>
                         <span class="title">idk</span>
-                        <span class="description">Minecraft inventory bot (deposit & withdraw)</span>
+                        <span class="description">Minecraft inventory bot for deposits and withdrawals</span>
                     </a>
                 </li>
                 <li>
@@ -101,7 +87,7 @@
                     <a class="item-link" href="/pathfinding">
                         <span class="date">2020‑04</span>
                         <span class="title">Pathfinding</span>
-                        <span class="description">Comparing path-finding algorithms' speed, memory & optimality</span>
+                        <span class="description">Comparing pathfinding algorithms' speed, memory, and optimality</span>
                     </a>
                 </li>
                 <li>
@@ -150,14 +136,14 @@
                     <a class="item-link" href="/parsley-for-style">
                         <span class="date">2017‑03</span>
                         <span class="title">Parsley for Style</span>
-                        <span class="description">AI-powered recipe suggestions & grocery lists</span>
+                        <span class="description">AI-powered recipe suggestions and grocery lists</span>
                     </a>
                 </li>
                 <li>
                     <a class="item-link" href="/automatic-paintball-turret">
                         <span class="date">2014‑12</span>
-                        <span class="title">Paintball Turret</span>
-                        <span class="description">Autonomous turret built for university mechatronics</span>
+                        <span class="title">Automatic Paintball Turret</span>
+                        <span class="description">A retrospective on a university mechatronics turret prototype</span>
                     </a>
                 </li>
                 <li>
@@ -169,39 +155,5 @@
                 </li>
             </ul>
         </div>  </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

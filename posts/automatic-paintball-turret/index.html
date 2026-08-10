@@ -1,107 +1,105 @@
 ---
-title: Paintball Turret
+title: Automatic Paintball Turret
 date: 2014-12-01
-description: Autonomous turret built for university mechatronics
+description: A retrospective on a university mechatronics turret prototype
 ---
 
 <h1>Automatic Paintball Turret</h1>
-<div class="project-links">
-    <a class="github-icon" href="https://github.com/lazydancer/automatic-paintball-turret" aria-label="View Automatic Paintball Turret on GitHub">
-        <svg aria-hidden="true" viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
-        </svg>
-        <span>GitHub</span>
-    </a>
-</div>
 
-<p>For a mechatronics university course, we had a project to combine our electrical and mechanical knowledge. It was a very broad scope. Our team decided to make an automatic paintball turret, where it would autonomously track and shoot an object. Given how much we spent on it, it worked surprisingly well. In this article, I would like to show you a brief overview of what we built and the things we learned.</p>
+<p>For a university mechatronics course, our team built a prototype that could find a coloured target, aim a paintball marker, and fire it. The project combined mechanical design, computer vision, embedded control, and plenty of compromise. This retrospective explains the complete system, what worked, and what failed.</p>
 
-<p>We broke the work into 2 parts</p>
-<ol>
-  <li><strong>Mechanical</strong>, which would hold the paintball gun and be able to move it around. It needed to rotate in 3D space, around 90 deg field of view is good enough</li>
-  <li><strong>Software</strong> for us to know how to move the turret and when it knows to shoot. This was more on the electronics and software side.</li>
-</ol>
+<p><strong>Safety note:</strong> a device that launches projectiles can seriously injure people. This article is a project retrospective, not a construction guide. Any testing of comparable hardware requires appropriate eye protection, a controlled range, a physical exclusion zone, and a human-controlled firing interlock.</p>
 
-<h2 id="mechanical">Mechanical</h2>
+<h2 id="project-at-a-glance">Project at a Glance</h2>
 
-<p>In order for the system to orient itself to aim at targets within its range, two rotational degrees of freedom were required. The first degree of freedom, a rotation about the vertical axis, will be referred to as pan. This aims the barrel of the paintball gun left or right. The second degree of freedom, a rotation about the horizontal axis, will be referred to as tilt. This aims the barrel of the gun up or down. To achieve these degrees of freedom, two motors were required to power the system. To avoid gear alignment and the need for optical encoders, direct drive servo motors were desirable.</p>
+<ul>
+  <li><strong>Goal:</strong> track a designated colour and aim a two-axis prototype towards it.</li>
+  <li><strong>Sensing:</strong> a Logitech C270 webcam mounted near the paintball marker.</li>
+  <li><strong>Processing:</strong> Python and OpenCV running on a laptop.</li>
+  <li><strong>Control:</strong> an Arduino sending position commands to two HerkuleX DRS-0101 smart servos.</li>
+  <li><strong>Result:</strong> the end-to-end system worked, but the tilt servo failed after the final payload became heavier than the tested assembly.</li>
+  <li><strong>Evidence:</strong> the surviving report contains qualitative observations, but no source repository, calibration record, response traces, or measured hit rate. Claims below are limited accordingly.</li>
+</ul>
 
-<p>For a smooth pan rotation, it was desirable to remove any axial loads acting on the pan motor. For this reason, the weight of the assembly was supported on a large lazy susan bearing oriented for pan rotation. This lazy susan was rated well over the required weight and the square shape made for very easy mounting. The motor was mounted underneath in a non-load-bearing method.</p>
+<img src="system-overview.svg" alt="System overview: a camera sends images to an OpenCV program, which sends commands through an Arduino to the pan and tilt servos and the prototype" />
 
-<p>For a smooth tilt rotation, two lubricated bearings were selected to bear any radial loads due to weight, inertia, and recoil that would otherwise transfer directly to the motor. These bearings were sealed to prevent the possible intrusion of paint or dirt and flanged to make for easier mounting. An affordable half inch rod was selected to support all loads. To mount the motor to the shaft, horns were employed to simplify construction and minimize cost of the prototype.</p>
+<h2 id="mechanical">Mechanical Design</h2>
 
-<p>The housing was made out of 1/2" plywood. This selection made manufacturing simple, eliminated the need for a machine shop, and kept the housing relatively light. Before mounting the horns to the housing, the housing was suspended and with the use of a plumb the center of gravity was found to make the movement as smooth as possible. The entire assembly was mounted on a tripod constructed of 3/4" schedule 40 steel piping. This allowed for flexibility in design with readily available materials. The weight of the tripod also provided for a low and stable centre of gravity. If additional mass was required the piping could be filled with sand.</p>
+<p>The aiming platform needed two rotational degrees of freedom. Rotation about the vertical axis, called <em>pan</em>, moved the payload left or right. Rotation about the horizontal axis, called <em>tilt</em>, moved it up or down. We used two direct-drive smart servos, avoiding a separate gearbox and external position encoders.</p>
 
-<pre><code>-|- (Gun) -|-
- |         |
- -----------
- (Lazy Susan)
- ------------
-   (Tripod)
-   /  |   \
+<img src="mechanical-layout.svg" alt="Simplified mechanical layout showing the payload on a tilt shaft above a pan bearing and tripod" />
+
+<p>A large Lazy Susan bearing supported the assembly's weight on the pan axis so that the pan servo did not carry the axial load. On the tilt axis, two sealed, lubricated bearings carried the radial loads from the payload, inertia, and recoil. A half-inch shaft supported the moving assembly, and servo horns coupled the shaft to the motor.</p>
+
+<p>We made the housing from 1/2-inch plywood. It was inexpensive and could be manufactured without a machine shop, although it ultimately proved too heavy. Before attaching the servo horns, we suspended the housing and used a plumb line to locate its centre of gravity. The assembly sat on a tripod made from 3/4-inch Schedule 40 steel pipe, giving it a wide stance and low centre of gravity.</p>
+
+<h2 id="control-system">Control System</h2>
+
+<p>The webcam sent frames to a laptop over USB. A Python program used OpenCV to isolate a chosen colour, select the largest detected blob, and calculate its centre. The program then estimated the required pan and tilt positions and sent them to the Arduino. A joystick could provide manual position input instead.</p>
+
+<p>Each serial command contained <code>p</code> for pan or <code>t</code> for tilt, followed by a project-scale position from 0 to 1024, and ended with <code>\n</code>. We mapped that scale to 0°–320°. For example, <code>p200\n</code> requested a pan position of 62.5°.</p>
+
+<p>The Arduino validated each command and allowed 2 milliseconds per unit of position change. A move from 300 to 200 therefore received 200 milliseconds. The HerkuleX servos generated their own trapezoidal velocity profiles, ramping up, travelling at a steadier speed, and ramping down near the requested position. This reduced abrupt motion and peak load compared with commanding full speed throughout the move.</p>
+
+<h3 id="pid-controller">Built-in PID Controller</h3>
+
+<p>Each servo included position feedback and an internal PID controller. In its standard continuous-time form, the controller is:</p>
+
+<pre><code>u(t) = Kp e(t) + Ki ∫ e(τ)dτ + Kd de(t)/dt
 </code></pre>
 
-<h2 id="software">Software</h2>
+<p>The proportional term responds to the present position error, the integral term accumulates error to remove a persistent offset, and the derivative term responds to how quickly the error changes. Raising a gain does not guarantee an improvement: excessive proportional or integral action can increase overshoot and oscillation, while derivative action can amplify measurement noise.</p>
 
-<p>Camera -&gt; Computer -&gt; Arduino -&gt; Stepper Controller -&gt; Stepper Motors -&gt; Turret</p>
+<p>We could adjust the three position gains with the Servo Manager Kit. We considered Ziegler–Nichols tuning, but the observed response was already adequate for the course prototype: in our qualitative tests, it settled within one second with little visible overshoot. Because no gain values or response traces survive, that observation should not be treated as a reproducible tuning result.</p>
 
-<p>We used a webcam which was attached to the base of the paintball gun holder. The camera data was sent to the computer over USB. The computer was running a Python program with the OpenCV library. OpenCV did the heavy lifting of finding a color and selecting the "glob" with the most area of the camera and found the center, this was the target. We then sent the information to the Arduino which converted the message to the stepper motors changing the direction of the paintball gun.</p>
+<h3 id="firing-control">Firing Control</h3>
 
-<p>The motor control system receives its input from either the video processing system or the joystick. An Arduino microcontroller receives serial position information over a USB link from PC processing the video. This takes the form of the ASCII character p for pan or t for tilt, followed by a step number between 0 and 1024 to signify the position between 0 and 320 degrees, finalized by a newline character '\n'. An example is p200/n, telling the pan motor to reach 62.5 degrees. The microcontroller ensures the position information is valid then calculates the time the motor has to move to the new position. This was calibrated as 2 milliseconds per change in step. Continuing the example, if pan started at position 300, it would have 200 milliseconds to move to position 200. The Herkulex DRS-0101 motors contain microcontrollers which plot a trapezoidal path between their current and final position. This reduces their peak power draw by ramping up, leveling off, then ramping down near the final position. The internal PID control is further explained in section 3.5. The DRS-0101 communicates over serial communication channel. The original Arduino library written by Alessandro Giacomel from Italy. Support was added for Arduino Due through additional control statements for the different build sections. The Arduino code written for this project will now build for Due, Uno, and all previous Arduinos which support either hardware UART Serial or SoftwareSerial.h.</p>
+<p>We selected a Smart Parts Ion marker with an electronic trigger so that the controller could request a shot without adding another mechanical actuator. The marker's trigger switch used 3.3 V logic, while the Arduino used 5 V logic. The original report says that the team used a resistor-divider interface, but the schematic and resistor values were not preserved. I have therefore not reconstructed the missing circuit or presented it as a verified design.</p>
 
-<p>Target tracking was done by taking visual information from a webcam, processing this visual information and sending a message to the Arduino for the pan and tilt of the servos. The following paragraphs will break down the system that connects these elements. Using the Python programming language and OpenCV, a set of various computer vision functions. The program is set up into 2 parts: initialization; and a loop that runs continuously during operation of the turret.</p>
+<p>In a modern revision, I would keep tracking and firing as separate functions and require a physical, human-operated firing enable. That would allow the vision and motion systems to be tested safely with the firing circuit disabled.</p>
 
-<h3>Motor PID Controller Tuning</h3>
+<h2 id="aiming-model">Aiming Model and Its Limits</h2>
 
-<p>The HerculeX DRS-0101 comes with a built in PID controller to improve motor control performance. Tuning this controller allowed for better response time, a reduction in overshoot and oscillation, and a minimized steady state error. A PID controller receives an error signal, in this case the difference between the current motor position and the desired motor position, and uses this error to send an ideal output to the motor.</p>
+<p>The camera and barrel were in different positions. Treating them as if they shared the same viewpoint caused substantial aiming error, especially near the edges of the image. We therefore converted the selected image point into a viewing direction, placed an estimated target along that direction, translated the point by the measured camera-to-barrel offset, and converted the result back into pan and tilt angles.</p>
 
-<p>The equation defining the output of a PID controller can be defined as Where e(t) is the error signal, K p is the proportional constant, K i is the integral constant, K d is the derivative constant, and u(t) is the output signal to the motor. The proportional constant, K p , affects the output to the motor based on the current error signal. Increasing this constant will increase the response time of the system but possibly result in overshoot and oscillations.</p>
+<p>The surviving notes identify the webcam as a Logitech C270. Logitech lists that model with a 55° diagonal field of view. Assuming a rectilinear lens and a 4:3 image, that gives approximate fields of view of 45.2° horizontally and 34.7° vertically. The earlier 48° and 36° values were based on an undocumented 60° figure and were incorrect. These derived values are still only estimates; lens distortion and unit-to-unit variation require calibration for accurate aiming.</p>
 
-<p>The integral constant, K i , affects the output based on the current error signal and the duration of error. Meaning that it affects the output based on past errors. Increasing this constant helps to eliminate offset in the steady state error but can lead to a lag in the response. The derivative constant, K d , controls the output based on the slope of the error. In other words, it affects the output to the motor based on future predicted errors. Increasing this constant results in a faster response and improves settling time but is sensitive to high frequencies in the system, for this reason, a low pass filter is required. In this case, the inertia of the system acts as a low pass filter.</p>
+<p>A single camera frame also did not reveal the target's distance. The prototype assumed a constant range of 10 m. That shortcut was enough for a demonstration, but it guaranteed parallax error whenever the real range differed from the assumption.</p>
 
-<p>As mentioned, the HerculeX motors used in the system have built in PID controllers. The Servo Manager Kit software allows for the adjustment of position K p , position K i , and position K d constants of the motors. Originally, it was planned to employ the Ziegler-Nichols rules for tuning the PID controllers. These are experimental methods for determining PID constants by observing the step response of the system with both integral and derivative constants set to zero</p>
+<h3 id="latency-and-motion">Latency and Target Motion</h3>
 
-<p>Note that on all vertical axes, the position is in the step units of the motor. After observing the system's response, it seemed satisfactory for our purposes. The system was capable of settling within one second in all cases with very minimal overshoot. For this reason, additional tuning was not done.</p>
+<p>Motor movement and image processing both introduced delay. The six-year-old laptop managed only about one frame per second, even after we reduced the camera resolution and simplified the calculations. At that rate, the target could move substantially between observations.</p>
 
-<h3>Firing control</h3>
+<p>The program estimated image-space velocity from the current and previous target centres and used linear extrapolation to compensate for a chosen delay. This could reduce lag for steady motion, but it could not predict a sudden change in direction. The report does not preserve the chosen lead time or timing measurements, so it is more accurate to describe this as a simple experimental predictor than a validated interception model.</p>
 
-<p>A key design choice made early in the project was selecting a paintball gun with an electronic trigger. This allowed the project to electronically trip the trigger instead of building an additional mechanical system to depress the trigger. Below in Figure 8 is a circuit diagram of the microcontroller and circuit within the Smart Parts Ion PaintBall Gun. Highlighted with the arrow is the mechanical micro switch trigger mechanism. When the switch is depressed pin 15 of the ATMega48v senses connection to ground from the NC connection through the switch. The spring loaded microswitch returns to open when not depressed. The microcontroller will only fire on the falling edge, leaving the trigger depressed will not allow the gun to fire until the microcontroller senses pin high again.</p>
+<h2 id="field-test">Field Test and Failure</h2>
 
-<p>The Arduino Uno used in the final design operates at 5v, while the paintball gun at 3.3v. To compensate for this difference, a voltage divider (as seen in Figure 9) was designed. This was an effective design as power draw by the paintball gun was nonexistent and the Arduino was wall powered, thus losses through the resistors were deemed acceptable.</p>
+<p>During the final field test, we added the compressed-air line and paintballs. Those items had not been included during the earlier load testing and motor tuning. The extra mass overloaded the tilt servo: it stalled and eventually suffered internal gear damage.</p>
 
-<p>When you want to aim something but only have the perspective from another object, it is difficult. We wanted to take the webcam image and point the gun at a point in which the camera sees.</p>
+<p>The failure was not a mysterious control problem. We had sized and balanced the axis for an incomplete payload. The correct lesson was to test the entire moving assembly—including hoses, ammunition, cables, and their changing forces—through its full range of motion before field use.</p>
 
-<p>First, I tried the simplest approach and assumed they saw the same thing. The shots were off by a lot and it was most noticeable on the edges of the frame.</p>
+<h2 id="results">What Worked, What Did Not</h2>
 
-<p>We needed to get the target in 3D space. First convert the 2D image seen from the camera. It is a 640 x 480 output, from an online source it was found the FOV was 60 Deg and from the aspect ratio of 4:3. X had a view of 48 Deg and the y had a view of 36 Deg</p>
+<p>The prototype completed the full loop: it detected a coloured object, converted the observation into motor positions, aimed the two-axis platform, and activated the electronic trigger. That demonstrated that the mechanical, vision, embedded, and motor-control subsystems could work together.</p>
 
-<p>Next, we had to place this point in 3D space, we were missing a distance. Don't tell anyone we just used a constant (10 m). Most things we were going to shoot were far enough to avoid rebound, and it wouldn't be accurate enough to hit anything further.</p>
+<p>It was not, however, a precisely characterized system. The fixed-distance model, approximate camera geometry, one-frame-per-second processing rate, and unmeasured hit rate prevent a stronger accuracy claim. The final payload also exceeded the tilt axis's capacity.</p>
 
-<p>Now with spherical coordinates now in spherical coordinates we convert to Cartesian to move our origin to get the position relative to the gun. Getting it is simple as adding the difference in the distance between the camera and the gun, shifting the coordinate system</p>
+<p>If I rebuilt it, I would:</p>
 
-<p>We are not done yet. The motors are looking for angle to be at. We do one more coordinate transformation and send the horizontal angle to the horizontal servo motor and the vertical to the vertical motor.</p>
+<ul>
+  <li>weigh and balance the complete payload before selecting the motors;</li>
+  <li>calibrate the camera and measure the camera-to-payload transform;</li>
+  <li>record processing, communication, and motion latency separately;</li>
+  <li>log controller gains, response curves, and repeatable accuracy tests;</li>
+  <li>use a lighter housing and include a safety factor for changing loads; and</li>
+  <li>require a physical, human-controlled firing interlock.</li>
+</ul>
 
-<h3 id="it-takes-time-to-do-things">It takes time to do things</h3>
+<p>The most valuable result was not the turret itself but the systems lesson: a prototype is only as reliable as its least-tested assumption. In this case, incomplete payload testing and weak calibration mattered more than the sophistication of the controller.</p>
 
-<p>It takes time for the motor to move and get up to speed, and it takes time for the projectile to reach its moving target. We needed to predict where the object will be and in what direction we needed to shoot to hit it.</p>
+<h2 id="references">References</h2>
 
-<p>Built in the coordinate transformation function is a target prediction that can be used to estimate where the target will be in a defined period of time. It is using simple linear extrapolation of the position based the targets current velocity, illustrated in Figure 5.</p>
-
-<p>Figure 5: Linear extrapolation of a velocity vector</p>
-
-<p>The velocity is estimated by comparing the current and previous frame and observing how far the centres of the object have moved. Using this distance and the time elapsed, the velocity of the object can be found. To predict the next position the current position is taken and added to the velocity times a defined period of 'leading' time which represents how far ahead we would like to predict. Longer periods of leading time can be used to track fast moving or long-distance targets. However, accuracy will likely decrease with longer leading times.</p>
-
-<p>We had to make some compromises in our code, to bring on the code. We started trying to do most of the calculation on the Arduino. That ended quickly when we wanted to use the OpenCV library.</p>
-
-<p>We had a laptop which was already getting up there in age being 6 years old at the time. It could only process 1 frame per second. We reduced the complexity of the calculation, reduced the camera resolution by half.</p>
-
-<p>The first step is to retrieve a frame from the camera. The camera being used is the Logitech C270 HD Webcam, with a frame displaying 640 by 480 pixels. This gives a total pixel count of 640*480 = 307200 pixels. Each pixel contains 3 numbers to define its state. The frame uses RGB(red, green and blue), each colour is a number between 0 and 255 which fits in one byte. The frame is written to a file and blurred slightly to reduce noise and make contours of greater uniformity.</p>
-
-<h2>Conclusion</h2>
-
-<p>During field testing, the compressed air line and paintballs were added to the paintball sentry. As this additional mass was not accounted for during initial testing and motor tuning, the tilt servo motor was overloaded causing it to stall and eventually caused internal gear damage. Future designs should account for masses added to the gun during use. Additionally, alternate housing designs should be considered to reduce weight. </p>
-
-<p>Future projects should consider using the HerkuleX motor line as their serial communication and internal PID control made for excellent prototyping. </p>
-
-<p>A functional paintball sentry turret was successfully constructed. It successfully tracked targets of a designated color, transformed coordinates of the targets into motor positions, engaged the motors to reorient to aim at the target, and fired paintballs precisely and with reasonable accuracy. With the success a few lessons were learned, the largest being the importance of sizing an adequate motor and balancing the load
-</p>
+<ul>
+  <li><a href="https://www.logitech.com/en-ae/products/webcams/c270-hd-webcam.html">Logitech C270 technical specifications</a></li>
+  <li><a href="https://www.tme.eu/Document/b3a2dd0e8bfa9f51033b5c1a0e65d5ea/drs-0101.pdf">HerkuleX DRS-0101/DRS-0201 user manual</a></li>
+</ul>

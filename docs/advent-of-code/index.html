@@ -4,33 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Advent of Code</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
@@ -53,7 +39,7 @@ o/@'%',\o
 '^^^N^^^`</code></pre>
 
 
-<p>Race to find the solution to problems as fast as you can using any language resource you can. I have participated in Advent of Code since 2018, but unfortunately missed 2020.</p>
+<p>Advent of Code is a race to solve programming problems as quickly as you can, using any language or resources you like. I have participated since 2018, although I missed 2020.</p>
 
 <ul>
   <li><a href="#2019">2019</a></li>
@@ -63,10 +49,10 @@ o/@'%',\o
 
 <h2 id="2019">2019</h2>
 
-<p>In 2018 my goal was to complete all the problems. This year I will focus on writing clean code and writing more about my experience.</p>
+<p>In 2018, my goal was to complete all the problems. In 2019, I focused on writing clean code and documenting more of my experience.</p>
 
-<p>You can find all of these solutions on Github: <a href="https://github.com/lazydancer/Advent-of-Code-2019">lazydancer/Advent-of-Code-2019</a></p>
- 
+<p>You can find all of these solutions on GitHub: <a href="https://github.com/lazydancer/Advent-of-Code-2019">lazydancer/Advent-of-Code-2019</a>.</p>
+
 <ul>
     <li><a href="#1">Day 1</a></li>
     <li><a href="#2">Day 2</a></li>
@@ -84,97 +70,97 @@ o/@'%',\o
 
 <h3>Day 1: The Tyranny of the Rocket Equation</h3>
 
-<p>For Part 1, we simply need to divide each module weight by 3 and subtract 2. The only thing in my code that is unusual is the '//' which is an integer divide. It acts as a round down function.</p>
+<p>For Part 1, we simply divide each module's mass by 3, round down, and subtract 2. The only unusual part of my code is <code>//</code>, Python's floor-division operator.</p>
 
-<p>For Part 2, we need to account for the extra weight of the fuel. This is done with a while loop where it looks for values which would add more fuel. When the fuel gets less than 8.9999... the result will be 0.</p>
+<p>For Part 2, we need to account for the mass of the fuel itself. A <code>while</code> loop repeatedly calculates the extra fuel until the formula returns zero or a negative value.</p>
 
-<p>The tyranny of the rocket equation relates to the ideal rocket equation. Which is interesting to derive. We have the follow the rule of conservation of momentum where the momentum in a closed system needs to remain constant.</p>
+<p>The puzzle's title refers to the ideal rocket equation, which is interesting to derive. We begin with conservation of momentum: the total momentum of a closed system remains constant.</p>
 
 <div style="margin: 0 auto; max-width: 405px">
-<img src="Var_mass_system.svg"/> 
+<img src="Var_mass_system.svg" alt="Diagram of a variable-mass rocket system"/>
 </div>
 
-<p>All this simplifies to... mdv = v_exhaust * dm</p>
+<p>With an appropriate sign convention, the momentum balance simplifies to <code>m&nbsp;dv = -v_exhaust&nbsp;dm</code>.</p>
 
-<p>This makes sense the change in the momentum of the ship is the change in mass of the ship times the exhaust speed</p>
+<p>In other words, the change in the ship's momentum is balanced by the momentum carried away by the exhaust.</p>
 
-<p>Rearranging and integrating both sides with respect to time and knowing 1/x integrates to ln(x) and ln(a) - ln(b) = ln(a/b). Finds the ideal rocket equation.</p>
+<p>Rearranging and integrating, using the facts that the integral of <code>1/x</code> is <code>ln(x)</code> and that <code>ln(a) - ln(b) = ln(a/b)</code>, gives the ideal rocket equation:</p>
 
-<p>v_final - v_initial = v-exhaust * ln(m_initial / m_final)</p>
+<p><code>v_final - v_initial = v_exhaust * ln(m_initial / m_final)</code></p>
 
 <div id="2"></div>
 <h3>Day 2: 1202 Program Alarm</h3>
 
-<p>For part 1, we need to run a program which would set the pointer every 4 numbers. This is done with a simple for loop but not robust if another size of jump is needed.</p>
+<p>For Part 1, we run a program whose instruction pointer advances four positions after each instruction. A simple <code>for</code> loop works here, although it would not handle instructions of different lengths.</p>
 
-<p>For part 2, we iterate over the program to find when a result is a desired number. The inputs are changed till the result is given. With only 100 possible values for the two. Leads to only 10,000 combinations and since order matters we look at the permutations using the built-in itertools module.</p>
+<p>For Part 2, we vary the two inputs until the program produces the desired result. Each input has 100 possible values, so there are only 10,000 ordered pairs to test. I generated them with the built-in <code>itertools.product</code> function.</p>
 
 
 <div id="3"></div>
 <h3>Day 3: Crossed Wires</h3>
 
-<p>This one was done in Rust</p>
+<p>I solved this one in Rust.</p>
 
-<p>For Part 1, we can find the path each wire takes, creating a vector of locations. Finding where the two wires intersect is looking at where both wires end at a location. We can use a set data type to find the union, in this case a HashSet finding an intersection.</p>
+<p>For Part 1, we trace each wire and store the locations it visits. A <code>HashSet</code> makes it easy to find the intersection of those two sets of locations.</p>
 
-<p>For Part 2, we look for the shortest manhattan distance along the path of the wires. </p>
+<p>For Part 2, we find the intersection reached in the fewest combined steps along the two wires.</p>
 
 
 <div id="4"></div>
 <h3>Day 4: Secure Container</h3>
 
-<p>Part 1, we can find adjacent cells by taking a copy, shifting it by one and comparing against the original.</p>
+<p>For Part 1, we can find adjacent matching digits by shifting a copy of the sequence by one position and comparing it with the original.</p>
 
-<p>Part 2, we can use a BTreeMap and count all of the numbers given finding if any are equal to 2.</p>
+<p>For Part 2, we can count the length of each run of matching digits and check whether any run has exactly two digits.</p>
 
 <div id="5"></div>
 <h3>Day 5: Sunny with a Chance of Asteroids</h3>
 
-<p>Back to Python</p>
+<p>Back to Python.</p>
 
-<p>Part 1, using the old code from day 2, we had to introduce new functions like input and output. The INPUT variable I made a global constant</p>
+<p>For Part 1, I extended the code from Day 2 with input and output instructions. I made the <code>INPUT</code> value a global constant.</p>
 
-<p>Part 2, even more functions were added and we needed to separate the pointer from the for loop and introduced more functions</p>
+<p>For Part 2, I added more instructions and separated the instruction pointer from the <code>for</code> loop.</p>
 
 <div id="6"></div>
 <h3>Day 6: Universal Orbit Map</h3>
 
-<p>For part 1, we can set up a map which looks at what planet it orbits. For each planet going down the chain to the base. Finding the base is done by taking the difference between two sets. The 'guide' is a hashmap for really quick lookup values</p>
+<p>For Part 1, we create a map from each object to the object it orbits, then follow each chain back to the root. The root can be found by taking the difference between the sets of parents and children. A hash map makes each lookup quick.</p>
 
-<p>For part 2, we can find the path of YOU and SAN back to the base element and the paths will be common until a divergent step. Add up the remain elements that aren't common to find the paths between them.</p>
+<p>For Part 2, we trace the paths from <code>YOU</code> and <code>SAN</code> back to the root. After removing the shared portion, the lengths of the remaining paths give the number of orbital transfers between them.</p>
 
 <div id="7"></div>
 <h3>Day 7: Amplification Circuit</h3>
 
-<p>For part 1, we can use the itertools library and use the permutations function to get the result of the max</p>
+<p>For Part 1, we use <code>itertools.permutations</code> to try every phase setting and keep the maximum output.</p>
 
-<p>For part 2, I didn't get it done in the time I had. I think you need to keep the state of the program. I will come back to this; I will try to create a stateful amplifier class</p>
+<p>For Part 2, I did not finish in the time I had. The program needs to retain its state between outputs, so I planned to return to it with a stateful amplifier class.</p>
 
 <div id="8"></div>
 <h3>Day 8: Space Image Format</h3>
 
-<p>For part 1, we can split the transmission into different chunks and count the layer with the fewest 0 by using the min and count function</p>
+<p>For Part 1, we split the transmission into layers and use <code>min</code> and <code>count</code> to find the layer with the fewest zeroes.</p>
 
-<p>For part 2, we just send to a function which returns 1 or 0 the first layer it sees them</p>
+<p>For Part 2, a function examines each pixel position from front to back and returns the first non-transparent value, either 0 or 1.</p>
 
 <div id="9"></div>
 <h3>Day 9: Sensor Boost</h3>
 
-<p>After debugging for a while, I have left this one where it is. I hope to come back to this challenge</p>
+<p>After debugging for a while, I left this one unfinished. I hope to return to the challenge.</p>
 
 <div id="10"></div>
 <h3>Day 10: Monitoring Station</h3>
 
-<p>For part one I selected an asteroid to check if it had the most lines of sight by creating an expanding box from the asteroid and using any asteroids as casting shadows on the ones behind it</p>
+<p>For Part 1, I tested each asteroid's line of sight by expanding a box around it and treating nearer asteroids as shadows that block those behind them.</p>
 
 
 <h2 id="2018">2018</h2>
 
-<p>[Advent of Code](https://adventofcode.com/) is an annual programming competition to complete 25 challenges in December. It's a way to grow as a programmer, through solving problems and reviewing others' code. In this article I will cover two things I learned about this year and try to convince you to join next year's competition.</p>
+<p><a href="https://adventofcode.com/">Advent of Code</a> is an annual programming event with 25 challenges released throughout December. It is a way to grow as a programmer by solving problems and reviewing other people's code. In this section, I cover two things I learned that year and try to convince you to join the next event.</p>
 
 <h3>1. Assembly Language</h3>
 
-<p>I have always be interested in how computers work, *see* [building a transistor from scratch](https://pucula.com/notes/making-a-transistor-from-scratch-part-1.html). I have never had the chance to program in assembly. That changed on [Day 16](https://adventofcode.com/2018/day/16), the challenge was to run a new programming language called elf code. Elf code looked almost identical to assembly.</p>
+<p>I have always been interested in how computers work; see <a href="/making-a-transistor">Making a Transistor</a>. I had never had the chance to program in assembly. That changed on <a href="https://adventofcode.com/2018/day/16">Day 16</a>, when the challenge introduced a small instruction set called Elfcode. Elfcode looked much like assembly.</p>
 
 <div class="highlight"><pre class="highlight"><code>
 4 0 2 0
@@ -191,13 +177,13 @@ o/@'%',\o
 </code></pre>
 </div>
 
-<p>The first number is the opcode, which could represent 1 of 16 operations, 'add', 'mul', 'mov'. The second and third were inputs and the forth was what register to use for the output.</p>
+<p>The first number is the opcode, which could represent one of 16 operations, such as <code>add</code>, <code>mul</code>, or <code>mov</code>. The second and third numbers are inputs, and the fourth identifies the output register.</p>
 
-<p>First, I wrote the code in Python. It turned out way too slow, even with pypy and a better data structure. I got it down to 1/10th of the original but after 3 hours, I stopped it.</p>
+<p>First, I wrote the code in Python. It was far too slow, even with PyPy and a better data structure. I reduced the runtime to one-tenth of the original, but stopped it after three hours.</p>
 
-<p>To solve it, you need to watch how the elf code is being executed, find the pattern and simplify the logic. I was curious if this could be completed by running right on the hardware.</p>
+<p>To solve it efficiently, you need to watch how the Elfcode executes, find the pattern, and simplify the logic. I was curious whether the original program could instead run directly on the hardware.</p>
 
-<p>Using an intermediate step to C, below is a snippet of the assembly. ';' is a comment. The 'l01', 'l02', 'l03' and 'l07' are labels. For example the first command is jmp l17, which is jump to label l17.</p>
+<p>Using C as an intermediate step, I produced the assembly excerpt below. A semicolon starts a comment, and <code>l01</code>, <code>l02</code>, <code>l03</code>, and <code>l07</code> are labels. For example, the first command is <code>jmp l17</code>, which jumps to label <code>l17</code>.</p>
 
 <pre><code>
       jmp       l17           ;  L00: goto *jump_table[0+16+1]; //addi 3 16 3
@@ -215,12 +201,12 @@ l03:  mov       rax, r11      ;  L03: reg[5] = reg[1] * reg[2]; //mulr 1 2 5
 l07:  add       r10, r11      ;  L07: reg[0] = reg[1] + reg[0]; //addr 1 0 0
 </code></pre>
 
-<p>In the end the assembly was not fast enough, even being roughly 20x faster than my original Python implementation.</p>
+<p>In the end, the assembly still was not fast enough, despite being roughly 20 times faster than my original Python implementation.</p>
 
-<p>Along the way I learned x86-64 commands, registers, flags and jump commands. I also learned why assembly is not written. This code ran about as fast as the C code that I made but not being portable between different computers and being somewhat hard to follow. Below is the code to write a single character to the screen.</p>
+<p>Along the way, I learned about x86-64 instructions, registers, flags, and jumps. I also learned why assembly is rarely written by hand. This code ran about as fast as my C version, but it was harder to follow and less portable. Below is code that writes a value to standard output.</p>
 
 <pre><code>print:
-      mov       [value], r10     
+      mov       [value], r10
       mov       rax, 1           ; system call for write
       mov       rdi, 1           ; file handle 1 is stdout
       mov       rsi, value       ; address of string to output
@@ -228,16 +214,16 @@ l07:  add       r10, r11      ;  L07: reg[0] = reg[1] + reg[0]; //addr 1 0 0
       syscall                    ; invoke operating system to do the write
       mov       rax, 60          ; system call for exit
       xor       rdi, rdi         ; exit code 0
-      syscall                    ; invoke operating system to exit 
+      syscall                    ; invoke operating system to exit
 </code></pre>
 
-<p>All the code can be found on my [github](https://github.com/lazydancer/Advent-of-Code-2018/tree/master/Day%2019)</p>
+<p>All the code can be found on <a href="https://github.com/lazydancer/Advent-of-Code-2018/tree/master/Day%2019">GitHub</a>.</p>
 
 <h3> 2. Python Imports</h3>
 
-<p>Most of the time I avoid Python imports; I found the default data types do the job. During these challenges, I have come to love defaultdict, copy, deque. Also networkx for building networks and re for regular expressions</p>
+<p>Most of the time, I avoid Python imports because the built-in data types do the job. During these challenges, however, I came to appreciate <code>defaultdict</code>, <code>copy</code>, and <code>deque</code>, as well as NetworkX for graphs and <code>re</code> for regular expressions.</p>
 
-<p><strong>defaultdict</strong> - Having a set value for when nothing exist is a very useful feature</p>
+<p><strong>defaultdict</strong> — Supplying a default value for a missing key is very useful.</p>
 
 <pre><code>somedict = {}
 print(somedict[3]) # KeyError
@@ -245,23 +231,23 @@ print(somedict[3]) # KeyError
 someddict = defaultdict(int)
 print(someddict[3]) # print int(), thus 0</code></pre>
 
-<p><strong>copy</strong> - Because Python calls list by reference this is useful to keep things functional</p>
+<p><strong>copy</strong> — Because variables can refer to the same mutable list, copying is useful when you want to avoid changing the original.</p>
 
 <pre><code>import copy
 copy.copy(x)
 copy.deepcopy(x)</code></pre>
 
 
-<p><strong>deque</strong> - A double-ended queue, useful for when rotation is needed with a rotate function</p>
+<p><strong>deque</strong> — A double-ended queue, useful when efficient appends, pops, or rotation are needed.</p>
 
 <pre><code>d = deque(xrange(10))
 d.rotate(2)</code></pre>
-**networkx** - This was useful for all types of graph equations. Shortest path was used many times
+<p><strong>NetworkX</strong> — This was useful for many graph problems; I used its shortest-path functions several times.</p>
 
 <pre><code>graph = networkx.Graph()
 # ...adding nodes...
 result = networkx.shortest_path(graph)</code></pre>
-<p><strong>re</strong> - This is a very popular library I have tried to avoid it.</p>
+<p><strong>re</strong> — This popular regular-expression library was one I had previously tried to avoid.</p>
 
 <p><i>Some people, when confronted with a problem, think "I know, I'll use regular expressions." Now they have two problems.</i></p>
 
@@ -269,43 +255,9 @@ result = networkx.shortest_path(graph)</code></pre>
 list(map(int, re.findall(r'-?\d+', line)))
 </code></pre>
 
-<p>During the challenge, I read as much as I coded. Reading other peoples code was enlightening. You saw how they approached the problem and what trade-offs they chose.</p>
+<p>During the challenge, I read as much as I coded. Reading other people's code was enlightening: I could see how they approached each problem and which trade-offs they chose.</p>
 
-<p>Thank you <a href="http://was.tl/">Eric Wastl</a> for creating advent of code and everybody that shared their solutions online. I learned a lot.</p>
+<p>Thank you to <a href="http://was.tl/">Eric Wastl</a> for creating Advent of Code, and to everyone who shared solutions online. I learned a lot.</p>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

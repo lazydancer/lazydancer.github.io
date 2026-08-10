@@ -14,44 +14,46 @@ description: Implementing a ray tracer with multiple methods
     </a>
 </div>
 
-<p>As a learning exercise, I recently completed Peter Shirley's "Ray Tracing in One Weekend." I am always impressed by the power of computer graphics and how much can be achieved with just a few lines of code, especially when performance is not a primary concern. In this post, I hope to share some of the key takeaways and insights I gained from this experience, as well as provide an overview of my journey in creating a ray tracer.</p>
-<img src="Untitled.png" alt="Untitled.png">
-<p>I found the project to be an ideal balance of complexity and flexibility. It is big enough to require breaking things apart and making design choices, while still being small enough to keep the program manageable. Additionally, I found the output of the ray tracer to be incredibly satisfying, as it is a great visualization of the code and the results of collision detection and matrix mapping</p>
-<p>This is the third ray tracer I have created. The first one I wrote was in Python, but it was too slow. The second was in Python with Numpy, which was faster, but the linear maps were confusing. The third one I wrote in Rust. Through this journey, I have learned a lot and I hope that by sharing my experience, it will inspire others to try their hand at creating their own light simulator</p>
+<p>As a learning exercise, I recently completed Peter Shirley's <em>Ray Tracing in One Weekend</em>. I am always impressed by the power of computer graphics and how much can be achieved with a small amount of code, especially when performance is not the primary concern. In this post, I share what I learned while creating a ray tracer.</p>
+<img src="Untitled.png" alt="Ray-traced scene containing spheres with diffuse, metallic, and glass materials">
+<p>The project struck an ideal balance between complexity and flexibility. It was large enough to require decomposition and design choices, but small enough to remain manageable. Its output was also incredibly satisfying: the rendered image made the results of the collision detection and coordinate transformations visible.</p>
+<p>This was the third ray tracer I created. The first was written in Python, but it was too slow. The second used Python and NumPy, which was faster, although I found the array operations confusing. I wrote the third in Rust. I learned a great deal from the progression, and I hope it inspires others to try creating a light simulator of their own.</p>
 <h2 id="python">Python</h2>
-<p>Python is an awesome language I use everyday in a variety of tasks and most of the time the speed of the language is not the bottleneck. Python became the bottleneck even after optimizing as much as I could without reverting to C calls. I knew I was fighting an uphill battle and without large algorithm improvements I couldn&#39;t squeeze any more out of it without changing the base datatype. </p>
-<h2 id="numpy">Numpy</h2>
-<p>Numpy is a Python library which stores and operates on highly optimized multi-dimensional arrays. This combined with linear functions makes it very fast. Using the CPU&#39;s linear accelerators such as BLAS and LAPACK. In the future I wish to try again with GPU, there doesn&#39;t seem to be much support outside of the CUDA API.</p>
-<p>Writing linear maps was a difficult but good learning experience. Some things I learned but might only apply to this narrow case</p>
+<p>Python is an excellent language that I use every day for many tasks, and its speed is rarely the bottleneck. In this project, however, Python remained the bottleneck even after I optimized as much as I could without moving work into compiled code. Without a major algorithmic improvement, I could not extract much more performance without changing the underlying data representation.</p>
+<h2 id="numpy">NumPy</h2>
+<p>NumPy stores and operates on optimized multidimensional arrays. Vectorized operations move loops into compiled code and can use optimized numerical libraries such as BLAS and LAPACK. That made the second implementation much faster. In the future, I would like to try GPU acceleration.</p>
+<p>Writing vectorized array operations was difficult but educational. A few observations from this particular implementation were:</p>
 <ul>
-<li>Index masks are faster than boolean masks</li>
-<li>Vectorization is key but can make things confusing. This was the first time I heard of the Einstein summation notation &quot;np.einsum(&#39;ij, ij-&gt;i&#39;, m, directions)&quot;</li>
-<li>32-bit float was the fastest, 64-bit float was slower, 16-bit float slowest</li>
+<li>Index masks were faster than Boolean masks.</li>
+<li>Vectorization was key, but it could make the code harder to follow. This was the first time I encountered Einstein summation notation: <code>np.einsum('ij,ij-&gt;i', m, directions)</code>.</li>
+<li>32-bit floating point was fastest in my tests; 64-bit was slower, and 16-bit was slowest.</li>
 </ul>
 <p>And the results looked okay:</p>
-<img src="Untitled%201.png" alt="Untitled%201.png">
+<img src="Untitled%201.png" alt="Scene rendered by the NumPy ray tracer">
 <h2 id="rust">Rust</h2>
-<p>I wanted to rewrite it in a faster language. I have started working on it in Rust. </p>
-<p>Taking 5,000 rays per pixel I created this image in 12 minutes. I also learned a lot about Rust structure and writing it effectively. Here is the build up looks like</p>
-<img src="Untitled%202.png" alt="Untitled%202.png">
-<p>219 ms - 1 ray per pixel - 275,800 rays</p>
-<img src="Untitled%203.png" alt="Untitled%203.png">
-<p>1 s - 7 rays per pixel - 1,930,600 rays</p>
-<img src="Untitled%204.png" alt="Untitled%204.png">
-<p>10 s - 85 rays per pixel - 23,443,000 rays</p>
-<img src="Untitled%205.png" alt="Untitled%205.png">
-<p>116s - 1000 rays per pixel - 275,800,000 rays</p>
-<img src="Untitled.png" alt="Untitled.png">
-<p>1124s (18.7 mins) - 10,000 rays per pixel - 2,758,000,000 rays</p>
-<p>Writing these ray tracers made me realize why ray tracing isn&#39;t the default compared to rasterized rendering even though it could look better and easier to program.  There is such a large speed boost when using rasterized rendering that you can have more complex scenes. Computers are fast for doing numerical operations but also the world is full of unfathomably large numbers too. A 100W light bulb would output 10^20 photons (assume 100% efficient, 600 nm light). The latest graphics card can achieve around 10^13 floating operations per second, which is crazy fast, but still 7 orders of magnitude off for each photon to have 1 operation per second. There are many things that can be done to speed it up and we don't need to simulate all of them.  </p>
+<p>I rewrote the ray tracer in Rust for better performance and learned a great deal about structuring Rust programs effectively. At 5,000 rays per pixel, it produced an image in about 12 minutes. The sequence below shows how additional samples reduce noise:</p>
+<img src="Untitled%202.png" alt="Rust ray-tracer output at one ray per pixel">
+<p>219 ms — 1 ray per pixel — 275,800 rays</p>
+<img src="Untitled%203.png" alt="Rust ray-tracer output at seven rays per pixel">
+<p>1 s — 7 rays per pixel — 1,930,600 rays</p>
+<img src="Untitled%204.png" alt="Rust ray-tracer output at 85 rays per pixel">
+<p>10 s — 85 rays per pixel — 23,443,000 rays</p>
+<img src="Untitled%205.png" alt="Rust ray-tracer output at 1,000 rays per pixel">
+<p>116 s — 1,000 rays per pixel — 275,800,000 rays</p>
+<img src="Untitled.png" alt="Rust ray-tracer output at 10,000 rays per pixel">
+<p>1,124 s (18.7 minutes) — 10,000 rays per pixel — 2,758,000,000 rays</p>
+<p>Writing these ray tracers helped me understand why rasterization has traditionally been preferred for real-time rendering, even when ray tracing can be more intuitive to program and produce more realistic lighting. Rasterization's speed allows more complex scenes. Computers are fast at numerical operations, but the physical world contains enormous numbers: an idealized 100 W source emitting only 600 nm light would release roughly 3 × 10<sup>20</sup> photons per second. Even hardware capable of 10<sup>13</sup> floating-point operations per second would be about seven orders of magnitude short of performing one operation per emitted photon. Fortunately, a renderer does not need to simulate every photon, and many sampling and acceleration techniques make the problem tractable.</p>
 <p>I'm excited to continue learning more about ray tracers and things like:</p>
 <ul>
 <li>GPU acceleration</li>
 <li>Neural network denoising</li>
-<li>Optimized collision detection (ex. AABB)</li>
-<li>Improved sampling methods (ex. PDFs)</li>
+<li>Optimized collision detection (e.g., AABBs)</li>
+<li>Improved sampling methods (e.g., probability density functions)</li>
 </ul>
-<p><a href="https://raytracing.github.io/books/RayTracingInOneWeekend.html">https://raytracing.github.io/books/RayTracingInOneWeekend.html</a></p>
-<p><a href="https://www.scratchapixel.com/">https://www.scratchapixel.com/</a></p>
-<p><a href="https://bheisler.github.io/post/writing-raytracer-in-rust-part-1/">https://bheisler.github.io/post/writing-raytracer-in-rust-part-1/</a></p>
-<p><a href="https://www.shadertoy.com/">https://www.shadertoy.com/</a></p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://raytracing.github.io/books/RayTracingInOneWeekend.html"><em>Ray Tracing in One Weekend</em></a></li>
+<li><a href="https://www.scratchapixel.com/">Scratchapixel</a></li>
+<li><a href="https://bheisler.github.io/post/writing-raytracer-in-rust-part-1/">Writing a Raytracer in Rust</a></li>
+<li><a href="https://www.shadertoy.com/">Shadertoy</a></li>
+</ul>

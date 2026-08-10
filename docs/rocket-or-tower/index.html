@@ -4,125 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Rocket or Tower</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
 <h1>Rocket or Tower</h1>
 
-<p>Recently I started working on <a href="https://fast.ai">fast.ai</a>; this is my attempt at creating a network.</p>
+<p>I recently started working through the <a href="https://fast.ai">fast.ai</a> course. This is my first attempt at training an image classifier.</p>
 
 <h2>Attempt One</h2>
 
-<p>My training set contains 10 rockets and 10 towers.</p>
+<p>My training set contained 10 rockets and 10 towers.</p>
 
-<img src="tower.png" />
+<img src="tower.png" alt="Examples from the rocket-and-tower training set" />
 
-<p>Using the three-line program from the fast.ai library for the precompiled model <a href="https://github.com/KaimingHe/deep-residual-networks">resnet</a></p>
+<p>I used the fast.ai library to fine-tune a pretrained <a href="https://github.com/KaimingHe/deep-residual-networks">ResNet</a> model with only a few lines of code.</p>
 
-<p>0 is more rocket-like, 1 is more building-like.</p>
+<p>A prediction near 0 is more rocket-like; one near 1 is more tower-like.</p>
 
-<p>With only 10 examples of each, it is amazing how well it did, only misclassifying the CN tower just barely as a rocket.</p>
+<p>With only 10 examples of each class, it performed surprisingly well. It barely misclassified the CN Tower as a rocket.</p>
 
-<img src="result.png" width="722px" />
+<img src="result.png" width="722px" alt="Predictions from the first rocket-or-tower model" />
 
 <h2>Attempt Two</h2>
 
-<p>I added a lot more photos to about 300 each for training and 15 for the validation.</p>
+<p>I expanded the dataset to about 300 training images and 15 validation images per class.</p>
 
-<p>This time I added data augmentation, variable learning rates and unfreezing the model.</p>
+<p>This time, I added data augmentation, a changing learning rate, and a second training stage with the model unfrozen.</p>
 
 <h3>Data Augmentation</h3>
 
-<p>Modify the image slightly to known effects of a camera. These are transformations that shift, zoom and flip the images. These are fed into the learning like any other image.</p>
+<p>Data augmentation applies realistic transformations to the training images, such as shifts, zooms, and flips. The transformed versions are then used as additional training examples.</p>
 
-<img src="aug.png" />
+<img src="aug.png" alt="Augmented versions of the rocket-and-tower images" />
 
 <h3>Stochastic Gradient Descent with Restarts</h3>
 
-<p>When a network is learning a function, it needs to start off high and reduce to gain more accuracy. This is included but also is restarted every epoch. This helps generalize the network by trying to avoid narrow minimums, creating a learning rate like this...</p>
+<p>I used a cyclical learning-rate schedule that starts high, decreases during a cycle, and then restarts. Varying the learning rate this way can help the optimizer move out of narrow local regions of the loss surface.</p>
 
-<img src="learning.png" />
+<img src="learning.png" alt="Cyclical learning-rate schedule" />
 
-<p>This is improved a little bit more by slowing down the learning rate on the later epochs.
+<p>I refined the schedule by using lower learning rates in the later epochs.</p>
 
-<img src="learning2.png" />
+<img src="learning2.png" alt="Learning-rate schedule with lower rates in later epochs" />
 
-<h3>Training the precomputed Model</h3>
+<h3>Training the Pretrained Model</h3>
 
-<p>Before, training was done on the last few layers. This opens the beginning layers. Also much lower learning rates are used in decreasing order to the earlier layers.</p>
+<p>Initially, I trained only the model's final layers. I then unfroze the earlier layers and trained them with progressively lower learning rates, using the smallest rate near the input.</p>
 
 <h3>Result</h3>
 
-<p>96.6% accuracy, with one error in classification.</p>
+<p>The model reached 96.6% accuracy, with one classification error.</p>
 
-<p>The confusion matrix output helped find what values were misclassified.</p>
+<p>The confusion matrix showed which class had been misclassified.</p>
 
-<img src="confusion.png" />
+<img src="confusion.png" alt="Confusion matrix for the rocket-or-tower classifier" />
 
-<p>Below are the images it was most uncertain of, including the incorrect labeling of the rocket on the bottom left.</p>
+<p>Below are the images about which the model was least certain, including the incorrectly labelled rocket at the bottom left.</p>
 
-<img src="result2.png" width="722px"/>
+<img src="result2.png" width="722px" alt="Images with the highest classification losses" />
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

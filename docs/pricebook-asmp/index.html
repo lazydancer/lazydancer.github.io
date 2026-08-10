@@ -4,33 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Pricebook ASMP</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
@@ -40,7 +26,7 @@
         <svg aria-hidden="true" viewBox="0 0 16 16">
             <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
         </svg>
-        <span>Mod</span><span></span>
+        <span>Mod</span>
     </a>
     <a class="github-icon" href="https://github.com/lazydancer/pricebook-asmp-server" aria-label="View Pricebook ASMP Server on GitHub">
         <svg aria-hidden="true" viewBox="0 0 16 16">
@@ -51,10 +37,10 @@
 </div>
 
 <p>
-    I built Pricebook ASMP to bring clarity to the chaotic, player-driven economy on asmp.cc. Shops 
-    are scattered across the world, prices shift constantly, and waystones form a fast-travel network. 
-    Pricebook lets players search for items, track price trends, and find the nearest waystone to any shop. 
-    It combines a Fabric mod that discovers in-world listings with a SQLite API that preserves every 
+    I built Pricebook ASMP to bring clarity to the chaotic, player-driven economy on asmp.cc. Shops
+    are scattered across the world, prices shift constantly, and waystones form a fast-travel network.
+    Pricebook lets players search for items, track price trends, and find the nearest waystone to any shop.
+    It combines a Fabric mod that discovers in-world listings with a SQLite API that preserves every
     change as an append-only timeline.
 </p>
 
@@ -64,7 +50,7 @@
     The first challenge was getting useful state out of Minecraft without drowning the network.
     <code>ShopScanner</code> watches chunk loads, parses sign text into structured entries, and keeps a
     <em>snapshot cache</em> keyed by chunk. Every scan is diffed against the last known snapshot; if
-    nothing changed we short-circuit instead of re-sending identical payloads. That keeps the client
+    nothing changed, we short-circuit instead of resending identical payloads. That keeps the client
     responsive and the server's append-only log clean.
 </p>
 
@@ -154,15 +140,15 @@ public void bootstrap() {
 }</code></pre>
 
 <p>
-    The result is a client that survives flaky Wi-Fi, pauses cleanly when the player opens single
-    player worlds, and resumes scanning with a consistent view of server state.
+    The result is a client that survives flaky Wi-Fi, pauses cleanly when the player opens single-player
+    worlds, and resumes scanning with a consistent view of server state.
 </p>
 
 <h2>SQLite as an append-only time machine</h2>
 
 <p>
     I wanted the backend to feel like a flight recorder. SQLite plus
-    <code>better-sqlite3</code> gave me a zero-dependency bundle with transactions, WAL journaling, and
+    <code>better-sqlite3</code> gave me a compact persistence layer with transactions, WAL journaling, and
     easy backups. Opening the database aggressively enables WAL and recovers from stale
     <code>-wal</code>/<code>-shm</code> files—a practical nod to hosting on Fly.io, where process restarts are
     frequent.
@@ -194,8 +180,8 @@ public void bootstrap() {
 };</code></pre>
 
 <p>
-    Every table is designed to store <em>timeline segments</em>: the current state where
-    <code>removed_at IS NULL</code>, plus archived rows for everything that's been replaced. The schema spells
+    Every table is designed to store <em>timeline segments</em>: current rows have
+    <code>removed_at IS NULL</code>, while archived rows preserve everything that has been replaced. The schema spells
     it out directly in the column comments, which makes it easy to explain the flow or chase down odd
     edge cases later.
 </p>
@@ -247,7 +233,7 @@ CREATE INDEX IF NOT EXISTS idx_shops_item_action_removed
 
 <p>
     Reconciling is all chunk-scoped. I group incoming shops by chunk, look up the current rows, and
-    compare deterministic "state keys" (owner + item + price + action). If the state matches, I only
+    compare deterministic "state keys" (owner + item + price + amount + action). If the state matches, I only
     extend <code>last_seen_at</code>. If the sign changed, I mark the existing row as removed and insert a new
     one. Missing shops simply get a <code>removed_at</code> timestamp, which makes rewinding trivial.
 </p>
@@ -332,8 +318,8 @@ ORDER BY d.day_timestamp DESC;</code></pre>
 <h2>Putting it all together</h2>
 
 <p>
-    This build mixes client-heavy ergonomics (custom command palette, auto-complete against a remote
-    catalog, waypoint overlays) with backend rigor (normalized schema, WAL-backed durability,
+    This build mixes client-heavy ergonomics (custom command palette, autocomplete against a remote
+    catalogue, waypoint overlays) with backend rigour (normalised schema, WAL-backed durability,
     migration scripts). The append-only log means I can take any chunk of <code>scans</code>, replay it into a
     fresh database, and regenerate the same API responses—handy for checking a suspicious trade or
     stress-testing a new feature. With Fly.io manifests and Dockerfiles in the tree, Pricebook ASMP
@@ -341,39 +327,5 @@ ORDER BY d.day_timestamp DESC;</code></pre>
     analytics that make the project tick.
 </p>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>

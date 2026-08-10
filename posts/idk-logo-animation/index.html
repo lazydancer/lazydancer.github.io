@@ -6,29 +6,29 @@ description: Crafting a playful animated logo for idk
 
 <h1>idk Logo Animation</h1>
 
-<p>It's been a while since my last post, but today I want to walk you through the process of creating a logo animation for "idk." In this brief post, I'll share the steps I took to bring this logo to life.</p>
+<p>It has been a while since my last post, but today I want to walk through the process of creating a logo animation for <strong>idk</strong>. In this brief post, I share the steps I took to bring the logo to life.</p>
 
-<img src="logo.svg" width="91px"/>
+<img src="logo.svg" width="91px" alt="idk logo"/>
 
 <h2>Preparing the Grid</h2>
 
-<p>To kick things off, we need to represent the logo within a grid and then render it. For this task, we'll be using Python along with the Pillow library. The idea here is to start with all the grid elements in their initial scattered state and then animate each element one by one to form the logo. While using logic to automate this process might be an option, I found that manually crafting the animation is more intuitive and feasible.</p>
+<p>First, I represented the logo on a grid and rendered it with Python and the Pillow library. The animation begins with the grid elements scattered, then moves each one into place to form the logo. Although I could have automated the arrangement, crafting it manually was more intuitive.</p>
 
-<img src="first.gif" />
+<img src="first.gif" alt="First, frame-by-frame version of the idk logo animation" />
 
 <h2>Enhancing Animation Smoothness</h2>
 
-<p>In the initial stages, our animation may appear somewhat jittery since we're merely capturing images of the evolving grid. To enhance the quality of the animation, we'll animate the movement of individual elements. This can be achieved by computing the differences between the current grid and the subsequent one, and then smoothly transitioning the elements. We'll employ a for loop to iterate through various steps of this process.</p>
+<p>The first version looked jittery because it merely captured snapshots of the changing grid. To smooth it out, I calculated the differences between each grid and the next, then used a <code>for</code> loop to interpolate the elements' positions across several frames.</p>
 
-<img src="third.gif" />
+<img src="third.gif" alt="Smoothed animation of grid elements forming the idk logo" />
 
 
 <h2>Final Touches</h2>
 
-<p>At this stage, our animation comprises approximately 200 frames and features a limited color palette. This presents a prime opportunity for optimization. Using an optimizer, we've dramatically reduced the file size, shrinking it from 122.7 kB to a mere 13.2 kB. While the colors may exhibit slight variations post-optimization, this is an acceptable trade-off given the significant file size reduction.
+<p>At this stage, the animation had approximately 200 frames and a limited colour palette, making it a good candidate for optimisation. An optimiser reduced the file size from 122.7 kB to 13.2 kB. The colours changed slightly, but that was an acceptable trade-off for such a large reduction.
 
-To wrap up the process, we've ensured the animation is correctly sized, and any issues with transparency have been resolved by placing it on a white background.</p>
+To finish, I set the animation to the correct size and resolved its transparency issues by placing it on a white background.</p>
 
-<img src="fourth.gif" />
+<img src="fourth.gif" alt="Final optimized idk logo animation" />
 
 <p>Thanks for reading.</p>

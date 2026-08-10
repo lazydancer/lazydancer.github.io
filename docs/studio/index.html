@@ -4,33 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 
   <title>James Pucula - Studio</title>
 
   <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
-  <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('theme');
-        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch (err) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel = "stylesheet" type="text/css" href="/style.css"/>
 
 </head>
 <body>
   <header>
         <a href="/">
-  <img width="64" height="64" src="/finch_128.png"></a>
-    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
   </header>
 
   <main>
@@ -44,97 +30,63 @@
     </a>
 </div>
 
-<p>Studio converts markdown files to organized HTML pages—having the flexibility to change templates and add custom CSS and JavaScript. With static webpages your site is fast, secure and easy to deploy.</p>
+<p>Studio converts Markdown files into organized HTML pages while preserving the flexibility to change templates and add custom CSS and JavaScript. Static pages make the site fast, secure, and easy to deploy.</p>
 
-<p>I built this program during summer 2014. The purpose of this program was to improve my Haskell knowledge and to start posting online. I tried other static site generators but found they didn't meet my needs.</p>
+<p>I built this program during the summer of 2014 to improve my Haskell knowledge and start posting online. I tried other static-site generators but found that they did not meet my needs.</p>
 
-<p>At the time, I was having fun doing code golf, so I set a goal to create a static-site generator in 100 lines of Haskell. I reached my goal, sacrificing all of the readability. I later corrected that, adding spaces and expanding the equations.</p>
+<p>At the time, I was having fun with code golf, so I set a goal of creating a static-site generator in 100 lines of Haskell. I reached that goal at the expense of readability. I later corrected this by adding spaces and expanding the expressions.</p>
 
-<p>.md text files are the inputs to studio. I used markdown which is a standard so you can add titles, links and images. We take the titles in the text files and create a table of contents for a main page, generating a link for each article.</p>
+<p>Markdown (<code>.md</code>) files are Studio's inputs. Markdown provides a standard way to add titles, links, and images. Studio extracts the titles and creates a table of contents on the main page, with a link to each article.</p>
 
-<p>Haskell is a functional language, so I had to separate pure functions from the parts that touch the real world. It is also a dense language; you can do a lot of modifications in a few lines of code compared to other languages. We divide this program into 3 steps.</p>
+<p>Haskell is a functional language, so I had to separate pure functions from the parts that interact with the outside world. It is also concise: compared with many other languages, it can express many transformations in a few lines of code. The program has three main steps.</p>
 
-<p>I made a data structure called Page which has the file path and date.</p>
+<p>I created a data structure called <code>Page</code> that stores a file path, a list of static assets, and a date.</p>
 
-<code>data Page = Page { title :: FilePath    -- Path to words
-        , static  :: [FilePath]  -- List of static files 
+<pre><code>data Page = Page { title :: FilePath    -- Path to words
+        , static  :: [FilePath]  -- List of static files
     , date    :: [String]    -- Month,day,year
    } deriving (Show)
-</code>
+</code></pre>
 
-<h3 id="create-and-order-pages">Create and order pages</h3>
+<h3 id="create-and-order-pages">Create and Order Pages</h3>
 
-<p>Each folder in a directory is added to a list and sent to the getPages function, this returns an IO with the pages seen inside. GetStatic file creates a list of extra js or css files linked to the article. This offered some flexibility to have custom assets for an article</p>
+<p>Each folder in a directory is added to a list and sent to the <code>getPages</code> function, which returns the pages it finds inside an <code>IO</code> action. The <code>getStatic</code> function creates a list of extra JavaScript or CSS files linked to an article, allowing each article to have custom assets.</p>
 
-<code>getPages :: [FilePath] -&gt; IO [Page]
+<pre><code>getPages :: [FilePath] -&gt; IO [Page]
 getPages = mapM (\x -&gt; do static &lt;- getStatic ("Articles/" ++ x)
                       date &lt;- getPageDate ("Articles/" ++ x ++ "/words.md")
                       return (Page x static date))
-</code>
+</code></pre>
 
-<h3 id="create-html-from-template-and-pages">Create html from template and pages</h3>
+<h3 id="create-html-from-template-and-pages">Create HTML from the Template and Pages</h3>
 
-<p>To write a page required a template in the form of a HTML and a Page from above. Pandoc library converted the markdown text files to HTML</p>
+<p>Writing a page required an HTML template and the <code>Page</code> value defined above. The Pandoc library converted the Markdown text to HTML.</p>
 
-<code>writePage :: String -&gt; Page -&gt; IO ()
+<pre><code>writePage :: String -&gt; Page -&gt; IO ()
 writePage template page = do
-    let year = last $ date page  
+    let year = last $ date page
 
     let urlTitle = urlConvert (title page)
     mdArt &lt;- readFile ("Articles/" ++ urlTitle ++ "/words.md")
     let pandocArt = readMarkdown def mdArt
     let html = writeHtmlString (siteOptions template) pandocArt
-    createDirectoryIfMissing True $ "Output/" ++ year ++ "/" ++ urlTitle 
+    createDirectoryIfMissing True $ "Output/" ++ year ++ "/" ++ urlTitle
     writeFile ("Output/" ++ year ++ "/" ++ urlTitle ++ "/index.html") html
-</code>
+</code></pre>
 
-<h3 id="write-table-of-contentsh2">Write table of contents</h3>
+<h3 id="write-table-of-contents">Write the Table of Contents</h3>
 
-<p>The table of contents also use the template but also include some html to make it look pretty</p>
+<p>The table of contents also uses the template, along with some additional HTML for presentation.</p>
 
-<code>writeTOC :: String -&gt; [Page] -&gt; IO ()
+<pre><code>writeTOC :: String -&gt; [Page] -&gt; IO ()
 writeTOC template pages = do
-    list &lt;- mapM getItem pages 
-    let html = writeHtmlString (siteOptions template) (tocWrap list) 
-    createDirectoryIfMissing True $ "Output/archives" 
-    writeFile "Output/archives/index.html" html 
-</code>
+    list &lt;- mapM getItem pages
+    let html = writeHtmlString (siteOptions template) (tocWrap list)
+    createDirectoryIfMissing True $ "Output/archives"
+    writeFile "Output/archives/index.html" html
+</code></pre>
 
-<p>That is most likely 80% of the functions of the studio. With most other things being moving files around. Thank you for reading. You can find the code <a href="https://github.com/lazydancer/studio">here</a></p>
+<p>Those functions account for roughly 80% of Studio's behaviour; most of the remaining work involves moving files. Thank you for reading. You can find the code <a href="https://github.com/lazydancer/studio">on GitHub</a>.</p>
   </main>
-  <script>
-    (function() {
-      var toggle = document.getElementById('theme-toggle');
-      if (!toggle) {
-        return;
-      }
-
-      var root = document.documentElement;
-
-      function currentTheme() {
-        return root.dataset.theme === 'dark' ? 'dark' : 'light';
-      }
-
-      function updateLabel(theme) {
-        var next = theme === 'dark' ? 'light' : 'dark';
-        toggle.textContent = next.charAt(0).toUpperCase() + next.slice(1) + ' mode';
-        toggle.setAttribute('aria-label', 'Activate ' + next + ' mode');
-        toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      }
-
-      updateLabel(currentTheme());
-
-      toggle.addEventListener('click', function() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch (err) {
-          /* localStorage might be unavailable; ignore */
-        }
-        updateLabel(next);
-      });
-    })();
-  </script>
   </body>
 </html>
