@@ -34,27 +34,25 @@
     I built <strong>idk</strong> because rummaging through chest halls on a
     multiplayer server was slow and boring. The plan: wire up a Mineflayer bot,
     a small web app, and a pile of shulker boxes so anyone could dump or request
-    items without remembering where anything lives.
+    items without remembering what is in which chest.
 </p>
 
 <h2>Why a web UI?</h2>
 <p>
-    In-game signs and books sounded cute until I realised nobody wants to scroll
-    through page after page of chest locations. A browser front-end felt obvious
-    once I started sketching flows. The Svelte app lists everything in storage,
-    lets players search for "mending books" or "stone," and fires an HTTP request
-    at the bot service. From there the bot walks to the right chest, grabs the
-    stack, and drops it into a delivery barrel near spawn. Deposits work the same
-    in reverse.
+    In-game signs and books sounded cute until I realised no one wants to scroll through page after
+    page of chest locations. A browser front-end felt obvious once I started sketching flows. The
+    Svelte app lists everything in storage and lets players search for "mending books" or "stone,"
+    then sends an HTTP request to the bot service. From there the bot heads to the right chest,
+    grabs the stack, and drops it into a delivery barrel near spawn. Deposits work the same in
+    reverse.
 </p>
 
-<h2>Teaching the bot to move</h2>
+<h2>Moving between aisles</h2>
 <p>
-    Storage is just rows of chests stacked six high, laid out so the bot can hop
-    between aisles without bumping into redstone. Mineflayer's default pathing
-    was close but not reliable, so I added a BFS layer that operates on a trimmed
-    voxel map. It caches reachable blocks, refuses jumps that would clip trapdoor
-    hinges, and rewinds if a player blocks the aisle mid-run.
+    Storage is just rows of chests stacked six high, laid out so the bot can hop between aisles
+    without bumping into redstone. Mineflayer's default pathing was close but not reliable, so I
+    added a BFS layer over a trimmed voxel map. I cache reachable blocks, reject jumps that would
+    clip trapdoor hinges, and backtrack when a player blocks the aisle mid-run.
 </p>
 
 <pre><code class="language-javascript">function findPath(start, target) {
@@ -79,32 +77,28 @@
 
 <h2>Keeping track of every stack</h2>
 <p>
-    A SQLite database sits behind the web API. Each row stores the item ID, item
-    count, the chest coordinate, and whether that slot contains a shulker box. On
-    deposit, the bot updates the record; on withdrawal, the web UI shows the new
-    count via server-sent events. Nothing beats seeing the numbers tick down while
-    the bot jogs back with your netherite scraps.
+    I keep state in a SQLite database behind the web API. Each row stores the item ID, item count,
+    the chest coordinate, and whether that slot contains a shulker box. On deposit, the bot updates
+    the record; on withdrawal, the web UI shows the new count via server-sent events. Watching the
+    numbers tick down while the bot jogs back with your netherite scraps is the best part.
 </p>
 
 <h2>Shulker boxes, the fun part</h2>
 <p>
-    Bulk moves needed smarter logic. The bot inspects a shulker before moving it,
-    fans out the contents into temporary chests, and packs it back together when
-    done. Mixed stacks or half-full boxes trigger a small planner that decides
-    whether to keep items in place, merge, or crack open another shulker. It is a
-    lot of branching for a block that looks like a decorative cube, but it keeps
-    the system from filling with half-used containers.
+    Bulk moves needed smarter logic. The bot inspects a shulker before moving it, spreads the
+    contents into temporary chests, and packs it back together when done. For mixed stacks or
+    half-full boxes I run a small planner: keep items in place, merge, or crack open another shulker. It
+    is a lot of branching for a block that looks like a decorative cube, but it stops the system
+    from filling with half-used containers.
 </p>
 
 <h2>Inventory optimizer</h2>
 <p>
-    Keeping rows of chests tidy meant teaching the bot to grade every layout and
-    shuffle stacks into better homes. A tiny A* search looks at the live database
-    snapshot, scores each move by how many slots stay occupied, and prefers moves
-    that tuck matching items together inside shulkers. The heuristic subtracts a
-    bit of cost for shulker slots and wipes out the cost for boxes that end up
-    completely full, so the planner naturally clusters loose stacks instead of
-    scattering them across the hall.
+    Keeping rows of chests tidy meant grading every layout and shuffling stacks into better homes. A
+    tiny A* search runs over the live database snapshot. I score each move by how many slots stay
+    occupied and weight the search toward moves that tuck matching items together inside shulkers.
+    In the heuristic I subtract a bit of cost for shulker slots and zero it out for boxes that end
+    up completely full, so loose stacks cluster instead of scattering across the hall.
 </p>
 <pre><code class="language-typescript">export async function optimize_inventory() {
   const before = await db.get_inventory_items();
@@ -121,12 +115,11 @@
 
 <h2>Stack choices</h2>
 <p>
-    TypeScript powers the bot service and Svelte drives the dashboard because I
-    wanted type safety on both sides and a lightweight UI. Mineflayer handles the
-    Minecraft protocol, Express exposes the API, and a small WebSocket layer
-    streams status updates to whoever requested the items. Building it forced me
-    to learn far more about synchronising game state, dealing with tick timing,
-    and shipping real tooling for a sandbox game.
+    I wrote the bot service in TypeScript and the dashboard in Svelte: type safety on both sides,
+    and a lightweight UI. Mineflayer handles the Minecraft protocol, Express exposes the API, and a
+    small WebSocket layer streams status updates to whoever requested the items. Building it forced
+    me to learn far more about synchronising game state, dealing with tick timing, and shipping real
+    tooling for a sandbox game.
 </p>
 
 <h2>What I would still tweak</h2>

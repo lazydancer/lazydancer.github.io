@@ -8,7 +8,11 @@ order: 6
 
 <h1>Automatic Paintball Turret</h1>
 
-<p>For a university mechatronics course, our team built a prototype that could find a coloured target, aim a paintball marker, and fire it. The project combined mechanical design, computer vision, embedded control, and plenty of compromise. This retrospective explains the complete system, what worked, and what failed.</p>
+<p>
+For a university mechatronics course, our team built a prototype that could find a coloured
+target, aim a paintball marker, and fire it. The project combined mechanical design, computer
+vision, embedded control, and plenty of compromise.
+</p>
 
 <p><strong>Safety note:</strong> a device that launches projectiles can seriously injure people. This article is a project retrospective, not a construction guide. Any testing of comparable hardware requires appropriate eye protection, a controlled range, a physical exclusion zone, and a human-controlled firing interlock.</p>
 
@@ -27,13 +31,17 @@ order: 6
 
 <h2 id="mechanical">Mechanical Design</h2>
 
-<p>The aiming platform needed two rotational degrees of freedom. Rotation about the vertical axis, called <em>pan</em>, moved the payload left or right. Rotation about the horizontal axis, called <em>tilt</em>, moved it up or down. We used two direct-drive smart servos, avoiding a separate gearbox and external position encoders.</p>
+<p>
+The aiming platform needed two rotational degrees of freedom: pan about the vertical axis to
+move the payload left or right, and tilt about the horizontal axis to move it up or down. We
+used two direct-drive smart servos, avoiding a separate gearbox and external position encoders.
+</p>
 
 <img src="mechanical-layout.svg" alt="Simplified mechanical layout showing the payload on a tilt shaft above a pan bearing and tripod" />
 
 <p>A large Lazy Susan bearing supported the assembly's weight on the pan axis so that the pan servo did not carry the axial load. On the tilt axis, two sealed, lubricated bearings carried the radial loads from the payload, inertia, and recoil. A half-inch shaft supported the moving assembly, and servo horns coupled the shaft to the motor.</p>
 
-<p>We made the housing from 1/2-inch plywood. It was inexpensive and could be manufactured without a machine shop, although it ultimately proved too heavy. Before attaching the servo horns, we suspended the housing and used a plumb line to locate its centre of gravity. The assembly sat on a tripod made from 3/4-inch Schedule 40 steel pipe, giving it a wide stance and low centre of gravity.</p>
+<p>We made the housing from 1/2-inch plywood. It was inexpensive and could be manufactured without a machine shop, although it ultimately proved too heavy. Before attaching the servo horns, we suspended the housing and used a plumb line to locate its centre of gravity. The assembly rested on a tripod made from 3/4-inch Schedule 40 steel pipe, giving it a wide stance and low centre of gravity.</p>
 
 <h2 id="control-system">Control System</h2>
 
@@ -52,13 +60,21 @@ order: 6
 
 <p>The proportional term responds to the present position error, the integral term accumulates error to remove a persistent offset, and the derivative term responds to how quickly the error changes. Raising a gain does not guarantee an improvement: excessive proportional or integral action can increase overshoot and oscillation, while derivative action can amplify measurement noise.</p>
 
-<p>We could adjust the three position gains with the Servo Manager Kit. We considered Ziegler–Nichols tuning, but the observed response was already adequate for the course prototype: in our qualitative tests, it settled within one second with little visible overshoot. Because no gain values or response traces survive, that observation should not be treated as a reproducible tuning result.</p>
+<p>
+We could adjust the three position gains with the Servo Manager Kit. We considered
+Ziegler–Nichols tuning, but the observed response was already adequate for the course prototype:
+in our qualitative tests, it stabilised within one second with little visible overshoot. No gain
+values or response traces remain, so that is an impression rather than a result.
+</p>
 
 <h3 id="firing-control">Firing Control</h3>
 
-<p>We selected a Smart Parts Ion marker with an electronic trigger so that the controller could request a shot without adding another mechanical actuator. The marker's trigger switch used 3.3 V logic, while the Arduino used 5 V logic. The original report says that the team used a resistor-divider interface, but the schematic and resistor values were not preserved. I have therefore not reconstructed the missing circuit or presented it as a verified design.</p>
+<p>We selected a Smart Parts Ion marker with an electronic trigger so that the controller could request a shot without adding another mechanical actuator. The marker's trigger switch used 3.3 V logic, while the Arduino used 5 V logic. The original report states that the team used a resistor-divider interface, but the schematic and resistor values were not preserved. I have therefore not reconstructed the missing circuit or presented it as a verified design.</p>
 
-<p>In a modern revision, I would keep tracking and firing as separate functions and require a physical, human-operated firing enable. That would allow the vision and motion systems to be tested safely with the firing circuit disabled.</p>
+<p>
+In a modern revision, I would keep tracking and firing as separate functions, so the vision and
+motion systems could be tested with the firing circuit disabled.
+</p>
 
 <h2 id="aiming-model">Aiming Model and Its Limits</h2>
 
@@ -72,7 +88,13 @@ order: 6
 
 <p>Motor movement and image processing both introduced delay. The six-year-old laptop managed only about one frame per second, even after we reduced the camera resolution and simplified the calculations. At that rate, the target could move substantially between observations.</p>
 
-<p>The program estimated image-space velocity from the current and previous target centres and used linear extrapolation to compensate for a chosen delay. This could reduce lag for steady motion, but it could not predict a sudden change in direction. The report does not preserve the chosen lead time or timing measurements, so it is more accurate to describe this as a simple experimental predictor than a validated interception model.</p>
+<p>
+The program estimated image-space velocity from the current and previous target centres and used
+linear extrapolation to compensate for a chosen delay. This could reduce lag for steady motion,
+but it could not predict a sudden change in direction. With no lead time or timing measurements
+preserved, this is better described as a simple experimental predictor than a validated
+interception model.
+</p>
 
 <h2 id="field-test">Field Test and Failure</h2>
 
@@ -84,7 +106,11 @@ order: 6
 
 <p>The prototype completed the full loop: it detected a coloured object, converted the observation into motor positions, aimed the two-axis platform, and activated the electronic trigger. That demonstrated that the mechanical, vision, embedded, and motor-control subsystems could work together.</p>
 
-<p>It was not, however, a precisely characterized system. The fixed-distance model, approximate camera geometry, one-frame-per-second processing rate, and unmeasured hit rate prevent a stronger accuracy claim. The final payload also exceeded the tilt axis's capacity.</p>
+<p>
+It was not, however, a rigorously characterized system. The fixed-distance model, approximate
+camera geometry, one-frame-per-second processing rate, and unmeasured hit rate prevent a
+stronger accuracy claim.
+</p>
 
 <p>If I rebuilt it, I would:</p>
 

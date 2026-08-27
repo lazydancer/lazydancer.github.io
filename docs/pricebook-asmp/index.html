@@ -38,20 +38,20 @@
 
 <p>
     I built Pricebook ASMP to bring clarity to the chaotic, player-driven economy on asmp.cc. Shops
-    are scattered across the world, prices shift constantly, and waystones form a fast-travel network.
-    Pricebook lets players search for items, track price trends, and find the nearest waystone to any shop.
-    It combines a Fabric mod that discovers in-world listings with a SQLite API that preserves every
-    change as an append-only timeline.
+    are scattered across the world, prices shift constantly, and waystones form a fast-travel
+    network. Pricebook answers all three: search for an item, track its price trend, find the
+    nearest waystone to the shop selling it. It combines a Fabric mod that discovers in-world
+    listings with a SQLite API that preserves every change as an append-only timeline.
 </p>
 
 <h2>Efficient Chunk Scanning: Avoiding Redundant Network Payloads</h2>
 
 <p>
-    The first challenge was getting useful state out of Minecraft without drowning the network.
-    <code>ShopScanner</code> watches chunk loads, parses sign text into structured entries, and keeps a
-    <em>snapshot cache</em> keyed by chunk. Every scan is diffed against the last known snapshot; if
-    nothing changed, we short-circuit instead of resending identical payloads. That keeps the client
-    responsive and the server's append-only log clean.
+    The first challenge was getting useful state out of Minecraft without drowning the network. I
+    hook <code>ShopScanner</code> into chunk loads, parse sign text into structured entries, and
+    keep a <em>snapshot cache</em> indexed by chunk. I diff every scan against the last known
+    snapshot and short-circuit on an unchanged chunk instead of resending an identical payload. That
+    keeps the client responsive and the server's append-only log clean.
 </p>
 
 <pre><code class="language-java">public void scanChunk(ClientWorld world, WorldChunk chunk) {
@@ -92,25 +92,25 @@
 }</code></pre>
 
 <p>
-    Because the scanner owns a <code>Long2ObjectOpenHashMap</code> of <code>ChunkSnapshot</code>s, I can cheaply
-    clear the cache when the player disconnects, or surgically forget chunks when a world unloads.
-    The snapshot design later made it trivial to write offline tests that replay historical scans into
-    the server.
+    Because the scanner keeps its snapshots in a <code>Long2ObjectOpenHashMap</code> of
+    <code>ChunkSnapshot</code>s, I can cheaply clear the cache when the player disconnects, or
+    surgically drop chunks when a world unloads. That design later let me write offline tests that
+    replay historical scans into the server.
 </p>
 
 <h2>Waystones, heuristics, and bootstrap handshakes</h2>
 
 <p>
-    Shops on ASMP are often paired with waystones. I taught the mod to recognise bespoke patterns—a
-    lodestone on a slab, oxidised copper columns, even mushroom plinths—so the server can display the
-    closest fast-travel target for each listing. That rule-set lives in a static map of
-    <code>WaystonePattern</code>s and gets memoised on load.
+    Shops on ASMP are often paired with waystones. I wrote recognisers for the bespoke patterns
+    players use—a lodestone on a slab, oxidised copper columns, even mushroom plinths—so the server
+    can display the closest fast-travel target for each listing. I keep the rule-set in a static map
+    of <code>WaystonePattern</code>s and memoise it on load.
 </p>
 
 <p>
-    The HTTP layer is intentionally boring and resilient. On startup the client bootstraps by asking
-    the server which chunks it already knows. That means I can safely skip empty scans unless they
-    clear an existing chunk, and the server never forgets to prune removed shops.
+    The HTTP layer is intentionally boring and resilient. On startup the client requests the list of
+    chunks the server already has. That lets me safely skip empty scans unless they clear an
+    existing chunk, and removed shops still get pruned server-side.
 </p>
 
 <pre><code class="language-java">public void sendScan(String senderId, String dimension, ChunkPos pos,
@@ -140,18 +140,17 @@ public void bootstrap() {
 }</code></pre>
 
 <p>
-    The result is a client that survives flaky Wi-Fi, pauses cleanly when the player opens single-player
-    worlds, and resumes scanning with a consistent view of server state.
+    The result is a client that keeps working through flaky Wi-Fi, pauses cleanly when the player
+    opens single-player worlds, and resumes scanning with a consistent view of server state.
 </p>
 
 <h2>SQLite as an append-only time machine</h2>
 
 <p>
-    I wanted the backend to feel like a flight recorder. SQLite plus
-    <code>better-sqlite3</code> gave me a compact persistence layer with transactions, WAL journaling, and
-    easy backups. Opening the database aggressively enables WAL and recovers from stale
-    <code>-wal</code>/<code>-shm</code> files—a practical nod to hosting on Fly.io, where process restarts are
-    frequent.
+    I wanted the backend to feel like a flight recorder. SQLite plus <code>better-sqlite3</code>
+    gave me a compact persistence layer with transactions, WAL journaling, and easy backups. On open
+    I aggressively enable WAL and clear stale <code>-wal</code>/<code>-shm</code> files—a practical
+    nod to hosting on Fly.io, where process restarts are frequent.
 </p>
 
 <pre><code class="language-js">const openDatabase = (dbFile) =&gt; {
@@ -180,10 +179,10 @@ public void bootstrap() {
 };</code></pre>
 
 <p>
-    Every table is designed to store <em>timeline segments</em>: current rows have
-    <code>removed_at IS NULL</code>, while archived rows preserve everything that has been replaced. The schema spells
-    it out directly in the column comments, which makes it easy to explain the flow or chase down odd
-    edge cases later.
+    I designed every table to store <em>timeline segments</em>: current rows have <code>removed_at
+    IS NULL</code>, while archived rows preserve everything that has been replaced. I documented the
+    scheme directly in the column comments, which makes it easy to explain the flow or chase down
+    odd edge cases later.
 </p>
 
 <pre><code class="language-sql">CREATE TABLE IF NOT EXISTS shops (
@@ -207,9 +206,9 @@ CREATE INDEX IF NOT EXISTS idx_shops_item_action_removed
   ON shops (LOWER(item), action, removed_at, price) WHERE removed_at IS NULL;</code></pre>
 
 <p>
-    The <code>insertScanTx</code> transaction writes a scan row, then hands the payload to the shop and
-    waystone adapters. Each adapter is responsible for reconciling current rows and marking old ones
-    as retired—no deletions, just historical breadcrumbs.
+    The <code>insertScanTx</code> transaction writes a scan row, then passes the payload to the shop
+    and waystone adapters, which reconcile current rows and mark old ones as retired—no deletions,
+    just historical breadcrumbs.
 </p>
 
 <pre><code class="language-js">const insertScanTx = db.transaction((scanRow, shopRows, waystoneRows) =&gt; {
@@ -274,17 +273,17 @@ CREATE INDEX IF NOT EXISTS idx_shops_item_action_removed
 };</code></pre>
 
 <p>
-    The same pattern powers waystones, with the added wrinkle that UI-driven packets can fill in the
-    human-readable name/owner even if a chunk scan only sees the block structure.
+    I reuse the same pattern for waystones, with the added wrinkle that UI-driven packets can fill
+    in the human-readable name/owner even when a chunk scan only turns up the block structure.
 </p>
 
 <h2>Time travel for shoppers</h2>
 
 <p>
-    Once the data model stores every revision, rewinding is straightforward. A recursive CTE builds a
-    seven-day ladder of midnight timestamps; for each rung I aggregate the lowest price, remaining
-    stock, and shop count among the rows that were "alive" at that moment. The API exposes the series
-    at <code>/v1/item/history</code>, and the client renders it as a timeline with deltas.
+    Once the data model stores every revision, rewinding is straightforward. A recursive CTE builds
+    seven days of midnight timestamps; at each one I aggregate the lowest price, remaining stock,
+    and shop count among the rows that were "alive" at that moment. I expose the series at
+    <code>/v1/item/history</code> and render it in the client as a timeline with deltas.
 </p>
 
 <pre><code class="language-sql">WITH RECURSIVE dates(day_timestamp, is_today) AS (
@@ -309,10 +308,10 @@ GROUP BY d.day_timestamp
 ORDER BY d.day_timestamp DESC;</code></pre>
 
 <p>
-    On the client side the <code>/pricebook_history</code> command uses <code>PricebookRenderer</code> to build a
-    console table: it colours the lowest price in green, the weekly high in gold, and adds relative
-    arrows next to stock and shop counts. It is ridiculously satisfying to watch prices drift and
-    then jump back in time to verify when a market crashed.
+    On the client side the <code>/pricebook_history</code> command builds a console table through
+    <code>PricebookRenderer</code>: I colour the lowest price in green, the weekly high in gold, and
+    add relative arrows next to stock and shop counts. It is ridiculously satisfying to watch prices
+    drift and then jump back in time to verify when a market crashed.
 </p>
 
 <h2>Putting it all together</h2>
@@ -320,11 +319,10 @@ ORDER BY d.day_timestamp DESC;</code></pre>
 <p>
     This build mixes client-heavy ergonomics (custom command palette, autocomplete against a remote
     catalogue, waypoint overlays) with backend rigour (normalised schema, WAL-backed durability,
-    migration scripts). The append-only log means I can take any chunk of <code>scans</code>, replay it into a
-    fresh database, and regenerate the same API responses—handy for checking a suspicious trade or
-    stress-testing a new feature. With Fly.io manifests and Dockerfiles in the tree, Pricebook ASMP
-    stays easy to ship while showing off the chunk diffing, state reconciliation, and time-travel
-    analytics that make the project tick.
+    migration scripts). The append-only log means I can take any chunk of <code>scans</code>, replay
+    it into a fresh database, and regenerate the same API responses—handy for checking a suspicious
+    trade or stress-testing a new feature. Fly.io manifests and Dockerfiles in the tree keep
+    deployment a non-event.
 </p>
   </main>
   </body>

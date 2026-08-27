@@ -39,7 +39,7 @@ o/@'%',\o
 '^^^N^^^`</code></pre>
 
 
-<p>Advent of Code is a race to solve programming problems as quickly as you can, using any language or resources you like. I have participated since 2018, although I missed 2020.</p>
+<p><a href="https://adventofcode.com/">Advent of Code</a> is a race to solve programming problems as quickly as you can, using any language or resources you like. Twenty-five challenges are released through December; I have participated since 2018, although I missed 2020.</p>
 
 <ul>
   <li><a href="#2019">2019</a></li>
@@ -82,7 +82,7 @@ o/@'%',\o
 
 <p>With an appropriate sign convention, the momentum balance simplifies to <code>m&nbsp;dv = -v_exhaust&nbsp;dm</code>.</p>
 
-<p>In other words, the change in the ship's momentum is balanced by the momentum carried away by the exhaust.</p>
+<p>In other words, the change in the ship's momentum is balanced by the momentum of the expelled exhaust.</p>
 
 <p>Rearranging and integrating, using the facts that the integral of <code>1/x</code> is <code>ln(x)</code> and that <code>ln(a) - ln(b) = ln(a/b)</code>, gives the ideal rocket equation:</p>
 
@@ -91,7 +91,7 @@ o/@'%',\o
 <div id="2"></div>
 <h3>Day 2: 1202 Program Alarm</h3>
 
-<p>For Part 1, we run a program whose instruction pointer advances four positions after each instruction. A simple <code>for</code> loop works here, although it would not handle instructions of different lengths.</p>
+<p>For Part 1, we run a program with an instruction pointer that advances four positions after each instruction. A simple <code>for</code> loop works here, although it would not handle instructions of different lengths.</p>
 
 <p>For Part 2, we vary the two inputs until the program produces the desired result. Each input has 100 possible values, so there are only 10,000 ordered pairs to test. I generated them with the built-in <code>itertools.product</code> function.</p>
 
@@ -111,7 +111,7 @@ o/@'%',\o
 
 <p>For Part 1, we can find adjacent matching digits by shifting a copy of the sequence by one position and comparing it with the original.</p>
 
-<p>For Part 2, we can count the length of each run of matching digits and check whether any run has exactly two digits.</p>
+<p>For Part 2, we can count the length of each run of matching digits and check whether any run is two digits long.</p>
 
 <div id="5"></div>
 <h3>Day 5: Sunny with a Chance of Asteroids</h3>
@@ -156,11 +156,11 @@ o/@'%',\o
 
 <h2 id="2018">2018</h2>
 
-<p><a href="https://adventofcode.com/">Advent of Code</a> is an annual programming event with 25 challenges released throughout December. It is a way to grow as a programmer by solving problems and reviewing other people's code. In this section, I cover two things I learned that year and try to convince you to join the next event.</p>
+<p>Advent of Code is a good way to grow as a programmer: you solve the problems, then read how everyone else did it. Two things I learned that year:</p>
 
 <h3>1. Assembly Language</h3>
 
-<p>I have always been interested in how computers work; see <a href="/making-a-transistor">Making a Transistor</a>. I had never had the chance to program in assembly. That changed on <a href="https://adventofcode.com/2018/day/16">Day 16</a>, when the challenge introduced a small instruction set called Elfcode. Elfcode looked much like assembly.</p>
+<p>I have always been interested in how computers work; see <a href="/making-a-transistor">Making a Transistor</a>. I had yet to program in assembly. That changed on <a href="https://adventofcode.com/2018/day/16">Day 16</a>, when the challenge introduced a small instruction set called Elfcode. Elfcode looked much like assembly.</p>
 
 <div class="highlight"><pre class="highlight"><code>
 4 0 2 0
@@ -177,7 +177,7 @@ o/@'%',\o
 </code></pre>
 </div>
 
-<p>The first number is the opcode, which could represent one of 16 operations, such as <code>add</code>, <code>mul</code>, or <code>mov</code>. The second and third numbers are inputs, and the fourth identifies the output register.</p>
+<p>The first number is the opcode, which could represent one of 16 operations, such as <code>add</code>, <code>mul</code>, or <code>mov</code>. The second and third numbers are inputs, and the last identifies the output register.</p>
 
 <p>First, I wrote the code in Python. It was far too slow, even with PyPy and a better data structure. I reduced the runtime to one-tenth of the original, but stopped it after three hours.</p>
 

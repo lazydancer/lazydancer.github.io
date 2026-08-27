@@ -34,7 +34,7 @@
     The backbone is a VGG19-inspired network trimmed to accept 32 × 32 inputs. It
     clocks in at 9.23 million parameters and about 606 million MACs before any
     pruning. I ran granular pruning to zero out weights below a learned
-    threshold, which cut the parameter count nearly in half without breaking the
+    threshold, which cut the parameter count by close to 50% without breaking the
     output distribution. Because the pruning mostly deletes values that were
     already close to zero, the activation patterns in the remaining filters stay
     surprisingly intact.
@@ -43,7 +43,7 @@
 <p>
     Hooks were registered on every convolutional block immediately after the
     ReLU. During a forward pass the tensors are copied to CPU, normalised per
-    channel, and saved as PNG grids. Nothing fancy—just PyTorch hooks feeding a
+    channel, and saved as PNG grids. No magic—just PyTorch hooks feeding a
     small Matplotlib helper.
 </p>
 
@@ -69,17 +69,17 @@
     The first two convolutional blocks respond to broad colour blobs and the
     curved outline of the body. Mid-level blocks start to separate the frog from
     the background water ripple thanks to the narrow receptive fields focusing on
-    texture. By the time the signal hits the deeper layers the activations look
-    nothing like the original image—mostly sparse highlights where the network is
+    texture. By the time the signal hits the deeper layers the activations bear
+    no resemblance to the original image—mostly sparse highlights where the network is
     convinced it has found amphibian skin. The classifier head still hedges a bit
     (frog versus deer), but the high-confidence channels correspond to filters that
-    survived pruning, which was a nice sanity check.
+    came through pruning, which was a nice sanity check.
 </p>
 
 <p>
     The grid below captures every recorded activation map for that sample. It is
     dense, but scrolling through it made it clear which filters are dead after
-    pruning and which ones still carry the classification.
+    pruning and which ones still do the classifying.
 </p>
 
 <img src="output/Screenshot from 2025-03-29 10-34-15.png" alt="Activation grids for VGG-style model" />

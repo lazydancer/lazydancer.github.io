@@ -7,7 +7,7 @@ type: note
 
 <h1>Map Colouring</h1>
 
-<p>Map colouring is a problem in which you assign colours to regions—counties, in this example—so that no two regions sharing a border have the same colour. In 1852, Francis Guthrie asked whether four colours would always be enough to colour a map. The resulting four-colour theorem states that any planar map can be coloured with at most four colours, and some maps do require all four.</p>
+<p>Map colouring is a problem in which you assign colours to regions—counties, in this example—so that no two regions sharing a border have the same colour. In 1852, Francis Guthrie wondered whether four colours would always be enough to colour a map. The resulting four-colour theorem states that any planar map can be coloured with at most four colours, and some maps do require all four.</p>
 
 <img src="English_ceremonial_counties_1998.svg" style="max-width: 500px;" alt="Map of English ceremonial counties coloured so adjacent counties differ" />
 
@@ -22,7 +22,7 @@ type: note
 
 <h2 id="brute-force">Brute Force</h2>
 
-<p>The simplest approach is to try every colour assignment and return the best valid solution. Computers are great with numbers, and I want to be lazy, but the search space grows too quickly to finish in a reasonable time.</p>
+<p>The simplest approach is to try every colour assignment and return the best valid solution. Computers are great with numbers, and I want to be lazy, but the search space expands too quickly to finish in a reasonable time.</p>
 
 <p>A small example with 20 vertices and three colours has 3<sup>20</sup> = 3,486,784,401 possible assignments. <strong>About 2 seconds to test them all.</strong>*</p>
 

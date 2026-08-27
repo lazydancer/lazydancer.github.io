@@ -42,14 +42,14 @@ I'm tired but still in love with the tooling.
 What started as a weekend experiment with a shortest-path library turned
 into a playground for the parts of engineering I enjoy most: modelling messy
 systems, caching everything that moves, and feeding a frontend with data it
-never expected. This write-up walks through the bits of haul that still make
+did not expect. This write-up covers the bits of haul that still make
 me grin when I open the repo.
 </p>
 
 <h2>Making the map behave</h2>
 
 <p>
-The core of haul is a navigation graph that refuses to stay abstract. I let
+The core of haul is a navigation graph that is anything but abstract. I let
 the <code>NavigationGraph</code> class soak up ship quirks, warp curves, and
 my personal collection of "don't go there" systems. Instead of
 showing raw distances, each edge is weighted by how it <em>feels</em> to fly it.
@@ -88,9 +88,9 @@ handles the heavy computation, leaving Python to manage the orchestration.
 
 <h2>Letting the code pick favourites</h2>
 <p>
-My favourite loop lives in the pathfinder. It takes noisy trade matches,
-filters out anything the graph cannot reach, asks how long the detour would
-really take, and quietly throws away the ones that turn a profit only in my
+My favourite loop is the one in the pathfinder. It takes noisy trade matches,
+filters out anything the graph cannot reach, works out how long the detour would
+really take, and drops the ones that turn a profit only in my
 imagination. The trimmed version looks like this:
 </p>
 
@@ -108,8 +108,8 @@ imagination. The trimmed version looks like this:
 <p>
 It is small, but it captures everything I wanted from haul: code that
 handles the bookkeeping so I can geek out about the next tweak. When
-the logger announces that only three trades survived the gauntlet, I know the
-tool did the thinking for me.
+the logger announces that only three trades made it through the gauntlet, I know
+the tool did the thinking for me.
 </p>
 
 <h2>Chasing optimal routes</h2>
@@ -200,7 +200,7 @@ market heats up.
 There is still plenty I want to play with—automated risk-map updates, a
 fully Rust backend, maybe live route rewrites when markets drift—but the
 current build already scratches the itch that started the project. haul is my
-favourite kind of side project: the game stays a backdrop while the code gets
+favourite kind of side project: the game remains a backdrop while the code gets
 to be the main act.
 </p>
 
@@ -208,14 +208,14 @@ to be the main act.
 <p>
 I like EVE because everything in space has to be built by someone, but I
 love haul because it let me fiddle with that ecosystem on my terms. This was
-never the path to infinite ISK; it was an excuse to automate away the boring
+not the path to infinite ISK; it was an excuse to automate away the boring
 bits and keep the crunchy decisions.
 </p>
 
 <p>
 I flew a Sunesis almost exclusively for these runs. Low-volume, high-value
 loot made more sense than hauling mountains of tritanium, so most nights were
-spent sweeping the regions around The Forge and quietly feeding Jita. Fire
+spent sweeping the regions around The Forge and feeding Jita. Fire
 sales were my favourite targets; some players would sell items at rock-bottom
 prices and haul would flag them before the market bots woke up. I tuned
 for align time and warp speed, then bolted on just enough armour to shrug off
@@ -225,7 +225,7 @@ but they mattered.
 </p>
 
 <p>
-Risk calculations weighed whatever I was carrying against how sketchy the route
+Risk calculations weighed whatever was in the cargo bay against how sketchy the route
 felt. The classic choice between Jita and Amarr was either the spicy five-minute
 sprint through Ahbazon or the sensible fifteen-minute detour. With
 20 million ISK in the hold, I usually gambled; with 200 million, I
@@ -238,7 +238,7 @@ were silly, and only daydreamed about null-sec after reading killmails that
 told me I would not make it home. On the rare occasions I needed to move a
 freighter's worth of items, PushX got the contract. There is something
 thrilling about watching a courier move everything you own while your
-monitoring script quietly refreshes in the background.
+monitoring script ticks away in the background.
 </p>
 
 <p>

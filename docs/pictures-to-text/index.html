@@ -59,7 +59,7 @@ show_image('download.png')
 <img src="download (1).png" style="max-width: 500px;" alt="Source image of a finch" />
 </div>
 
-<p>The next step converts the imported image into character-sized blocks. The key function is <code>view_as_blocks</code>, which requires the image dimensions to be exactly divisible by the block dimensions. The <code>trim_image</code> function removes any excess rows and columns first.</p>
+<p>The next step converts the imported image into character-sized blocks. The key function is <code>view_as_blocks</code>, which requires the image dimensions to be evenly divisible by the block dimensions. The <code>trim_image</code> function removes any excess rows and columns first.</p>
 
 <pre><code>def trim_image(matrix, size_x, size_y):
     height, width = matrix.shape

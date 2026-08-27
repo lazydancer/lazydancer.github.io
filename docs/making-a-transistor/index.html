@@ -22,11 +22,10 @@
   <main>
 <h1 id="title">Making a Transistor</h1>
 
-<p>I recently finished <em>Code</em>, a book about how to build a computer from first principles. The book was excellent, and I wanted to learn more about how a physical computer is built.</p>
+<p>I recently finished <em>Code</em>, a book about how to build a computer from first principles. It was excellent, and it left me wanting to know how the physical device works, so I wrote up my study notes on how a transistor works and how it is made.</p>
 
 <p><em>Disclaimer:</em> These are personal learning notes meant to build intuition, not a fabrication recipe.</p>
 
-<p>This write-up walks through how a transistor works and how it is fabricated, based on the study notes I put together while learning.</p>
 
 <style>
 .diagram-controls {
@@ -55,7 +54,7 @@
 
 <p>The <strong>band gap</strong> is the energy difference between a material's valence band and conduction band. Conductors have overlapping bands or no effective gap, so electrons can move easily. Insulators have a large gap and strongly resist current. Semiconductors have a smaller gap that lets us control their conductivity, which makes them useful for building switches.</p>
 
-<p>The diagram below shows where silicon sits on that spectrum.</p>
+<p>The diagram below places silicon on that spectrum.</p>
 
 <img src="351px-Band_filling_diagram.svg.png" alt="Band gap comparison between conductors, semiconductors, and insulators" />
 
@@ -102,9 +101,9 @@
 
 <p>First, focus on voltage. Under forward bias, the p-type side is connected to the positive terminal and the n-type side to the negative terminal. Holes and electrons are pushed toward the junction, narrowing the depletion region and lowering the potential barrier so current can flow.</p>
 
-<p>Flip the polarity so the p-type side is negative (reverse bias) and the electric field grows. The depletion region widens, the potential barrier increases, and charge carriers have a much harder time crossing.</p>
+<p>Flip the polarity so the p-type side is negative (reverse bias) and the electric field strengthens. The depletion region widens, the potential barrier increases, and charge carriers have a much harder time crossing.</p>
 
-<p>Try out the slider below: positive values mimic forward bias and you will see the depletion region shrink, while negative values widen it. That one-way behaviour is exactly what makes a <strong>diode</strong>.</p>
+<p>Try out the slider below: positive values mimic forward bias and you will see the depletion region shrink, while negative values widen it. That one-way behaviour is what makes a <strong>diode</strong>.</p>
 
 <p>
 <svg viewBox="0 0 480 300" width="100%" id="svgDiode">
@@ -171,7 +170,7 @@
 })();
 </script>
 
-<p>Under reverse bias, the applied voltage reinforces the junction's built-in field and increases the barrier to carrier flow. A small leakage current still exists, and a sufficiently high reverse voltage causes breakdown.</p>
+<p>A small leakage current still flows under reverse bias, and a sufficiently high reverse voltage causes breakdown.</p>
 
 <hr />
 
@@ -257,7 +256,7 @@
 
 <p>Next add a metal gate above the surface, separated by a very thin insulating oxide. The field from the gate can influence the silicon, but the oxide stops electrons from freely moving between them. That stack is what gives the MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor) its name.</p>
 
-<p>Drive the gate positive relative to the p-type body and the electric field pulls electrons toward the surface. When enough carriers pile up they form a thin inversion layer that behaves like an n-type channel linking the two n+ regions. Remove the voltage and the field collapses, the channel disappears, and the device switches off again.</p>
+<p>Drive the gate positive relative to the p-type body and the electric field pulls electrons toward the surface. When enough carriers pile up they form a thin inversion layer that behaves like an n-type channel linking the two n+ regions. Remove the voltage and the field dies away, the channel disappears, and the device switches off again.</p>
 
 
 <p>Tie it all together by biasing the drain positive and raising the gate above threshold. At a sufficiently large drain voltage, the channel pinches off near the drain and the device enters saturation. In that region, it behaves approximately like a voltage-controlled current source—a MOSFET ready to become part of a logic gate or amplifier.</p>
@@ -325,7 +324,7 @@
 <div id="Implementation"></div>
 <h2>Implementing</h2>
 
-<p>With the device physics in place, the next step is turning raw material into the silicon that holds those junctions. The stages below sketch how sand becomes a patterned MOSFET.</p>
+<p>With the device physics in place, the next step is turning raw material into the silicon those junctions are built in. The stages below sketch how sand becomes a patterned MOSFET.</p>
 
 <h3>Quartz Rock</h3>
 
@@ -381,7 +380,7 @@
 
 <p><small><a href="https://commons.wikimedia.org/wiki/File:Schematic_of_allotropic_forms_of_silcon.svg">Silicon-structure diagram</a> by Cdang, Sbyrnes321, and Rfassbind, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></p>
 
-<p>As the ingot grows, the crystal structure rejects many of the remaining impurities. Some facilities run additional zone-refining passes that sweep heaters along the ingot to push contamination to one end for removal.</p>
+<p>As the ingot grows, the crystal structure rejects many of the remaining impurities. Some facilities run additional zone-refining passes that run heaters along the ingot to push contamination to one end for removal.</p>
 
 <h3>Wafer</h3>
 
@@ -395,7 +394,7 @@
 
 <p>There are many transistor families, but the metal-oxide-semiconductor FET (MOSFET) dominates modern logic thanks to its density, efficiency, and low cost.</p>
 
-<p>The slideshow below walks through a simplified fabrication run. Each step pairs a side view and top view with a quick note about what changed. Use the buttons to step forward or backward.</p>
+<p>The slideshow below follows a simplified fabrication run. Each step pairs a side view and top view with a quick note about what changed. Use the buttons to step forward or backward.</p>
 
 <link rel="stylesheet" href="css/slideshow.css">
 
