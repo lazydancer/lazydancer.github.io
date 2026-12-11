@@ -3,17 +3,17 @@
   <desc id="description">Images flow from the camera to the laptop and commands flow through the Arduino to the pan and tilt servos. A joystick can provide manual input, and the camera closes the tracking loop.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27364b"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2b2b2b"/>
     </marker>
     <style>
-      .box { fill: #f7f9fc; stroke: #27364b; stroke-width: 2; rx: 12; }
-      .accent { fill: #e8f2ff; }
-      .output { fill: #fff1e8; }
-      .heading { fill: #111827; font: 600 21px Inter, Arial, sans-serif; text-anchor: middle; }
-      .copy { fill: #475569; font: 15px Inter, Arial, sans-serif; text-anchor: middle; }
-      .label { fill: #475569; font: 14px Inter, Arial, sans-serif; text-anchor: middle; }
-      .line { fill: none; stroke: #27364b; stroke-width: 2.5; marker-end: url(#arrow); }
-      .feedback { fill: none; stroke: #5a7397; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#arrow); }
+      .box { fill: #ffffff; stroke: #5e5e5e; stroke-width: 1.2; rx: 6; }
+      .accent { fill: #efefef; }
+      .output { fill: #dedede; }
+      .heading { fill: #2b2b2b; font: 600 21px Inter, Arial, sans-serif; text-anchor: middle; }
+      .copy { fill: #5e5e5e; font: 15px Inter, Arial, sans-serif; text-anchor: middle; }
+      .label { fill: #8c8c8c; font: 14px Inter, Arial, sans-serif; text-anchor: middle; }
+      .line { fill: none; stroke: #2b2b2b; stroke-width: 1.4; marker-end: url(#arrow); }
+      .feedback { fill: none; stroke: #8c8c8c; stroke-width: 1.4; stroke-dasharray: 5 5; marker-end: url(#arrow); }
     </style>
   </defs>
   <rect width="960" height="430" rx="16" fill="#ffffff"/>

@@ -49,6 +49,12 @@ python lazydancer.py --help
 ├── haul_map.py         # Draws posts/haul/route-map.svg from haul's EVE map data
 ├── idk_optimizer.py    # Draws posts/idk/optimizer.svg, a chest before and after idk's optimizer
 ├── parsley_list.py     # Draws posts/parsley-for-style/shopping-list.svg from the app's database
+├── pricebook_rings.py  # Draws posts/pricebook-asmp/rings.svg, shop signs as broken rings over a week
+├── altitude_stack.py   # Draws posts/altitude/stack.svg, Altitude's Redux loop inside Electron
+├── rocket_network.py   # Draws posts/rocket-or-tower/network*.svg, the CN and Eiffel Towers through ResNet34
+├── arrows_ticks.py     # Draws posts/arrows/xor-ticks.svg, an arrow XOR gate settling tick by tick
+├── studio_calls.py     # Draws posts/studio/call-tree.svg, Studio's Haskell call tree
+├── pictotxt_match.py   # Draws posts/pictures-to-text/match.svg, finch cells and the characters chosen for them
 └── lazydancer.py       # Build script
 ```
 
