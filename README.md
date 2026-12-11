@@ -46,6 +46,7 @@ python lazydancer.py --help
 ├── favicon.ico         # Site icon
 ├── forest.svg          # Page backdrop (drawn by forest.py)
 ├── forest.py           # Redraws forest.svg; change SEED for a different wood
+├── haul_map.py         # Draws posts/haul/route-map.svg from haul's EVE map data
 └── lazydancer.py       # Build script
 ```
 
