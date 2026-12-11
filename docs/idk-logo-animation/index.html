@@ -49,5 +49,14 @@ To finish, I set the animation to the correct size and resolved its transparency
 
 <p>Thanks for reading.</p>
   </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
   </body>
 </html>

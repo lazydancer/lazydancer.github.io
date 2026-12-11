@@ -216,5 +216,14 @@ print(result_string)
   _1P"`    "gg
 </code></pre>
   </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
   </body>
 </html>

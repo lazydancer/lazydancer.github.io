@@ -44,6 +44,8 @@ python lazydancer.py --help
 ├── template.html       # Page template
 ├── style.css           # Site stylesheet
 ├── favicon.ico         # Site icon
+├── forest.svg          # Page backdrop (drawn by forest.py)
+├── forest.py           # Redraws forest.svg; change SEED for a different wood
 └── lazydancer.py       # Build script
 ```
 
@@ -118,7 +120,7 @@ The homepage is split into two understated sections. Projects use their explicit
 2. Copies posts (and drafts if `--drafts` is used) to `docs/`
 3. Parses frontmatter from each post
 4. Wraps each post with `template.html`
-5. Copies static assets (favicon.ico, CNAME, style.css)
+5. Copies static assets (favicon.ico, CNAME, style.css, finch_128.png, forest.svg)
 6. Auto-generates `index.html` with manually ordered projects and reverse-chronological notes
 
 ## Error Handling

@@ -246,5 +246,14 @@ So yes, the theme was always the same: move everything to Jita, but do it
 with enough automation that the space spreadsheets finally felt like play.
 </p>
   </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
   </body>
 </html>

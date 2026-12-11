@@ -84,5 +84,14 @@
 
 <img src="output/Screenshot from 2025-03-29 10-34-15.png" alt="Activation grids for VGG-style model" />
   </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
   </body>
 </html>

@@ -3,6 +3,7 @@
 :root {
     color-scheme: light;
     --color-bg: #ffffff;
+    --color-paper: rgba(255, 255, 255, 0.96);
     --color-text: #0a0a0a;
     --color-muted: #666666;
     --color-border: #1f232a;
@@ -70,6 +71,46 @@ span.date { color: var(--color-muted); }
 
 
 main { padding: 45px; max-width:960px; margin:0 auto; width:100%;}
+
+/* Forest: an engraved wood that grows out of the finch in the header when it is clicked
+   (the script in template.html toggles .forest on <html>), and fades into the page */
+@property --forest-reach { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+body { position: relative; --finch: 77px; /* centre of the finch, from the top-left of the page */ }
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: min(800px, 100%);
+    background: url("/forest.svg") calc(var(--finch) - 77px) calc(var(--finch) - 77px) / 1200px 800px no-repeat;
+    --forest-reach: 0px; /* how far the wood has spread from the finch: hidden until asked for */
+    -webkit-mask-image: radial-gradient(circle at var(--finch) var(--finch), #000 calc(var(--forest-reach) - 220px), transparent var(--forest-reach));
+    mask-image: radial-gradient(circle at var(--finch) var(--finch), #000 calc(var(--forest-reach) - 220px), transparent var(--forest-reach));
+    transition: --forest-reach 1.1s ease-in; /* draws back in */
+    pointer-events: none;
+}
+
+.forest body::before {
+    --forest-reach: 1750px;
+    transition: --forest-reach 2.8s cubic-bezier(0.4, 0.25, 0.3, 1); /* spreads out */
+}
+
+@media only screen and (max-width: 768px) {
+	body { --finch: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body::before, .forest body::before { transition: none; }
+}
+
+main {
+    background: var(--color-paper);
+    box-shadow: 0 0 26px 20px var(--color-paper); /* feathered edge */
+}
 main > img { max-width: 100%; height: auto; }
 main > h1 { font-size:2rem; font-weight: 600;}
 main > h2 { font-size:1.5rem; font-weight: 400; text-transform: capitalize}

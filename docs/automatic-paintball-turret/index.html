@@ -146,5 +146,14 @@ stronger accuracy claim.
   <li><a href="https://www.tme.eu/Document/b3a2dd0e8bfa9f51033b5c1a0e65d5ea/drs-0101.pdf">HerkuleX DRS-0101/DRS-0201 user manual</a></li>
 </ul>
   </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
   </body>
 </html>

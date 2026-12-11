@@ -88,5 +88,14 @@ writeTOC template pages = do
 
 <p>Those functions account for roughly 80% of Studio's behaviour; most of the remaining work involves moving files. Thank you for reading. You can find the code <a href="https://github.com/lazydancer/studio">on GitHub</a>.</p>
   </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
   </body>
 </html>
