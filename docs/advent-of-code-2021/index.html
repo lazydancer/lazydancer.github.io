@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="/favicon.ico?v=finch" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=finch" type="image/x-icon"/>
+
+  <title>James Pucula - On the GPU (AoC 21)</title>
+
+  <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
+  <link rel = "stylesheet" type="text/css" href="/style.css"/>
+
+</head>
+<body>
+  <header>
+        <a href="/">
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
+  </header>
+
+  <main>
+<h1>On the GPU (AoC 21)</h1>
+<div class="project-links">
+    <a class="github-icon" href="https://github.com/lazydancer/advent-of-code/tree/main/2021" aria-label="View Advent of Code 2021 on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub</span>
+    </a>
+</div>
+
+<img src="/advent-of-code-2021/shader.svg" width="870" height="272" alt="Fifty parallel GPU lanes branch from a shared row of input cells, each comparing its cell with the one before it above the row and with the cell three back below it, writing dark or light output cells.">
+
+<h3>Day 1</h3>
+
+<p>A WGSL compute shader runs one invocation per number, comparing the sum of a three-number window with the previous window and writing 1 or 0. The Rust code sums the output buffer.</p>
+
+<pre><code class="language-wgsl">fn increase(index: u32) -&gt; u32 {
+    if (index &lt;= 2u) {
+        return 0u;
+    }
+
+    // 321 (group_b) &gt; 210 (group_a)
+
+    let group_a: u32 = v_indices.data[index - 1u] + v_indices.data[index - 2u] + v_indices.data[index - 3u]; 
+    let group_b: u32 = v_indices.data[index] + v_indices.data[index - 1u] + v_indices.data[index - 2u];
+
+    if (group_b &gt; group_a) {
+        return 1u;
+    }
+    return 0u;
+}
+
+[[stage(compute), workgroup_size(1)]]
+fn main([[builtin(global_invocation_id)]] global_id: vec3&lt;u32&gt;) {
+    output.data[global_id.x] = increase(global_id.x);
+}
+</code></pre>
+
+<h3>Day 2</h3>
+
+<p>Folds the commands into a <code>(horz, depth, aim)</code> tuple with a match on each direction. Part 1 uses the same fold without aim.</p>
+
+<pre><code class="language-rust">    let (horz, depth, _aim) = course.fold((0, 0, 0),
+        | (horz, depth, aim), (dir, v) | {
+            match (dir, v) {
+                ("forward", v) =&gt; (horz + v, depth + aim * v, aim),
+                ("down", v) =&gt; (horz, depth, aim + v),
+                ("up", v) =&gt; (horz, depth, aim - v),
+                _ =&gt; panic!(),
+            }
+        });
+</code></pre>
+
+<h3>Day 3</h3>
+
+<p>Part 1 parses each line as a binary number, folds the bits into per-position counts and builds gamma from the majority bits. Epsilon is gamma inverted and masked to <code>WIDTH</code> bits.</p>
+
+<pre><code class="language-rust">    let gamma = include_str!("../input.txt")
+        .lines()
+        .map(|l| usize::from_str_radix(l, 2).unwrap())
+        .fold(vec![0; WIDTH], |count, bits| {
+            count
+                .iter()
+                .enumerate()
+                .map(|(i, n)| n + ((bits &amp; 1 &lt;&lt; i) &gt;&gt; i))
+                .collect()
+        })
+        .into_iter()
+        .enumerate()
+        .map(|(i, b)| ((b &gt;= COUNT / 2) as u32) &lt;&lt; i)
+        .sum::&lt;u32&gt;();
+
+    println!("{}", gamma * (!gamma &amp; ((1 &lt;&lt; WIDTH) - 1)));
+</code></pre>
+
+<h3>Day 4</h3>
+
+<p><code>is_bingo</code> checks the rows with <code>chunks(5)</code> and the columns by index. <code>find_map</code> calls the numbers one at a time until a board has a bingo.</p>
+
+<pre><code class="language-rust">fn is_bingo(board: &amp;[u32], numbers: &amp;[u32]) -&gt; bool {
+    // Horizontal
+    board.chunks(5).any(|r| {
+        r.iter().all(|e| numbers.contains(e))        
+    })
+
+    || 
+    
+    // Vertical
+    (0..5).any(|c| {
+        (0..5).all(|e| numbers.contains(&amp;board[e*5+c]))
+    }) 
+}
+...
+    let mut marks = vec!{};
+    let (r_board, r_marks) = numbers.iter().find_map(|num| {
+        
+        marks.push(*num);
+
+        boards.iter().find_map(|b|     
+            match is_bingo(b, &amp;marks) {
+                true =&gt; Some((b.clone(), marks.clone())),
+                false =&gt; None,
+            } 
+        )
+    }).unwrap();
+</code></pre>
+
+<h3>Day 5</h3>
+
+<p>A regex pulls four numbers from each line, then each horizontal or vertical line increments its cells in a flat 1000 by 1000 grid. Cells above 1 are counted.</p>
+
+<pre><code class="language-rust">    let (mut map, mut overlaps) = (vec![0u8; 1000 * 1000], 0);
+
+    include_str!("../input.txt")
+        .lines()
+        .map(|x| {
+            let (x, y, xx, yy) = Regex::new(r"[0-9]+")
+                    .unwrap()
+                    .find_iter(x)
+                    .map(|x| x.as_str().parse::&lt;u32&gt;().unwrap())
+                    .collect_tuple()
+                    .unwrap();
+
+            (x.min(xx), y.min(yy), x.max(xx), y.max(yy))
+        })
+        .for_each(|(x, y, xx, yy)| {
+            if x == xx {
+                (y..=yy).for_each(|yo| map[(x + yo * 1000) as usize] += 1);
+            } else if y == yy {
+                (x..=xx).for_each(|xo| map[(xo + y * 1000) as usize] += 1);
+            }
+
+        });
+</code></pre>
+
+<h3>Day 6</h3>
+
+<p>Part 2 keeps the number of fish at each timer value in a nine-element array. Each day rotates the array left by one and adds the count at index 8 onto index 6.</p>
+
+<pre><code class="language-rust">    let mut life = [0; 9];
+    input.iter().for_each(|x| life[*x as usize] += 1);
+
+    (0..256).for_each(|_| {
+        life.rotate_left(1);
+        life[6] += life[8];
+    });
+</code></pre>
+
+<h3>Day 7</h3>
+
+<p>Rounds the mean position, then for each candidate below it sums the distances with a fold and prints the total.</p>
+
+<pre><code class="language-rust">    let average = (horizontal_positions.iter().sum::&lt;u32&gt;() as f32 / horizontal_positions.len() as f32).round() as u32;
+    
+    for avg in 0..average {
+        let result: u32 = horizontal_positions.iter().fold(0, |acc, val| acc + val.max(&amp;avg) - val.min(&amp;avg));
+        println!("{}, {:?}", avg, result);
+    }
+</code></pre>
+
+<h3>Day 8</h3>
+
+<p>Splits each line at the pipe and counts the output words with length 2, 4, 3 or 7.</p>
+
+<pre><code class="language-rust">    let result: usize = include_str!("../input.txt")
+        .lines().map(|l| {
+            l.split_once("|").unwrap().1
+                .split_whitespace()
+                .filter(|x| vec!{2,4,3,7}.contains(&amp;x.len())).count()
+        }).sum();
+</code></pre>
+
+<h3>Day 9</h3>
+
+<p>Part 2 flood-fills each basin with the recursive <code>basin</code> function, overwriting visited cells with 9. Stepping off the edge casts -1 to a large <code>usize</code>, so <code>map.get</code> returns <code>None</code>.</p>
+
+<pre><code class="language-rust">const NEXT: [(isize, isize); 4] = [(0, -1), (0, 1), (-1, 0), (1, 0)];
+
+fn basin(map: &amp;mut Vec&lt;Vec&lt;u8&gt;&gt;, x: usize, y: usize) -&gt; usize {
+    map[y][x] = b'9';
+    NEXT.iter()
+        .map(|(xx, yy)| ((x as isize + xx) as usize, (y as isize + yy) as usize))
+        .fold(1, |acc, (x, y)| {
+            match map.get(y).and_then(|l| l.get(x)).map(|&amp;n| n &lt; b'9') {
+                Some(true) =&gt; acc + basin(map, x, y),
+                _ =&gt; acc,
+            }
+        })
+}
+</code></pre>
+
+<h3>Day 10</h3>
+
+<p>Folds each line into four counters, one per bracket type, and stops once a counter reaches -1. The position of that -1 gives the bracket type.</p>
+
+<pre><code class="language-rust">            l.trim().chars().fold(vec![0,0,0,0], |acc, x| {
+                if acc.contains(&amp;-1) {
+                    return acc
+                }
+
+                match x {
+                    '(' =&gt; vec![acc[0]+1, acc[1], acc[2], acc[3]], 
+                    ')' =&gt; vec![acc[0]-1, acc[1], acc[2], acc[3]], 
+                    '[' =&gt; vec![acc[0], acc[1]+1, acc[2], acc[3]], 
+                    ']' =&gt; vec![acc[0], acc[1]-1, acc[2], acc[3]], 
+                    '{' =&gt; vec![acc[0], acc[1], acc[2]+1, acc[3]], 
+                    '}' =&gt; vec![acc[0], acc[1], acc[2]-1, acc[3]], 
+                    '&lt;' =&gt; vec![acc[0], acc[1], acc[2], acc[3]+1], 
+                    '&gt;' =&gt; vec![acc[0], acc[1], acc[2], acc[3]-1], 
+                    _ =&gt; unimplemented!()
+                }
+            })
+            .iter().position(|x| *x == -1)
+</code></pre>
+
+<h3>Day 11</h3>
+
+<p><code>flash</code> resets an octopus to 0, bumps its eight neighbours and recurses into any that pass 9, returning the number of flashes. Neighbours already at 0 are skipped.</p>
+
+<pre><code class="language-rust">fn flash(map: &amp;mut Vec&lt;Vec&lt;u8&gt;&gt;, x: usize, y: usize) -&gt; u32 {
+    let neighbours: [(isize, isize); 8] = [(-1,-1), (-1, 0), (-1, 1), (0,-1), (0, 1), (1,-1), (1, 0), (1, 1)];
+    
+    map[y][x] = 0;
+    neighbours.iter()
+        .map(|(xx, yy)| ((x as isize + xx) as usize, (y as isize + yy) as usize))
+        .fold(1, |acc, (x, y)| {
+            match map.get_mut(y).and_then(|l| l.get_mut(x)) {
+                Some(cell) if *cell &gt; 0 =&gt; {
+                    *cell += 1;
+                    acc + (*cell &gt; 9).then(|| flash(map, x, y)).unwrap_or(0)
+                }
+                _ =&gt; acc
+            }
+        })
+}
+</code></pre>
+  </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
+  </body>
+</html>

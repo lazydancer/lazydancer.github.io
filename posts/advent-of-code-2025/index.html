@@ -1,0 +1,96 @@
+---
+title: Functional and tested (AoC 25)
+date: 2025-12-01
+description: Advent of Code 2025
+type: note
+---
+
+<h1>Functional and tested (AoC 25)</h1>
+<div class="project-links">
+    <a class="github-icon" href="https://github.com/lazydancer/advent-of-code/tree/main/2025" aria-label="View Advent of Code 2025 on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub</span>
+    </a>
+</div>
+
+<img src="/advent-of-code-2025/pipes.svg" width="870" height="332" alt="Advent of Code 2025 days 1 to 3 drawn as Gleam pipelines, where bundles of lines fan out, pass map dots, lose filtered strands and fold to a single answer, with each day's tests attached as small check rings.">
+
+<h3>Day 1</h3>
+
+<p>Parses each line into a signed move, then runs <code>list.fold</code> over the moves with a <code>#(position, count)</code> tuple. Part two counts zero crossings per move using <code>int.floor_divide</code>, and the tests check both counts with <code>should.equal</code>.</p>
+
+<pre><code class="language-gleam">pub fn parse_moves(input: String) -&gt; List(Int) {
+  input
+  |&gt; string.split(on: "\n")
+  |&gt; list.filter(fn(x) { !string.is_empty(x) })
+  |&gt; list.map(fn(line) {
+    let assert Ok(#(direction, number_str)) = string.pop_grapheme(line)
+    let assert Ok(amount) = int.parse(number_str)
+    case direction {
+      "R" -&gt; amount
+      "L" -&gt; -amount
+      _ -&gt; panic as "Unexpected direction letter"
+    }
+  })
+}
+</code></pre>
+
+<h3>Day 2</h3>
+
+<p>Builds invalid IDs by repeating a seed's digits in <code>generate_repeats</code>, then sums the ones that fall inside any range. Part two puts the repeats in a set so each ID is counted once.</p>
+
+<pre><code class="language-gleam">pub fn generate_repeats(seed: Int, limit: Int) -&gt; List(Int) {
+  let seed_str = int.to_string(seed)
+  let seed_len = string.length(seed_str)
+
+  let limit_len = string.length(int.to_string(limit))
+  let max_repeats = { limit_len / seed_len } + 1
+
+  list.range(2, max_repeats)
+  |&gt; list.map(fn(count) {
+    seed_str
+    |&gt; list.repeat(count)
+    |&gt; string.concat
+  })
+  |&gt; list.map(int.parse)
+  |&gt; list.filter_map(fn(res) {
+    case res {
+      Ok(n) if n &lt;= limit -&gt; Ok(n)
+      _ -&gt; Error(Nil)
+    }
+  })
+}
+</code></pre>
+
+<h3>Day 3</h3>
+
+<p>Part two keeps the largest 12 digits with a stack in <code>list.fold</code>, where <code>pop_smaller</code> drops smaller digits while removals remain. Part one tries each digit followed by the maximum of the rest.</p>
+
+<pre><code class="language-gleam">pub fn solve_part2(batteries: List(String)) -&gt; Int {
+  batteries
+  |&gt; list.map(fn(battery) {
+    let digits =
+      battery
+      |&gt; string.to_graphemes
+      |&gt; list.filter_map(int.parse)
+
+    max_k_digit_number(digits, 12)
+  })
+  |&gt; int.sum
+}
+...
+  let #(stack, remaining) =
+    list.fold(digits, #([], removable), fn(state, digit) {
+      let #(stack, remaining) = state
+
+      let #(new_stack, new_remaining) = pop_smaller(stack, remaining, digit)
+      #([digit, ..new_stack], new_remaining)
+    })
+
+  let kept_digits =
+    stack
+    |&gt; list.drop(remaining)
+    |&gt; list.reverse()
+</code></pre>

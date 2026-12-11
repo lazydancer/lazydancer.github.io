@@ -1,0 +1,132 @@
+---
+title: Intcode (AoC 19)
+date: 2019-12-01
+description: Advent of Code 2019
+type: note
+---
+
+<h1>Intcode (AoC 19)</h1>
+<div class="project-links">
+    <a class="github-icon" href="https://github.com/lazydancer/advent-of-code/tree/main/2019" aria-label="View Advent of Code 2019 on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub</span>
+    </a>
+</div>
+
+<img src="/advent-of-code-2019/intcode.svg" width="870" height="300" alt="Four rings of Intcode program memory for Days 2, 5, 7 and 9, each marked with the instructions that ran and looped with the jumps the machine took, ending in a dark plume where Day 9's recursion runs thousands of times.">
+
+<p><a href="https://adventofcode.com/">Advent of Code</a> is a race to solve programming problems as quickly as you can, using any language or resources you like. Twenty-five challenges are released through December; I have participated since 2018, although I missed 2020.</p>
+
+<pre class="highlight"><code>  -~*~-
+   /!\
+  /%;@\
+ o/@,%\o
+ /%;`@,\
+o/@'%',\o
+'^^^N^^^`</code></pre>
+
+<p>In 2018, my goal was to complete all the problems. In 2019, I focused on writing clean code and documenting more of my experience.</p>
+
+<p>You can find all of these solutions on GitHub: <a href="https://github.com/lazydancer/Advent-of-Code-2019">lazydancer/Advent-of-Code-2019</a>.</p>
+
+<ul>
+    <li><a href="#1">Day 1</a></li>
+    <li><a href="#2">Day 2</a></li>
+    <li><a href="#3">Day 3</a></li>
+    <li><a href="#4">Day 4</a></li>
+    <li><a href="#5">Day 5</a></li>
+    <li><a href="#6">Day 6</a></li>
+    <li><a href="#7">Day 7</a></li>
+    <li><a href="#8">Day 8</a></li>
+    <li><a href="#9">Day 9</a></li>
+    <li><a href="#10">Day 10</a></li>
+</ul>
+
+<div id="1"></div>
+
+<h3>Day 1: The Tyranny of the Rocket Equation</h3>
+
+<p>For Part 1, we simply divide each module's mass by 3, round down, and subtract 2. The only unusual part of my code is <code>//</code>, Python's floor-division operator.</p>
+
+<p>For Part 2, we need to account for the mass of the fuel itself. A <code>while</code> loop repeatedly calculates the extra fuel until the formula returns zero or a negative value.</p>
+
+<p>The puzzle's title refers to the ideal rocket equation, which is interesting to derive. We begin with conservation of momentum: the total momentum of a closed system remains constant.</p>
+
+<div style="margin: 0 auto; max-width: 405px">
+<img src="Var_mass_system.svg" alt="Diagram of a variable-mass rocket system"/>
+</div>
+
+<p>With an appropriate sign convention, the momentum balance simplifies to <code>m&nbsp;dv = -v_exhaust&nbsp;dm</code>.</p>
+
+<p>In other words, the change in the ship's momentum is balanced by the momentum of the expelled exhaust.</p>
+
+<p>Rearranging and integrating, using the facts that the integral of <code>1/x</code> is <code>ln(x)</code> and that <code>ln(a) - ln(b) = ln(a/b)</code>, gives the ideal rocket equation:</p>
+
+<p><code>v_final - v_initial = v_exhaust * ln(m_initial / m_final)</code></p>
+
+<div id="2"></div>
+<h3>Day 2: 1202 Program Alarm</h3>
+
+<p>For Part 1, we run a program with an instruction pointer that advances four positions after each instruction. A simple <code>for</code> loop works here, although it would not handle instructions of different lengths.</p>
+
+<p>For Part 2, we vary the two inputs until the program produces the desired result. Each input has 100 possible values, so there are only 10,000 ordered pairs to test. I generated them with the built-in <code>itertools.product</code> function.</p>
+
+
+<div id="3"></div>
+<h3>Day 3: Crossed Wires</h3>
+
+<p>I solved this one in Rust.</p>
+
+<p>For Part 1, we trace each wire and store the locations it visits. A <code>HashSet</code> makes it easy to find the intersection of those two sets of locations.</p>
+
+<p>For Part 2, we find the intersection reached in the fewest combined steps along the two wires.</p>
+
+
+<div id="4"></div>
+<h3>Day 4: Secure Container</h3>
+
+<p>For Part 1, we can find adjacent matching digits by shifting a copy of the sequence by one position and comparing it with the original.</p>
+
+<p>For Part 2, we can count the length of each run of matching digits and check whether any run is two digits long.</p>
+
+<div id="5"></div>
+<h3>Day 5: Sunny with a Chance of Asteroids</h3>
+
+<p>Back to Python.</p>
+
+<p>For Part 1, I extended the code from Day 2 with input and output instructions. I made the <code>INPUT</code> value a global constant.</p>
+
+<p>For Part 2, I added more instructions and separated the instruction pointer from the <code>for</code> loop.</p>
+
+<div id="6"></div>
+<h3>Day 6: Universal Orbit Map</h3>
+
+<p>For Part 1, we create a map from each object to the object it orbits, then follow each chain back to the root. The root can be found by taking the difference between the sets of parents and children. A hash map makes each lookup quick.</p>
+
+<p>For Part 2, we trace the paths from <code>YOU</code> and <code>SAN</code> back to the root. After removing the shared portion, the lengths of the remaining paths give the number of orbital transfers between them.</p>
+
+<div id="7"></div>
+<h3>Day 7: Amplification Circuit</h3>
+
+<p>For Part 1, we use <code>itertools.permutations</code> to try every phase setting and keep the maximum output.</p>
+
+<p>For Part 2, I did not finish in the time I had. The program needs to retain its state between outputs, so I planned to return to it with a stateful amplifier class.</p>
+
+<div id="8"></div>
+<h3>Day 8: Space Image Format</h3>
+
+<p>For Part 1, we split the transmission into layers and use <code>min</code> and <code>count</code> to find the layer with the fewest zeroes.</p>
+
+<p>For Part 2, a function examines each pixel position from front to back and returns the first non-transparent value, either 0 or 1.</p>
+
+<div id="9"></div>
+<h3>Day 9: Sensor Boost</h3>
+
+<p>After debugging for a while, I left this one unfinished. I hope to return to the challenge.</p>
+
+<div id="10"></div>
+<h3>Day 10: Monitoring Station</h3>
+
+<p>For Part 1, I tested each asteroid's line of sight by expanding a box around it and treating nearer asteroids as shadows that block those behind them.</p>

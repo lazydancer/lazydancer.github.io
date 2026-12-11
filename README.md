@@ -59,7 +59,12 @@ python lazydancer.py --help
 ├── logo_paths.py       # Draws posts/idk-logo-animation/paths.svg, each logo block's route into place
 ├── pathfinding_search.py # Draws posts/pathfinding/search.svg, four searches on the same board
 ├── transistor_lattice.py # Draws posts/making-a-transistor/lattice.svg, a MOSFET as a doped lattice
-├── aoc_calendar.py     # Draws posts/advent-of-code/calendar.svg, every solved day by year and language
+├── aoc2018_metal.py    # Draws posts/advent-of-code-2018/metal.svg, Day 19 as Elfcode, C and x86-64
+├── aoc2019_intcode.py  # Draws posts/advent-of-code-2019/intcode.svg, Intcode memory rings and jumps
+├── aoc2020_silhouettes.py # Draws posts/advent-of-code-2020/silhouettes.svg, Rust and Python code shapes
+├── aoc2021_shader.py   # Draws posts/advent-of-code-2021/shader.svg, the Day 1 shader's parallel lanes
+├── aoc2024_stopwatches.py # Draws posts/advent-of-code-2024/stopwatches.svg, the solve times as dials
+├── aoc2025_pipes.py    # Draws posts/advent-of-code-2025/pipes.svg, the Gleam pipelines and their tests
 ├── mapcolour_graphs.py # Draws posts/map-colouring/county-graphs.svg, two colourings of the county graph
 ├── raytracer_paths.py  # Draws posts/simulating-light/paths.svg, camera rays bouncing through the scene
 └── lazydancer.py       # Build script

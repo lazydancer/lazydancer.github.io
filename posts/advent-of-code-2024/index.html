@@ -1,0 +1,664 @@
+---
+title: Against the clock (AoC 24)
+date: 2024-12-01
+description: Advent of Code 2024
+type: note
+---
+
+<h1>Against the clock (AoC 24)</h1>
+<div class="project-links">
+    <a class="github-icon" href="https://github.com/lazydancer/advent-of-code/tree/main/2024" aria-label="View Advent of Code 2024 on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub</span>
+    </a>
+</div>
+
+<img src="/advent-of-code-2024/stopwatches.svg" width="870" height="240" alt="Twenty-five small stopwatch dials, one per day of Advent of Code 2024, each winding a dark part 1 arc and a grey part 2 arc around a 60-minute face, from 13:12 on day 1 to 2:13:05 on day 15, with days 21 and 22 left empty.">
+
+<h3>Day 1</h3>
+
+<p>Sorts both columns and sums the absolute differences pair by pair. Part 2 counts the right column with a Counter and multiplies each left value by its count. Solved in 13 minutes.</p>
+
+<pre><code class="language-python">def part_1():
+    first_list, second_list = read_input()
+
+    first_list = sorted(first_list)
+    second_list = sorted(second_list)
+
+
+    result = 0
+    for i in range(len(first_list)):
+        result += abs(first_list[i] - second_list[i])
+
+
+    print(result)
+
+
+def part_2():
+    first_list, second_list = read_input()
+
+
+    second_counter = Counter(second_list)
+    result = sum(x * second_counter.get(x, 0) for x in first_list)
+    print(result)
+</code></pre>
+
+<h3>Day 2</h3>
+
+<p>Takes the differences between adjacent levels and checks they all fall in 1 to 3 or -3 to -1. Part 2 retries each report with one level removed. Solved in 19 minutes.</p>
+
+<pre><code class="language-python">    count = 0
+    for report in reports:
+        diffs = [b - a for a, b in zip(report, report[1:])]
+        if all(1 &lt;= d &lt;= 3 for d in diffs) or all(-3 &lt;= d &lt;= -1 for d in diffs):
+            count += 1
+...
+    count = 0
+    for report in reports:
+        for i in range(len(report)):
+            sub = report[:i] + report[i+1:]
+            sub_diffs = [b - a for a, b in zip(sub, sub[1:])]
+            if all(1 &lt;= d &lt;= 3 for d in sub_diffs) or all(-3 &lt;= d &lt;= -1 for d in sub_diffs):
+                count += 1
+                break
+</code></pre>
+
+<h3>Day 3</h3>
+
+<p>Finds the mul, do and don't instructions with re.finditer, sorts them by position, and walks the list with a do_flag that turns the multiplications on and off. Solved in 22 minutes.</p>
+
+<pre><code class="language-python">    for match in re.finditer(r"mul\((\d+),(\d+)\)", input_string):
+        index = match.start()
+        num1, num2 = match.groups()
+        events.append((index, 'mul', int(num1) * int(num2)))
+
+    for match in re.finditer(r"do\(\)", input_string):
+        index = match.start()
+        events.append((index, 'do'))
+
+    for match in re.finditer(r"don\'t\(\)", input_string):
+        index = match.start()
+        events.append((index, 'dont'))
+
+    result = 0
+    do_flag = True
+    events.sort(key=lambda x: x[0])
+
+    for event in events:
+        match event[1]:
+            case 'mul':
+                if do_flag:
+                    result += event[2]
+            case 'do':
+                do_flag = True
+            case 'dont':
+                do_flag = False
+</code></pre>
+
+<h3>Day 4</h3>
+
+<p>Part 1 checks every cell in all eight directions with check_word. Part 2 reads the two diagonals through each cell and tests both against a set of MAS and SAM. Solved in 49 minutes.</p>
+
+<pre><code class="language-python">    def check_word(x, y, dx, dy):
+        for k in range(len(word)):
+            nx, ny = x + k * dx, y + k * dy
+            if not (0 &lt;= nx &lt; rows and 0 &lt;= ny &lt; cols):
+                return False
+            if word_search[nx][ny] != word[k]:
+                return False
+        return True 
+...
+    for i in range(1, rows - 1):
+        for j in range(1, cols - 1):
+            diag1 = word_search[i-1][j-1] + word_search[i][j] + word_search[i+1][j+1]
+            diag2 = word_search[i-1][j+1] + word_search[i][j] + word_search[i+1][j-1]
+
+
+            if diag1 in diagonal_words and diag2 in diagonal_words:
+                count += 1
+</code></pre>
+
+<h3>Day 5</h3>
+
+<p>is_correct compares the indices of both pages in every ordering rule. order swaps any pair that breaks a rule and repeats until a full pass makes no swaps. Solved in 40 minutes.</p>
+
+<pre><code class="language-python">def is_correct(update, order_rules):
+    for a, b in order_rules:
+        if a in update and b in update:
+            idx_a = update.index(a)
+            idx_b = update.index(b)
+            if idx_a &gt; idx_b:
+                return False
+    return True
+...
+def order(update, order_rules):
+    while True:
+        swapped = False
+        for a, b in order_rules:
+            if a in update and b in update:
+                idx_a = update.index(a)
+                idx_b = update.index(b)
+                if idx_a &gt; idx_b:
+                    update[idx_a], update[idx_b] = update[idx_b], update[idx_a]
+                    swapped = True
+        if not swapped:
+            break
+    return update
+</code></pre>
+
+<h3>Day 6</h3>
+
+<p>Places an obstacle on each empty cell and reruns the guard. A walk still inside the map after 10,000 steps counts as a loop. Solved in 1 hour 17 minutes.</p>
+
+<pre><code class="language-python">        for _ in range(10_000):
+            dx, dy = DIRECTION_DELTAS[direction]
+            nx, ny = x + dx, y + dy
+
+            if not (0 &lt;= ny &lt; rows and 0 &lt;= nx &lt; cols):
+                return True 
+
+            if lab[ny][nx] == '#':
+                direction = (direction + 1) % 4 
+            else:
+                x, y = nx, ny  # Move forward
+
+        return False
+...
+    count = 0
+    for x in range(len(lab[0])):
+        for y in range(len(lab)):
+            if lab[y][x] == '.':
+                lab[y][x] = '#'
+
+                if not run():
+                    count += 1
+
+                lab[y][x] = '.'
+</code></pre>
+
+<h3>Day 7</h3>
+
+<p>Tries every operator combination from itertools.product and stops once the running value passes the target. Part 2 adds a cat operator that joins the digits of two numbers. Solved in 23 minutes.</p>
+
+<pre><code class="language-python">def cat(a, b): return int(f"{a}{b}")
+...
+        items = [add, mul, cat]
+        for ops in product(items, repeat=len(input_values)-1):
+
+            test_sum = input_values[0] 
+            for i, op in enumerate(ops):
+                test_sum = op(test_sum, input_values[i+1])
+
+                if test_sum &gt; test_value:
+                    break
+
+            
+            if test_sum == test_value:
+                total_calibration_result += test_value
+                break
+</code></pre>
+
+<h3>Day 8</h3>
+
+<p>Groups antenna positions by frequency in a defaultdict. Part 2 steps from each antenna along the vector to every other antenna of the same frequency, adding each in-bounds point to a set.</p>
+
+<pre><code class="language-python">    antinodes = set()
+    for char in antennas:
+        nodes = antennas[char]
+
+        for i in range(len(nodes)):
+            for j in range(len(nodes)):
+                if i == j: 
+                    continue
+
+                x = nodes[j][0]
+                y = nodes[j][1]
+
+                while (0 &lt;= x &lt; cols) and (0 &lt;= y &lt; rows):
+                    antinodes.add((x,y))
+
+                    x += nodes[j][0] - nodes[i][0]
+                    y += nodes[j][1] - nodes[i][1]
+</code></pre>
+
+<h3>Day 9</h3>
+
+<p>Part 2 keeps the disk as [id, length] blocks and moves each file, starting from the right, into the first free block to its left that is large enough. Solved in 54 minutes.</p>
+
+<pre><code class="language-python">    for i, right_value in enumerate(reversed(compacted_memory)):
+        if (right_value[0] == -1 ): continue
+
+        right_index = len(compacted_memory) - 1 - i
+        for left_index, left_value in enumerate(compacted_memory):
+            if left_index &gt;= right_index:
+                break
+
+            if left_value[0] == -1 and left_value[1] &gt;= right_value[1]:
+                compacted_memory[right_index - 1][1] += right_value[1]
+                compacted_memory.pop(right_index)
+
+                compacted_memory.insert(left_index, right_value)
+                compacted_memory[left_index + 1][1] -= right_value[1]
+                break
+</code></pre>
+
+<h3>Day 10</h3>
+
+<p>Runs a depth-first search from every 0, using a list as a stack, and records each (trailhead, 9) pair it reaches. Part 1 counts the distinct pairs, part 2 counts them all. Solved in 29 minutes.</p>
+
+<pre><code class="language-python">    trailheads = [(y, x) for y, row in enumerate(map_data) for x, val in enumerate(row) if val == 0]
+
+    trails = []
+    for trailhead in trailheads:
+        queue = [trailhead]
+
+        while queue:
+            node = queue.pop()
+
+            if map_data[node[0]][node[1]] == 9:
+                trails.append((trailhead, node))
+                continue
+
+            queue += neighbours(node)    
+
+
+    if part == 1:
+        print(len(set(trails)))
+    else:
+        print(len(trails))
+</code></pre>
+
+<h3>Day 11</h3>
+
+<p>Keeps the stones as counts in a defaultdict keyed by number, so each of the 75 blinks applies the rules once per distinct value. Solved in 1 hour 47 minutes.</p>
+
+<pre><code class="language-python">    def rules(stone):
+        if stone == 0:
+            return [1]
+
+        stone_str = str(stone)
+        if len(stone_str) % 2 == 0:
+            left = int(stone_str[:len(stone_str)//2])
+            right = int(stone_str[len(stone_str)//2:])
+            return [left, right]
+
+        return [stone * 2024]
+
+
+
+    stone_dict = defaultdict(int)
+    for s in stones:
+        stone_dict[s] += 1
+
+    for i in range(75):
+        new_state = defaultdict(int)
+        for s in stone_dict:
+            for n in rules(s):
+                new_state[n] += stone_dict[s]
+
+        stone_dict = new_state
+</code></pre>
+
+<h3>Day 12</h3>
+
+<p>Flood fills each region and collects its perimeter as (inside, outside) cell pairs. For part 2, sides drops any edge with a matching edge one step down or right, leaving one per side. Solved in 1 hour 29 minutes.</p>
+
+<pre><code class="language-python">    def perimeter(region):
+        edges = set()
+        for y, x in region:
+            for dy, dx in DIRS:
+                ny, nx = y + dy, x + dx
+                if (ny, nx) not in region:
+                    edges.add(((y, x), (ny, nx)))
+        return edges
+
+    def sides(edges):
+        filtered = set()
+        for (p1, p2) in edges:
+            keep = True
+            for (dy, dx) in [(1,0), (0,1)]:
+                p1n = (p1[0] + dy, p1[1] + dx)
+                p2n = (p2[0] + dy, p2[1] + dx)
+                if (p1n, p2n) in edges:
+                    keep = False
+                    break
+            if keep:
+                filtered.add((p1, p2))
+        return filtered
+</code></pre>
+
+<h3>Day 13</h3>
+
+<p>Treats each claw machine as a linear program for scipy's linprog, costing 3 per A press and 1 per B, then rounds the presses and checks they land exactly on the prize. Solved in 1 hour 19 minutes.</p>
+
+<pre><code class="language-python">    c = np.array([3, 1]) 
+
+    A_eq = np.array([
+        [A[0], B[0]],
+        [A[1], B[1]] 
+    ])
+    b_eq = np.array([Prize[0], Prize[1]])
+
+    bounds = [(0, None), (0, None)]
+
+    result = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method='highs')
+
+    if result.success:
+        a_presses, b_presses = map(round, result.x)
+        x = a_presses * A[0] + b_presses * B[0]
+        y = a_presses * A[1] + b_presses * B[1]
+
+        if x == Prize[0] and y == Prize[1]:
+            cost = 3 * a_presses + 1 * b_presses
+            return (a_presses, b_presses, cost)
+</code></pre>
+
+<h3>Day 14</h3>
+
+<p>Moves every robot one second at a time with modulo wrap-around. When the product of the quadrant counts drops below a threshold, it prints the grid and pauses for a visual check. Solved in 1 hour 17 minutes.</p>
+
+<pre><code class="language-python">    for i in range(10000):
+        robots = [(((x + dx) % width, (y + dy) % height), (dx, dy)) for (x, y), (dx, dy) in robots]
+
+        seg = segment(robots, width, height)
+        
+        if seg &lt; 100000000:
+            os.system('clear')
+            print(i + 1, seg)
+            positions = Counter(pos for pos, _ in robots)
+
+            for y in range(height):
+                print("".join(str(positions.get((x, y), '.')) for x in range(width)))
+            time.sleep(2)    
+</code></pre>
+
+<h3>Day 15</h3>
+
+<p>Collects the run of boxes in front of the robot and shifts it one cell if the space past the end is free. Part 2 widens the map and spreads vertical pushes row by row. Solved in 2 hours 13 minutes.</p>
+
+<pre><code class="language-python">    if front_cell == 'O':
+        chain_positions = []
+        cur_y, cur_x = next_y, next_x
+        
+        while warehouse[cur_y][cur_x] == 'O':
+            chain_positions.append((cur_y, cur_x))
+            cur_y += dy
+            cur_x += dx
+
+        end_cell = warehouse[cur_y][cur_x]
+
+        if end_cell == '.':
+            warehouse[cur_y][cur_x] = 'O'
+
+            for i in reversed(range(len(chain_positions))):
+                y_pos, x_pos = chain_positions[i]
+                if i == 0:
+                    warehouse[y_pos][x_pos] = '@'
+                else:
+                    prev_y, prev_x = chain_positions[i-1]
+                    warehouse[y_pos][x_pos] = 'O'
+                    warehouse[prev_y][prev_x] = '.'
+
+            warehouse[rob_y][rob_x] = '.'
+</code></pre>
+
+<h3>Day 16</h3>
+
+<p>Part 1 is Dijkstra over (position, direction) states with heapq, adding 1000 for each turn. Part 2 is incomplete.</p>
+
+<pre><code class="language-python">        score, loc, prev, dir = heapq.heappop(heap)
+
+        if loc == end:
+            return score
+
+        y,x = loc
+
+        if (y, x, dir) in visited and visited[(y, x, dir)] &lt;= score:
+            continue
+        visited[(y, x, dir)] = score
+
+        for dy, dx in [(0,1), (1,0), (0,-1), (-1,0)]:
+            if (0 &lt;= (ny := y + dy) &lt; len(maze) and 
+                0 &lt;= (nx := x + dx) &lt; len(maze[0]) and 
+                maze[ny][nx] != "#"
+               ):
+
+                if (ny, nx) == prev:
+                    continue
+
+                points = 1
+                if (dy, dx) != dir:
+                    points += 1000
+
+                heapq.heappush(heap, (score + points, (ny, nx), (y, x), (dy, dx) ))
+</code></pre>
+
+<h3>Day 17</h3>
+
+<p>run_program simulates the eight opcodes. Part 2 builds register A three bits at a time from a stack, keeping each candidate whose output matches the tail of the program. Solved in 1 hour 24 minutes.</p>
+
+<pre><code class="language-python">    start_cursor = len(program) -1
+
+    stack = [(start_cursor, 0, 0)]
+    
+    while stack:
+        cursor, sofar, candidate = stack.pop()
+        
+        if candidate &gt;= 8:
+            continue
+        
+        new_sofar = sofar * 8 + candidate
+        if run_program(new_sofar, 0, 0, program) == program[cursor:]:
+            if cursor == 0:
+                return new_sofar
+            
+            stack.append((cursor, sofar, candidate + 1))
+            stack.append((cursor - 1, new_sofar, 0))
+        else:
+            stack.append((cursor, sofar, candidate + 1))
+</code></pre>
+
+<h3>Day 18</h3>
+
+<p>Breadth-first search with a deque across the grid. Part 2 adds one fallen byte at a time and reruns the search until it returns -1. Solved in 33 minutes.</p>
+
+<pre><code class="language-python">    while queue:
+        x, y, c = queue.popleft()
+
+        if (x, y) == (COLS-1, ROWS-1):
+            return c
+
+        for dx, dy in [(1,0),(0,1),(-1,0),(0,-1)]:
+            nx = x + dx
+            ny = y + dy
+
+            if 0 &lt;= nx &lt; COLS and 0 &lt;= ny &lt; ROWS and (nx, ny) not in corrupted and (nx, ny) not in visited:
+                visited.add((nx, ny))
+                queue.append((nx, ny, c + 1))
+
+    return -1
+...
+    if part == 2:
+        for i in range(1024, len(byte_coords)):
+            corrupted = set(byte_coords[:i])
+            steps = bfs(corrupted)
+
+            if steps == -1:
+                print(i, byte_coords[i-1])
+                return
+</code></pre>
+
+<h3>Day 19</h3>
+
+<p>A recursive arrange function, cached with functools.cache, strips each matching towel pattern from the front of the design. Part 2 sums the counts instead of stopping at the first match. Solved in 54 minutes.</p>
+
+<pre><code class="language-python">    @cache
+    def arrange(towel):
+        if towel == "":
+            return 1
+
+        total = 0
+        for pattern in patterns:
+            if towel.startswith(pattern):
+                total += arrange(towel[len(pattern):])
+
+        return total
+</code></pre>
+
+<h3>Day 20</h3>
+
+<p>Labels every track cell with its distance from the start by BFS. Part 2 checks each pair of cells from itertools.combinations and counts those within 20 steps by Manhattan distance that save at least 100. Solved in 1 hour 14 minutes.</p>
+
+<pre><code class="language-python">    dist = {start: 0}
+    queue = deque([start])
+
+    while queue:
+        pos = queue.popleft()
+        r, c = pos
+        for dr, dc in [(0,1), (0,-1), (1,0), (-1,0)]:
+            nr, nc = r + dr, c + dc
+            if (nr, nc) in grid and (nr, nc) not in dist:
+                dist[(nr, nc)] = dist[pos] + 1
+                queue.append((nr, nc))
+
+    result = 0
+    for (p, i), (q, j) in combinations(dist.items(), 2):
+        pr, pc = p
+        qr, qc = q
+        d = abs(pr - qr) + abs(pc - qc)
+
+        if d &lt; 21 and j - i - d &gt;= 100:
+            result += 1
+</code></pre>
+
+<h3>Day 21</h3>
+
+<p>Searches the chain of keypads with a BFS whose state holds the positions of all three robot arms, counting presses until the target key is typed. Only part 1 is in the code.</p>
+
+<pre><code class="language-python">    queue = deque([(vacy, vacx, rady, radx, tempy, tempx, action, 0) for action in actions])
+
+    visited = set()
+
+    while queue:
+
+        vacy, vacx, rady, radx, tempy, tempx, action, presses = queue.popleft()
+
+
+        state = (vacy, vacx, rady, radx, tempy, tempx, action)
+        if state in visited:
+            continue
+        visited.add(state)
+
+        vacy, vacx, rady, radx, tempy, tempx, pressed = next(vacy, vacx, rady, radx, tempy, tempx, action)
+        
+        if vacy is None: # invalid state
+            continue
+
+        if pressed == to_key:
+            return presses
+
+        if pressed is None:
+            queue += [(vacy, vacx, rady, radx, tempy, tempx, action, presses + 1) for action in actions]
+</code></pre>
+
+<h3>Day 22</h3>
+
+<p>next_secret mixes the number with XOR and modulo three times. Part 2 keys a defaultdict on each pattern of four price changes, adding the price only the first time a buyer shows that pattern.</p>
+
+<pre><code class="language-python">def next_secret(s):
+    s = ((s * 64) ^ s) % 16777216
+    s = ((s // 32) ^ s) % 16777216
+    s = ((s * 2048) ^ s) % 16777216
+    return s
+...
+    result = defaultdict(int)
+    for s in secret_numbers:
+        nums = [s] + [s := next_secret(s) for _ in range(2000)]
+
+        diffs = [b%10 - a%10 for a,b in pairwise(nums)]
+
+        seen = set()
+        for i in range(len(nums)-4):
+            pat = tuple(diffs[i:i+4])
+            if pat not in seen:
+                result[pat] += nums[i+4] % 10
+                seen.add(pat)
+
+    print(max(result.values()))
+</code></pre>
+
+<h3>Day 23</h3>
+
+<p>Loads the connections into a networkx graph and filters nx.enumerate_all_cliques by size. Part 2 raises the size until no clique is left and prints the last one found. Solved in 17 minutes.</p>
+
+<pre><code class="language-python">    graph = nx.Graph()
+    graph.add_edges_from(connections)
+    triangles = [clique for clique in nx.enumerate_all_cliques(graph) if len(clique) == 3] 
+
+    filtered_t = [t for t in triangles if any(node.startswith('t') for node in t)]
+
+    print(len(filtered_t))
+...
+    graph = nx.Graph()
+    graph.add_edges_from(connections)
+
+    for i in range(4,100):
+        triangles = [clique for clique in nx.enumerate_all_cliques(graph) if len(clique) == i]
+
+        if len(triangles) == 0:
+            print(','.join(sorted(prev[0])))
+
+        prev = triangles 
+</code></pre>
+
+<h3>Day 24</h3>
+
+<p>Makes repeated passes over the gate list, evaluating any AND, OR or XOR gate whose inputs are known, until a pass changes nothing. Part 1 took 26 minutes, and the code has no part 2.</p>
+
+<pre><code class="language-python">    done = False
+    while not done:
+        print('hi')
+        done = True
+
+        for l in logic:
+            if l["a"] in values.keys() and l["b"] in values.keys() and l["c"] not in values.keys():
+                match l["action"]:
+                    case "OR":
+                        values[l["c"]] = values[l["a"]] | values[l["b"]]
+                    case "AND":
+                        values[l["c"]] = values[l["a"]] &amp; values[l["b"]]
+                    case "XOR":
+                        values[l["c"]] = values[l["a"]] ^ values[l["b"]]
+                
+                done = False
+</code></pre>
+
+<h3>Day 25</h3>
+
+<p>Turns each schematic into five column heights and sorts it into locks or keys by its top-left cell. A pair fits when no column adds up to more than 5. Part 1 took 20 minutes.</p>
+
+<pre><code class="language-python">    for schematic in schematics:
+        columns_counts = [-1,-1,-1,-1,-1]
+        for row in schematic:
+            for col_index, char in enumerate(row):
+                if char == "#":
+                    columns_counts[col_index] += 1
+
+        if schematic[0][0] == "#":
+            locks.append(columns_counts)
+        else:
+            keys.append(columns_counts)
+...
+    for lock in locks:
+        for key in keys:
+            is_fit = True
+            for i in range(5):
+                if (lock[i] + key[i]) &gt; 5:
+                    is_fit = False
+
+
+            if is_fit:
+                fit += 1
+</code></pre>

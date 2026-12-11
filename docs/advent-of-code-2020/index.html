@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="/favicon.ico?v=finch" type="image/x-icon"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=finch" type="image/x-icon"/>
+
+  <title>James Pucula - Rust, then back to Python (AoC 20)</title>
+
+  <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');</style>
+  <link rel = "stylesheet" type="text/css" href="/style.css"/>
+
+</head>
+<body>
+  <header>
+        <a href="/">
+  <img width="64" height="64" src="/finch_128.png" alt="James Pucula home"></a>
+  </header>
+
+  <main>
+<h1>Rust, then back to Python (AoC 20)</h1>
+<div class="project-links">
+    <a class="github-icon" href="https://github.com/lazydancer/advent-of-code/tree/main/2020" aria-label="View Advent of Code 2020 on GitHub">
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38C13.71 14.53 16 11.54 16 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub</span>
+    </a>
+</div>
+
+<img src="/advent-of-code-2020/silhouettes.svg" width="870" height="358" alt="Nine of the 2020 solutions drawn as code silhouettes, one bar per line, with days 1 to 5 in Rust dotted with braces and days 6 to 9 in Python bare.">
+
+<h3>Day 1</h3>
+
+<p>Reads the numbers into a Vec&lt;i32&gt;, then checks every pair and every triple with nested for loops and prints the product of any that sum to 2020.</p>
+
+<pre><code class="language-rust">fn part1(lines: &amp;Vec&lt;i32&gt;) {
+    for a in lines {
+        for b in lines {
+            if a + b == 2020 {
+                println!("{} + {} == 2020. The product is {}", a, b, a*b)
+            }
+        }
+    }
+}
+
+fn part2(lines: &amp;Vec&lt;i32&gt;) {
+    for a in lines {
+        for b in lines {
+            for c in lines {
+                if a + b + c == 2020 {
+                    println!("{} + {} + {} == 2020. The product is {}", a, b, c, a*b*c)
+                }
+            }
+        }
+    }
+
+}
+</code></pre>
+
+<h3>Day 2</h3>
+
+<p>Each line is parsed into a policy struct. PasswordPolicy counts matching bytes against a RangeInclusive, and PasswordPolicyPart2 requires exactly one of two positions to hold the byte.</p>
+
+<pre><code class="language-rust">impl PasswordPolicy {
+    fn is_valid(&amp;self, password: &amp;str) -&gt; bool {
+        self.range.contains(
+            &amp;password
+                .as_bytes()
+                .iter()
+                .copied()
+                .filter(|&amp;b| b == self.byte)
+                .count(),
+        )
+    }
+}
+...
+impl PasswordPolicyPart2 {
+    fn is_valid(&amp;self, password: &amp;str) -&gt; bool {
+        self.positions
+            .iter()
+            .copied()
+            .filter(|&amp;index| password.as_bytes()[index] == self.byte)
+            .count()
+            == 1
+    }
+}
+</code></pre>
+
+<h3>Day 3</h3>
+
+<p>The grid is a flat Vec of Tile values, and Map::get wraps x with a modulo. Each slope is an iterator of positions, and the tree counts are multiplied together.</p>
+
+<pre><code class="language-rust">fn main() {
+    let map = Map::parse(include_bytes!("../input.txt"));
+    let itinerary = (0..map.size.y).into_iter().map(|y| Vec2::new(y*3+1, y+1));
+    let num_trees = itinerary.filter(|&amp;pos| map.get(pos) == Tile::Tree).count();
+    
+    println!("part a {} trees", num_trees);
+    
+    let mut num_trees = num_trees;
+    
+    let itinerary = (0..map.size.y).into_iter().map(|y| Vec2::new(y+1, y+1));
+    num_trees *= itinerary.filter(|&amp;pos| map.get(pos) == Tile::Tree).count();
+
+    let itinerary = (0..map.size.y).into_iter().map(|y| Vec2::new(y*5+1, y+1));
+    num_trees *= itinerary.filter(|&amp;pos| map.get(pos) == Tile::Tree).count();
+
+
+    let itinerary = (0..map.size.y).into_iter().map(|y| Vec2::new(y*7+1, y+1));
+    num_trees *= itinerary.filter(|&amp;pos| map.get(pos) == Tile::Tree).count();
+
+    let itinerary = (0..((map.size.y-1)/2)).into_iter().map(|y| Vec2::new(y+1, y*2+1));
+    num_trees *= itinerary.filter(|&amp;pos| map.get(pos) == Tile::Tree).count();
+</code></pre>
+
+<h3>Day 4</h3>
+
+<p>Passports are split on blank lines into a HashMap of field to value. validate_field matches on the field name and mostly uses range contains checks.</p>
+
+<pre><code class="language-rust">fn validate_field(field: &amp;str, value: &amp;str) -&gt; bool {
+    match field {
+        "byr" =&gt; (1920..=2002).contains(&amp;value.parse::&lt;i32&gt;().unwrap()),
+        "iyr" =&gt; (2010..=2020).contains(&amp;value.parse::&lt;i32&gt;().unwrap()),
+        "eyr" =&gt; (2020..=2030).contains(&amp;value.parse::&lt;i32&gt;().unwrap()),
+        "hgt" =&gt; {
+            if value.ends_with("cm") &amp;&amp; value.len() == 5 {
+                (150..=193).contains(&amp;value[0..3].parse::&lt;i32&gt;().unwrap())
+            } else if value.ends_with("in") &amp;&amp; value.len() == 4 {
+                (59..=76).contains(&amp;value[0..2].parse::&lt;i32&gt;().unwrap())
+            } else {
+                false
+            }
+        }
+        "hcl" =&gt; value.len() == 7,
+        "ecl" =&gt; EYE_COLORS.iter().any(|v| v == &amp;value),
+        "pid" =&gt; value.len() == 9,
+        "cid" =&gt; true,
+        _ =&gt; panic!("unknown field")
+    }
+}
+</code></pre>
+
+<h3>Day 5</h3>
+
+<p>The letters in each seat code are replaced with 1 and 0 and parsed with i32::from_str_radix. The seat ID is row * 8 + column.</p>
+
+<pre><code class="language-rust">fn get_row(seat: &amp;str) -&gt; i32 {
+    let row = &amp;seat[..7]
+        .replace("B", "1")
+        .replace("F", "0");
+
+    let row = i32::from_str_radix(row, 2).unwrap();
+
+    row
+}
+...
+fn get_id(seat: &amp;str) -&gt; i32 {
+
+    let row = get_row(seat);
+    let column = get_column(seat);
+
+    row * 8 + column
+
+}
+</code></pre>
+
+<h3>Day 6</h3>
+
+<p>main2 builds a set per person and takes set.intersection across each group, resetting at blank lines. main1 joins each group and counts the letters in one set.</p>
+
+<pre><code class="language-python">def main2():
+
+	group = []
+	result = 0
+
+	for line in fileinput.input():
+		line = line.replace('\n', '')		
+
+		if line != '':
+			group.append(set(line))
+		else:
+			charaters = set.intersection(*group)
+			print(charaters)
+			result += len(charaters)
+			group = []
+
+
+	charaters = set.intersection(*group)
+	result += len(charaters)
+
+
+	print(result)
+</code></pre>
+
+<h3>Day 7</h3>
+
+<p>Bag rules are parsed into a dict from colour to (count, colour) pairs. contains_colour searches the rules recursively, and count_bags multiplies counts down the tree.</p>
+
+<pre><code class="language-python">def contains_colour(b, bags, colour):
+
+
+	if b == colour:
+		return True
+
+	is_found = False
+	for a in bags[b]:
+		if contains_colour(a[1], bags, colour):
+			is_found = True
+
+	return is_found
+
+
+def count_bags(bags, colour):
+	result = 1
+
+	for a in bags[colour]:
+		result += a[0]*count_bags(bags, a[1])
+		print(colour, a, result)
+
+	return result
+</code></pre>
+
+<h3>Day 8</h3>
+
+<p>run steps through the instructions and stops when a pointer repeats or runs past the end. Part 2 swaps each nop or jmp in turn and reruns the program.</p>
+
+<pre><code class="language-python">	while True:
+		if pointer in pointer_history:
+			return_code = 'loop'
+			break # program loops
+
+		pointer_history.append(pointer)
+
+		if pointer &gt;= len(instructions):
+			return_code = 'normal'
+			break # program terminates
+...
+	ids = [i for i in range(len(instructions)) if instructions[i][0] == 'nop' or instructions[i][0] == 'jmp']
+	for i in ids:
+		instructions[i][0] = 'nop' if instructions[i][0] == 'jmp' else 'jmp'
+			
+
+		return_code, result = run(instructions)
+		if return_code == 'normal':
+			print(result)
+
+
+		instructions[i][0] = 'nop' if instructions[i][0] == 'jmp' else 'jmp'
+</code></pre>
+
+<h3>Day 9</h3>
+
+<p>not_sum_previous checks each number against every pair sum from the 25 before it, using itertools.combinations. find_sublist tries every slice and returns the one that sums to the target.</p>
+
+<pre><code class="language-python">def not_sum_previous(xs):
+	preamble_len = 25
+
+	for i in range(preamble_len,len(xs)):
+
+		preamble = xs[i-preamble_len: i]
+
+		sums = [x1 + x2 for (x1, x2) in combinations(preamble, 2)]
+
+		if xs[i] not in sums:
+			return xs[i]
+
+
+def find_sublist(xs, target):
+
+	result = 0
+	for i in range(len(xs)):
+		for j in range(i, len(xs)):
+			result = sum(xs[i:j])
+			
+			if result == target:
+				return xs[i:j]
+		
+		if result &gt; target:
+			continue
+</code></pre>
+  </main>
+
+  <script>
+    // On the home page the finch already is home, so a click grows the forest instead.
+    document.querySelector('header a').addEventListener('click', function (event) {
+      if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+      event.preventDefault();
+      document.documentElement.classList.toggle('forest');
+    });
+  </script>
+  </body>
+</html>
