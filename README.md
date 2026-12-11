@@ -65,6 +65,7 @@ python lazydancer.py --help
 ├── aoc2021_shader.py   # Draws posts/advent-of-code-2021/shader.svg, the Day 1 shader's parallel lanes
 ├── aoc2024_stopwatches.py # Draws posts/advent-of-code-2024/stopwatches.svg, the solve times as dials
 ├── aoc2025_pipes.py    # Draws posts/advent-of-code-2025/pipes.svg, the Gleam pipelines and their tests
+├── aoc2026_circuit.py  # Draws posts/nn-aoc-26/circuit.svg, the day 1 residual network as a circuit
 ├── mapcolour_graphs.py # Draws posts/map-colouring/county-graphs.svg, two colourings of the county graph
 ├── raytracer_paths.py  # Draws posts/simulating-light/paths.svg, camera rays bouncing through the scene
 └── lazydancer.py       # Build script
