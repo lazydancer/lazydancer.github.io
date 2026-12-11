@@ -68,7 +68,6 @@ title: My Post Title
 date: 2025-02-01
 description: A brief description of the post
 type: project
-order: 1
 ---
 
 <h1>My Post Title</h1>
@@ -80,8 +79,8 @@ order: 1
 - `title` - Post title (defaults to directory name with title case)
 - `date` - Publication date in `YYYY-MM-DD` or `YYYY-MM` format (defaults to current date)
 - `description` - Short description (defaults to extracted first paragraph)
-- `type` - Homepage section: `project` or `note` (defaults to `note`)
-- `order` - Manual homepage position for projects; lower numbers appear first
+- `type` - `project` or `note` (defaults to `note`); projects get a dot on the homepage
+- `order` - No longer used; the homepage sorts everything by date
 
 ### Without Frontmatter
 
@@ -121,7 +120,7 @@ Example:
 </html>
 ```
 
-The homepage is split into two understated sections. Projects use their explicit `order` and do not display dates. Notes display dates and are sorted newest first.
+The homepage lists projects and notes together, newest first, each with its year and month. Projects are marked with a small dot that shows "Project" on hover.
 
 ## Build Process
 
@@ -130,7 +129,7 @@ The homepage is split into two understated sections. Projects use their explicit
 3. Parses frontmatter from each post
 4. Wraps each post with `template.html`
 5. Copies static assets (favicon.ico, CNAME, style.css, finch_128.png, forest.svg)
-6. Auto-generates `index.html` with manually ordered projects and reverse-chronological notes
+6. Auto-generates `index.html` with every post in one list, newest first
 
 ## Error Handling
 
