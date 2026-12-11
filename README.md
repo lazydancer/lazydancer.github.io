@@ -55,6 +55,13 @@ python lazydancer.py --help
 ├── arrows_ticks.py     # Draws posts/arrows/xor-ticks.svg, an arrow XOR gate settling tick by tick
 ├── studio_calls.py     # Draws posts/studio/call-tree.svg, Studio's Haskell call tree
 ├── pictotxt_match.py   # Draws posts/pictures-to-text/match.svg, finch cells and the characters chosen for them
+├── vggnet_fan.py       # Draws posts/vggnet/fan.svg, the VGG layers as a fan out to CIFAR-10's classes
+├── logo_paths.py       # Draws posts/idk-logo-animation/paths.svg, each logo block's route into place
+├── pathfinding_search.py # Draws posts/pathfinding/search.svg, four searches on the same board
+├── transistor_lattice.py # Draws posts/making-a-transistor/lattice.svg, a MOSFET as a doped lattice
+├── aoc_calendar.py     # Draws posts/advent-of-code/calendar.svg, every solved day by year and language
+├── mapcolour_graphs.py # Draws posts/map-colouring/county-graphs.svg, two colourings of the county graph
+├── raytracer_paths.py  # Draws posts/simulating-light/paths.svg, camera rays bouncing through the scene
 └── lazydancer.py       # Build script
 ```
 
