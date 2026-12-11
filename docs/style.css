@@ -282,17 +282,13 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
 
 .item-list .item-link {
     display: grid;
-    grid-template-columns: 8ch 28ch 1fr;
-    column-gap: 1rem;
+    grid-template-columns: 8ch 0.5rem 28ch 1fr;
+    column-gap: 0.75rem;
     align-items: center;
     padding: 0.3rem 0;
     text-decoration: none;
     color: inherit;
     white-space: nowrap;
-}
-
-.project-list .item-link {
-    grid-template-columns: 28ch 1fr;
 }
 
 .item-list .item-link:hover .title,
@@ -310,6 +306,27 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
     color: var(--color-muted);
     text-align: left;
     font-family: monospace;
+}
+
+/* a small filled dot marks projects; hovering it shows "Project" */
+.item-list .kind {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+.item-list .project .kind {
+    border-radius: 50%;
+    background: var(--color-text);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 .item-list .title {
@@ -331,13 +348,10 @@ ul.nobull li {list-style-type: none; padding-bottom: 4px}
 
 @media (max-width: 680px) {
     .item-list .item-link {
-        grid-template-columns: 10ch 1fr;
+        grid-template-columns: 9ch 0.5rem 1fr;
     }
     .item-list .description {
         display: none;
-    }
-    .project-list .item-link {
-        grid-template-columns: 1fr;
     }
 }
 

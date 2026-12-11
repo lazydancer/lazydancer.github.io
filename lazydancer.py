@@ -92,35 +92,17 @@ def copytree(src, dst):
 
 
 def generate_index_html(posts):
-	"""Generate index.html content from post metadata"""
-	projects = sorted(
-		(post for post in posts if post.kind == 'project'),
-		key=lambda post: (post.order, post.title.lower()),
-	)
-	notes = sorted(
-		(post for post in posts if post.kind == 'note'),
-		key=lambda post: post.date,
-		reverse=True,
-	)
-
-	project_items = []
-	for post in projects:
-		project_items.append(
-			f'''                <li>
-                    <a class="item-link" href="/{post.url}">
-                        <span class="title">{post.title}</span>
-                        <span class="description">{post.description}</span>
-                    </a>
-                </li>'''
-		)
-
-	note_items = []
-	for post in notes:
+	"""Generate index.html content from post metadata: projects and notes in one list, newest first"""
+	items = []
+	for post in sorted(posts, key=lambda post: post.date, reverse=True):
 		date_str = post.date.strftime('%Y‑%m')
-		note_items.append(
+		marker = ('<span class="kind" title="Project"><span class="visually-hidden">Project:</span></span>'
+		          if post.kind == 'project' else '<span class="kind"></span>')
+		items.append(
 			f'''                <li>
-                    <a class="item-link" href="/{post.url}">
+                    <a class="item-link {post.kind}" href="/{post.url}">
                         <span class="date">{date_str}</span>
+                        {marker}
                         <span class="title">{post.title}</span>
                         <span class="description">{post.description}</span>
                     </a>
@@ -140,19 +122,9 @@ def generate_index_html(posts):
                 </p>
             </section>
 
-            <section class="home-section" aria-labelledby="projects-heading">
-                <h2 id="projects-heading">Projects</h2>
-                <p class="section-description">Things I've built for fun outside of work.</p>
-                <ul class="item-list project-list">
-{chr(10).join(project_items)}
-                </ul>
-            </section>
-
-            <section class="home-section" aria-labelledby="notes-heading">
-                <h2 id="notes-heading">Notes</h2>
-                <p class="section-description">Ideas I've explored and things I wanted to understand better.</p>
-                <ul class="item-list note-list">
-{chr(10).join(note_items)}
+            <section class="home-section" aria-label="Projects and notes">
+                <ul class="item-list">
+{chr(10).join(items)}
                 </ul>
             </section>
 
