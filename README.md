@@ -48,6 +48,7 @@ python lazydancer.py --help
 ├── forest.py           # Redraws forest.svg; change SEED for a different wood
 ├── haul_map.py         # Draws posts/haul/route-map.svg from haul's EVE map data
 ├── idk_optimizer.py    # Draws posts/idk/optimizer.svg, a chest before and after idk's optimizer
+├── parsley_list.py     # Draws posts/parsley-for-style/shopping-list.svg from the app's database
 └── lazydancer.py       # Build script
 ```
 
