@@ -30,15 +30,15 @@
     </a>
 </div>
 
-<img src="/nn-aoc-26/circuit.svg" width="870" height="377" alt="The residual network drawn as a circuit: 161 wires for 79 counts, 79 scratch slots and 3 answers, crossed by 27 blocks in three rounds, each round a copy, a seven-step max tree that halves each time, and a step block that knocks out the winner and writes one answer, ending in the output head.">
+<img src="/nn-aoc-26/circuit.svg" width="870" height="574" alt="The residual network drawn as a circuit: 243 wires for 79 counts, 79 part-2 scores, 79 scratch slots and 3 answers for each part, crossed by 55 blocks. A first block turns the counts into scores. Then six rounds, three on the counts for part 1 and three on the scores for part 2, each a copy, a seven-step max tree that halves each time, and a step block that knocks out the winner and writes one answer, ending in an output head with one output per part.">
 
 <h2>Day 1</h2>
 
 <pre><code class="language-python">#!/usr/bin/env python3
-"""Advent of Code 2026, day 1, part 1, solved by a neural network with hand-set weights.
+"""Advent of Code 2026, day 1, both parts, solved by a neural network with hand-set weights.
 
-Puzzle: count how often each container ID appears, take the three most
-frequent IDs, and multiply them.
+Puzzle: count how often each container ID appears. Part 1 multiplies the three
+most frequent IDs, part 2 the three least frequent.
 
 The rule for this challenge: the answer has to come out of a network's forward
 pass. Ordinary code only parses the numbers and runs the layers. Every layer is
@@ -57,13 +57,26 @@ The network, layer by layer:
        next round can't pick it again
     4. log each of the three IDs, sum them with a linear layer, then exp
 
+Part 2 runs the same layer 3 on a different score. "Least common" is "most
+common" of the negated counts, but IDs that never appear have count 0 and must
+not win, so first a presence mask is built from the same step unit:
+
+    present = step(count - 1)                      1 for IDs in the list
+    score   = BIG * present - count                BIG - count if present, else 0
+
+Every present ID scores at least 1 and every absent one scores 0, so the
+largest score is the least common ID that actually appears.
+
+That is one ReLU layer and one linear layer on top of the histogram, so both
+parts share layers 1-2 and differ only in the head that feeds layer 3.
+
 Usage: python3 day01_network.py [input.txt]    (no file: runs the puzzle's example)
 """
 import math
 import sys
 
 EXAMPLE = [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]
-EXAMPLE_ANSWER = 186276
+EXAMPLE_ANSWERS = (186276, 193050)
 
 
 def relu(v):
@@ -99,24 +112,39 @@ def step(v):
     return [p - q for p, q in zip(relu([x + 1 for x in v]), relu(v))]
 
 
+def top_three(scores, size, big):
+    """Layer 3: three rounds of max, one-hot winner, read ID, knock out."""
+    read_id = [[float(j) for j in range(size)]]             # linear layer: one-hot -&gt; ID value
+    top = []
+    for _ in range(3):
+        peak = max_reduce(scores)
+        winner = step([c - peak for c in scores])
+        if sum(winner) != 1:
+            raise ValueError('no single winner for a top-three place (a tie, or fewer than three distinct IDs)')
+        top.append(linear(read_id, [0.0], winner)[0])
+        scores = [c - big * w for c, w in zip(scores, winner)]
+    return top
+
+
+def product(ids):
+    """Layer 4: multiply as a sum of logs."""
+    logs = [math.log(x) for x in ids]
+    return math.exp(linear([[1.0, 1.0, 1.0]], [0.0], logs)[0])
+
+
 def network(ids):
     size = max(ids) + 1
     big = len(ids) + 1                                      # more than any count
-    read_id = [[float(j) for j in range(size)]]             # linear layer: one-hot -&gt; ID value
 
     counts = sum_pool(one_hot(ids, size))                   # layers 1-2: the histogram
-    top = []
-    for _ in range(3):                                      # layer 3, three rounds
-        peak = max_reduce(counts)
-        winner = step([c - peak for c in counts])
-        if sum(winner) != 1:
-            raise ValueError('two IDs tie for a top-three place; the puzzle does not say how to break it')
-        top.append(linear(read_id, [0.0], winner)[0])
-        counts = [c - big * w for c, w in zip(counts, winner)]
 
-    logs = [math.log(x) for x in top]                       # layer 4: multiply as a sum of logs
-    total = linear([[1.0, 1.0, 1.0]], [0.0], logs)[0]
-    return top, math.exp(total)
+    most = top_three(counts, size, big)                     # part 1: rank the counts as they are
+
+    present = step([c - 1 for c in counts])                 # part 2: mask out IDs that never appear,
+    scores = [big * p - c for c, p in zip(counts, present)]         # then rank BIG - count
+    least = top_three(scores, size, big)
+
+    return (most, product(most)), (least, product(least))
 
 
 def main():
@@ -125,15 +153,15 @@ def main():
             ids = [int(tok) for tok in f.read().split()]
     else:
         ids = EXAMPLE
-    top, product = network(ids)
-    answer = round(product)
-    print(f'top three IDs: {[int(t) for t in top]}, answer: {answer}')
-    if product &gt; 2 ** 53:
-        print('warning: the product is past exact float range; check it with integer maths')
-    if ids is EXAMPLE:
-        assert answer == EXAMPLE_ANSWER, answer
-        print(f'matches the example answer {EXAMPLE_ANSWER}')
-
+    parts = network(ids)
+    for n, ((picked, value), label) in enumerate(zip(parts, ('most', 'least')), 1):
+        answer = round(value)
+        print(f'part {n}: three {label} common IDs: {[int(t) for t in picked]}, answer: {answer}')
+        if value &gt; 2 ** 53:
+            print('  warning: the product is past exact float range; check it with integer maths')
+        if ids is EXAMPLE:
+            assert answer == EXAMPLE_ANSWERS[n - 1], answer
+            print(f'  matches the example answer {EXAMPLE_ANSWERS[n - 1]}')
 
 if __name__ == '__main__':
     main()
@@ -144,31 +172,42 @@ if __name__ == '__main__':
 <h3>Residual</h3>
 
 <pre><code class="language-python">#!/usr/bin/env python3
-"""AoC 2026 day 1, part 1: the same network again, rebuilt as residual blocks.
+"""AoC 2026 day 1, both parts: the same network again, rebuilt as residual blocks.
 
-There is one residual stream of 2V + 3 slots: V counts, V scratch slots for
-the max tree, and 3 answer slots. Every block reads the stream, runs one ReLU
-layer, and adds its result back:
+There is one residual stream of 3V + 6 slots: V counts, V part-2 scores, V
+scratch slots for the max tree, and 6 answer slots (three IDs per part).
+Every block reads the stream, runs one ReLU layer, and adds its result back:
 
     x = x + W_out @ relu(W_in @ x + b)
 
 Anything a block doesn't write passes through the skip connection unchanged,
-so nothing is carried by hand. Each of the three rounds has:
+so nothing is carried by hand.
 
-  copy   scratch_j += relu(c_j - scratch_j) - relu(scratch_j - c_j)
-         (sets the scratch to the current counts, even when they are negative)
+The first block writes the part-2 scores, while the counts are still whole:
+
+  score  score_j += (BIG - 1) * relu(c_j) - BIG * relu(c_j - 1)
+         which is BIG - c_j for an ID in the list and 0 for one that isn't,
+         so the largest score is the least common ID that actually appears
+
+Then six rounds, three on the counts (part 1) and three on the scores
+(part 2). Each round has:
+
+  copy   scratch_j += relu(v_j - scratch_j) - relu(scratch_j - v_j)
+         (sets the scratch to the round's values, even when they are negative)
   tree   one block per level, in place: slot_b += relu(slot_a - slot_b),
          so slot_b becomes max(a, b); after 7 levels one slot holds the peak
-  step   winner_j = relu(c_j - peak + 1) - relu(c_j - peak), and the same
-         block writes c_j -= BIG * winner_j (knock out) and
+  step   winner_j = relu(v_j - peak + 1) - relu(v_j - peak), and the same
+         block writes v_j -= BIG * winner_j (knock out) and
          id_r += sum_j j * winner_j (read the ID)
 
-Then an output head: log of the three IDs, summed with weights 1, 1, 1, then exp.
+Then an output head: log of the six IDs, summed three at a time with weights
+1, 1, 1, then exp, giving both answers.
 """
 import math
 import sys
 
 EXAMPLE = [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]
+EXAMPLE_ANSWERS = [186276, 193050]
 
 
 class Block:
@@ -197,16 +236,25 @@ class Block:
 
 def build(n_items, size):
     big = float(n_items + 1)
-    width = 2 * size + 3
+    width = 3 * size + 6
     C = list(range(size))
-    S = list(range(size, 2 * size))
-    IDS = [2 * size, 2 * size + 1, 2 * size + 2]
+    P = list(range(size, 2 * size))
+    S = list(range(2 * size, 3 * size))
+    IDS = list(range(3 * size, 3 * size + 6))
     blocks, step_blocks = [], []
 
-    for r in range(3):
-        B = Block(width)                                   # copy the counts into the scratch slots
-        for c, s in zip(C, S):
-            up, down = B.unit({c: 1.0, s: -1.0}), B.unit({s: 1.0, c: -1.0})
+    B = Block(width)                                       # part-2 scores from the untouched counts
+    for c, p in zip(C, P):
+        B.write(p, B.unit({c: 1.0}), big - 1.0)
+        B.write(p, B.unit({c: 1.0}, -1.0), -big)
+    blocks.append(B.done())
+
+    for r in range(6):
+        V = C if r &lt; 3 else P                              # rounds 0-2 rank counts, 3-5 rank scores
+
+        B = Block(width)                                   # copy the values into the scratch slots
+        for v, s in zip(V, S):
+            up, down = B.unit({v: 1.0, s: -1.0}), B.unit({s: 1.0, v: -1.0})
             B.write(s, up, 1.0)
             B.write(s, down, -1.0)
         blocks.append(B.done())
@@ -221,16 +269,17 @@ def build(n_items, size):
         peak = slots[0]
 
         B = Block(width)                                   # step, knock out and read, in one block
-        for j, c in enumerate(C):
-            p, q = B.unit({c: 1.0, peak: -1.0}, 1.0), B.unit({c: 1.0, peak: -1.0})
+        for j, v in enumerate(V):
+            p, q = B.unit({v: 1.0, peak: -1.0}, 1.0), B.unit({v: 1.0, peak: -1.0})
             for unit, sign in ((p, 1.0), (q, -1.0)):
-                B.write(c, unit, -big * sign)
+                B.write(v, unit, -big * sign)
                 B.write(IDS[r], unit, j * sign)
         step_blocks.append(len(blocks))
         blocks.append(B.done())
 
-    head = [([[1.0 if s == i else 0.0 for s in range(width)] for i in IDS], [0.0] * 3, 'log'),
-            ([[1.0, 1.0, 1.0]], [0.0], 'exp')]
+    head = [([[1.0 if s == i else 0.0 for s in range(width)] for i in IDS], [0.0] * 6, 'log'),
+            ([[1.0, 1.0, 1.0, 0.0, 0.0, 0.0],
+              [0.0, 0.0, 0.0, 1.0, 1.0, 1.0]], [0.0] * 2, 'exp')]
     return blocks, head, step_blocks
 
 
@@ -251,12 +300,12 @@ def solve(ids):
     X = [[1.0 if j == i else 0.0 for j in range(size)] for i in ids]
     counts = [sum(row[j] for row in X) for j in range(size)]
     blocks, head, step_blocks = build(len(ids), size)
-    out, hidden = forward(blocks, head, counts + [0.0] * (size + 3))
+    out, hidden = forward(blocks, head, counts + [0.0] * (2 * size + 6))
     for k in step_blocks:                                  # the tie guard reads the step units
         h = hidden[k]
         if sum(h[0::2]) - sum(h[1::2]) != 1:
-            raise ValueError('two IDs tie for a top-three place; the puzzle does not say how to break it')
-    return round(out[0]), blocks, head
+            raise ValueError('no single winner for a top-three place (a tie, or fewer than three distinct IDs)')
+    return [round(v) for v in out], blocks, head
 
 
 def stats(blocks, head):
@@ -270,9 +319,13 @@ def stats(blocks, head):
 
 if __name__ == '__main__':
     ids = EXAMPLE if len(sys.argv) &lt; 2 else [int(t) for t in open(sys.argv[1]).read().split()]
-    answer, blocks, head = solve(ids)
-    print('answer:', answer)
+    answers, blocks, head = solve(ids)
+    print('part 1:', answers[0])
+    print('part 2:', answers[1])
     print('blocks, parameters, non-zero weights:', stats(blocks, head))
+    if ids is EXAMPLE:
+        assert answers == EXAMPLE_ANSWERS, answers
+        print('matches the example answers', EXAMPLE_ANSWERS)
 </code></pre>
 
 <p><a href="https://github.com/lazydancer/advent-of-code/blob/main/2026/day_01/day01_residual.py">day01_residual.py</a></p>
