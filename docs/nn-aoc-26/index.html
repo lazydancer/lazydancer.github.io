@@ -51,6 +51,14 @@
 <p>For part 1 you add up the distances. The robot always ends up on the colour it was sent to, so each move only depends on the last letter and this one, which is just a 6 × 6 table. The network slides a convolution over pairs of letters, with one ReLU for every possible pair that only fires when both letters match. Each one carries its distance from the table, and a sum-pool adds them all up.</p>
 
 <p>Part 2 lets you shuffle the letters so every move is as long as possible. The neat part is that this always sends the robot one lap backwards around the colours, so the order stops mattering. Almost every move is 6, minus a little for each step back. The network just counts the colours, uses a handful of ReLUs to work out how far back the lap goes, and takes that off 6 × the number of letters.</p>
+
+<h2>Day 3</h2>
+
+<img src="/nn-aoc-26/day3_kernels.svg" width="870" height="434" alt="The convolution kernels for a 7 by 7 map, arranged in a triangle by size: one kernel for a + b = 1, two for 2, up to six for 6. Each is a small grid with weight 1 on the four corners of a square. The first in each row is upright and drawn dark (part 1); the rest are tilted and drawn grey (part 2 adds them).">
+
+<p>The input is a map of trees. Part 1 counts every square whose four corners are all trees, any size, as long as it lines up with the grid. Part 2 lets the squares tilt.</p>
+
+<p>This one is a single convolution. Each kernel is a square shape with a 1 on its four corners and nothing in between, and with a bias of −3 the ReLU only fires when all four corners land on trees. There's one kernel for every size and tilt: the triangle above is all of them for a 7 × 7 map, and the real 141 × 141 map needs almost 10,000. A sum-pool counts how often each one fired. Part 1 adds up just the upright kernels, and part 2 adds up all of them.</p>
   </main>
 
   <script>
