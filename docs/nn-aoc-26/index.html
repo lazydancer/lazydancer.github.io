@@ -30,25 +30,27 @@
     </a>
 </div>
 
-<p>The rule for these: the answer has to come out of a neural network's forward pass. Plain code only parses the input and runs the layers. Every layer is a standard one (one-hot embedding, convolution, linear, ReLU, pooling, log and exp) and every weight is set by hand, none learned.</p>
+<p>The idea: solve each puzzle with a neural network where every weight is set by hand. Nothing gets trained, and the only plain code is reading the input and running the layers. The layers are the usual ones: one-hot, convolution, linear, ReLU and pooling, plus a log and exp when something needs multiplying.</p>
 
 <img src="/nn-aoc-26/circuit.svg" width="870" height="574" alt="The residual network drawn as a circuit: 243 wires for 79 counts, 79 part-2 scores, 79 scratch slots and 3 answers for each part, crossed by 55 blocks. A first block turns the counts into scores. Then six rounds, three on the counts for part 1 and three on the scores for part 2, each a copy, a seven-step max tree that halves each time, and a step block that knocks out the winner and writes one answer, ending in an output head with one output per part.">
 
 <h2>Day 1</h2>
 
-<p>Count how often each container ID appears: part 1 multiplies the three most common IDs, part 2 the three least common. The network, drawn above, is a stack of residual blocks over one stream of slots for the counts, part 2 scores, scratch space and answers. Each block reads the stream, runs one ReLU layer and adds its result back, x = x + W<sub>out</sub> relu(W<sub>in</sub> x + b), so anything it doesn't write passes through unchanged.</p>
+<p>Count how often each container ID shows up, then multiply the three most common (part 1) and the three least common (part 2).</p>
 
-<p>A one-hot embedding and a sum-pool turn the list into counts, and the first block turns those into part 2 scores of BIG − count for every ID that appears, so the least common one ranks highest. Then six rounds, three on the counts and three on the scores, each pick one ID: a copy block, a tree of ReLU max blocks that finds the peak, and a step block that marks the winner, writes its ID and knocks it out with a large negative weight. An output head multiplies each part's three IDs by summing their logs and taking the exp.</p>
+<p>The network above is a stack of residual blocks. They all share one stream of numbers: each block reads it, runs a ReLU layer and adds its result back, so anything it doesn't touch just passes through.</p>
+
+<p>First it counts the IDs with a one-hot and a sum-pool. For part 2 it flips the counts into a score, so the rarest ID comes out on top. Then it picks the winners one at a time. A tree of ReLUs finds the biggest value, the winner's ID gets written out, and a big negative weight knocks it out so the next round finds the runner-up. Six rounds later there are three IDs for each part, and a log, a sum and an exp multiply them together.</p>
 
 <h2>Day 2</h2>
 
 <img src="/nn-aoc-26/day2_circuit.svg" width="870" height="432" alt="Both day 2 networks drawn as circuits, one wire per hidden unit. Part 1: 36 pair units, each fed by one earlier-letter channel (blocks of six wires) and one later-letter channel (every sixth wire), with bias -1 and a readout that is the 6 by 6 distance table, a sawtooth from 1 to 6. Part 2: 11 units on the six colour counts, red feeding only N and orange feeding every unit, with biases 0 and -1 and readout weights +6, -1 and +1, summing to one output.">
 
-<p>A robot follows waypoints that repeat r o y g b v forever, and each letter of the program sends it forward to the next waypoint of that colour. It always lands on the colour it was sent to, so each move depends only on two letters. Part 1 is a convolution with kernel size 2 and 36 channels, one per pair of letters. Each channel is a ReLU AND gate, and a linear layer whose weights are the 6 × 6 distance table reads the move's length before a sum-pool adds them up.</p>
+<p>A robot drives along waypoints coloured r o y g b v, repeating forever, and each letter in its program sends it to the next waypoint of that colour.</p>
 
-<p>Part 2 reorders the letters so each move goes as far as possible. That always makes one backward lap around the colours, so only the counts matter: the answer is 6N minus how far back the lowest non-red colour sits. A sum-pool gives the counts, one linear + ReLU layer turns running totals of them into steps, and the readout is 6N minus the steps.</p>
+<p>For part 1 you add up the distances. The robot always ends up on the colour it was sent to, so each move only depends on the last letter and this one, which is just a 6 × 6 table. The network slides a convolution over pairs of letters, with one ReLU for every possible pair that only fires when both letters match. Each one carries its distance from the table, and a sum-pool adds them all up.</p>
 
-<p><a href="https://github.com/lazydancer/advent-of-code/blob/main/2026/day_02/day02_network.py">day02_network.py</a></p>
+<p>Part 2 lets you shuffle the letters so every move is as long as possible. The neat part is that this always sends the robot one lap backwards around the colours, so the order stops mattering. Almost every move is 6, minus a little for each step back. The network just counts the colours, uses a handful of ReLUs to work out how far back the lap goes, and takes that off 6 × the number of letters.</p>
   </main>
 
   <script>
