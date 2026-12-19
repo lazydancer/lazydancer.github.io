@@ -9,11 +9,16 @@ from collections import namedtuple
 
 Post = namedtuple('Post', ['title', 'url', 'date', 'description', 'kind', 'order'])
 
-# Built apps published straight into docs/ from their own repositories, which a
-# rebuild keeps instead of deleting. They are not posts: in posts/ they would be
-# wrapped in the template and listed. money.csv is pucula.com/money-csv/, built
-# in the private 1f4ca repository (its docs/RELEASE.md publishes it here).
-KEEP = {'money-csv'}
+# Built apps published straight into docs/ from their own repositories. A
+# rebuild keeps their folders instead of deleting them, and the home page lists
+# them with the posts. They are not posts: in posts/ they would be wrapped in
+# the template. money.csv is pucula.com/money-csv/, built in the private 1f4ca
+# repository (its docs/RELEASE.md publishes it here).
+APPS = [
+	Post('money.csv', 'money-csv', datetime(2026, 12, 19),
+	     'Personal finance in one plain-text CSV file you own', 'project', sys.maxsize),
+]
+KEEP = {app.url for app in APPS}
 
 
 def parse_frontmatter(content):
@@ -218,6 +223,9 @@ def main(incl_drafts=False):
 
 		posts.append(Post(title, url, date, description, kind, order))
 		write_post(title, url, body)
+
+	# The built apps join the posts on the home page
+	posts += APPS
 
 	# Copy static assets
 	assets = ['favicon.ico', 'CNAME', 'style.css', 'finch_128.png', 'forest.svg']
