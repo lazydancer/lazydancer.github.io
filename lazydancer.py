@@ -9,6 +9,12 @@ from collections import namedtuple
 
 Post = namedtuple('Post', ['title', 'url', 'date', 'description', 'kind', 'order'])
 
+# Built apps published straight into docs/ from their own repositories, which a
+# rebuild keeps instead of deleting. They are not posts: in posts/ they would be
+# wrapped in the template and listed. money.csv is pucula.com/money-csv/, built
+# in the private 1f4ca repository (its docs/RELEASE.md publishes it here).
+KEEP = {'money-csv'}
+
 
 def parse_frontmatter(content):
 	"""Extract YAML frontmatter from content if present"""
@@ -140,9 +146,16 @@ def generate_index_html(posts):
 
 def main(incl_drafts=False):
 	"""Build the static site from posts and templates"""
-	# Clean docs directory
+	# Clean docs directory, all but the built apps in KEEP
 	if os.path.isdir('docs'):
-		shutil.rmtree('docs')
+		for name in os.listdir('docs'):
+			if name in KEEP:
+				continue
+			path = os.path.join('docs', name)
+			if os.path.isdir(path) and not os.path.islink(path):
+				shutil.rmtree(path)
+			else:
+				os.remove(path)
 
 	# Process posts
 	paths = glob('posts/*')

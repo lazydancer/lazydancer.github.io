@@ -137,12 +137,19 @@ The homepage lists projects and notes together, newest first, each with its year
 
 ## Build Process
 
-1. Cleans the `docs/` directory
+1. Cleans the `docs/` directory, except the built apps named in `KEEP`
 2. Copies posts (and drafts if `--drafts` is used) to `docs/`
 3. Parses frontmatter from each post
 4. Wraps each post with `template.html`
 5. Copies static assets (favicon.ico, CNAME, style.css, finch_128.png, forest.svg)
 6. Auto-generates `index.html` with every post in one list, newest first
+
+### Built apps
+
+Some folders in `docs/` are apps built in their own repositories and copied in
+as they are, not posts: `KEEP` in `lazydancer.py` names them, and a rebuild
+leaves them alone. `docs/money-csv/` is money.csv (pucula.com/money-csv/),
+published from the private `1f4ca` repository by its `docs/RELEASE.md`.
 
 ## Error Handling
 
