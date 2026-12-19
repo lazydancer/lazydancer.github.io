@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39;; connect-src &#39;self&#39;; font-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;self&#39;">
+
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/money-csv/favicon.svg" />
+		<link
+			rel="preload"
+			href="/money-csv/assets/Inter-Latin-BOOGhInR.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/money-csv/assets/Inter-Latin-SemiBold-D273HNI0.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<!-- PNG, not the SVG: Safari does not support SVG for apple-touch-icon, and
+		     silently falls back to a screenshot of the page when it can't read one.
+		     Full-bleed artwork, because iOS always applies its own mask. -->
+		<link rel="apple-touch-icon" sizes="180x180" href="/money-csv/apple-touch-icon.png" />
+		<!-- Zoom stays enabled: blocking pinch-zoom fails WCAG 1.4.4 and iOS ignores
+		     the directives inconsistently anyway.
+		     viewport-fit=cover is what makes env(safe-area-inset-*) resolve to real
+		     numbers — without it every inset reads 0, and the whole layout's notch /
+		     home-indicator padding (bottom nav bar, FAB, rail) is silently dead. -->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<!-- `default`, not `black-translucent`: translucent always prints the
+		     clock in white over the page, which vanished on the light theme's
+		     paper. With `default` an installed app paints the bar in the
+		     theme-color below and picks its ink for contrast, in either theme. -->
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+		<!-- The light theme's --rgb-bg (tokens.css); lib/app/theme.ts rewrites it
+		     when the reader picks dark. -->
+		<meta name="theme-color" content="#ffffff" />
+		<!-- The reader's pick of dark, restored before first paint (lib/app/theme.ts). -->
+		<script src="/money-csv/theme-boot.js"></script>
+		<meta
+			name="description"
+			content="A private personal finance app: budget and track your money in one plain-text CSV file you own. No bank login, no account, nothing leaves your device."
+		/>
+
+		<!-- Link previews: what a shared link shows. og:image has to be absolute
+		     for every scraper, which makes this the one place the deployed address
+		     is written down; the card itself is generated from the brand geometry
+		     by `pnpm icons`. -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://pucula.com/money-csv/" />
+		<meta property="og:title" content="money.csv – private personal plain-text finance app" />
+		<meta property="og:site_name" content="money.csv" />
+		<meta
+			property="og:description"
+			content="A private personal finance app: budget and track your money in one plain-text CSV file you own. No bank login, no account, nothing leaves your device."
+		/>
+		<meta property="og:image" content="https://pucula.com/money-csv/og-card.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="money.csv – private personal plain-text finance app" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="money.csv – private personal plain-text finance app" />
+		<meta
+			name="twitter:description"
+			content="A private personal finance app: budget and track your money in one plain-text CSV file you own. No bank login, no account, nothing leaves your device."
+		/>
+		<meta name="twitter:image" content="https://pucula.com/money-csv/og-card.png" />
+
+		<!-- ONE ADDRESS. `navigateTo` pushes state with an empty URL on purpose
+		     (CLAUDE.md, "Navigation never changes the URL"), so every page of the
+		     app is this one file and there is nothing else to index. This names it
+		     with its trailing slash, the form GitHub Pages redirects the bare
+		     folder to. -->
+		<link rel="canonical" href="https://pucula.com/money-csv/" />
+
+		<!-- What the page is, for the readers that parse rather than read. Not
+		     executable, so `script-src 'self'` does not apply and no nonce is
+		     needed. Every claim here is one the page below also makes in
+		     sentences: an assistant that trusts this and an assistant that reads
+		     the prose must not come away with different programs. -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"name": "money.csv",
+				"url": "https://pucula.com/money-csv/",
+				"description": "A private personal finance app: budget and track your money in one plain-text CSV file you own. No bank login, no account, nothing leaves your device.",
+				"applicationCategory": "FinanceApplication",
+				"applicationSubCategory": "Budgeting and personal accounting",
+				"operatingSystem": "Any, in a web browser; installs on macOS, Windows, Linux, Android and iOS",
+				"browserRequirements": "Requires JavaScript",
+				"keywords": "private budgeting app, CSV finance tracker, plain-text accounting, budgeting without a bank login, offline personal finance, double-entry bookkeeping",
+				"isAccessibleForFree": true,
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+				"featureList": [
+					"Double-entry journal kept as one plain-text CSV file you own",
+					"Import bank and card statements as CSV, OFX or QFX, or paste rows - never a bank login",
+					"Budget by category, with recurring, flexible and irregular spending told apart",
+					"Reports: income against expenses, breakdowns, flow and balance",
+					"Recurring bills found in your own ledger, and a forecast built from your own returns",
+					"Works offline and installs as a web app",
+					"No account and no server copy: the journal stays on your device and in your CSV"
+				],
+				"author": {
+					"@type": "Person",
+					"name": "lazydancer",
+					"url": "https://github.com/lazydancer"
+				}
+			}
+		</script>
+		<title>money.csv – private personal plain-text finance app</title>
+
+		<!-- The static landing's own coat, in this file because it has to paint
+		     before the bundle exists — which is the whole point of the block. It
+		     reads the app's tokens where they are already there (the stylesheet is
+		     a render-blocking <link> in a build, so in production they always are)
+		     and carries a literal fallback for each, which is what `pnpm dev`
+		     uses: there the CSS arrives with the JS, and by then this block is
+		     gone. The numbers are the printed page's, off views.css's `.help`, so
+		     the handover at mount moves nothing a reader would notice. -->
+		<style>#static-landing{box-sizing:border-box;background:var(--bg,#0a0a0a);height:100vh;color:var(--fg-soft,#e8edeac7);font-family:var(--font-main,system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);padding:20px;font-size:.92rem;line-height:1.5;animation:.15s ease-out .8s both static-landing-in;overflow-y:auto}@keyframes static-landing-in{0%{opacity:0}}@media (prefers-reduced-motion:reduce){#static-landing{animation-duration:1ms}}@media (width>=901px){#static-landing{padding-left:76px}}#static-landing main{flex-direction:column;gap:16px;display:flex}#static-landing h1{flex-direction:column;align-items:flex-start;gap:12px;max-width:74ch;margin:0 0 24px;font-size:1em;font-weight:400;display:flex}#static-landing h1 b{white-space:nowrap;align-items:center;font-weight:400;display:inline-flex}#static-landing h1 b:before{content:"";background:url(/money-csv/favicon.svg) 50%/contain no-repeat;width:1.3em;height:1.3em;margin-right:.45em}#static-landing h1 .dash{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}#static-landing h2{color:var(--fg,#e8edea);margin:16px 0 0;font-size:1em;font-weight:600}#static-landing b{color:var(--fg,#e8edea);font-weight:600}#static-landing p,#static-landing li{max-width:68ch;margin:0}#static-landing ul{flex-direction:column;gap:8px;margin:0;padding-left:1.2em;display:flex}#static-landing a{color:inherit}#static-landing table{border-collapse:collapse;white-space:nowrap;display:block;overflow-x:auto}#static-landing th,#static-landing td{text-align:left;padding:8px 12px}#static-landing th{color:var(--fg-dim,#e8edea80);font-size:.82rem;font-weight:400}#static-landing .num{text-align:right;font-variant-numeric:tabular-nums}#static-landing .foot{color:var(--fg-dim,#e8edea80);font-size:.82rem}</style>
+		<script type="module" crossorigin src="/money-csv/assets/index-CxIDd5Y2.js"></script>
+		<link rel="modulepreload" crossorigin href="/money-csv/assets/vendor-C3X9jaRC.js">
+		<link rel="modulepreload" crossorigin href="/money-csv/assets/format-Dln-G9Fo.js">
+		<link rel="modulepreload" crossorigin href="/money-csv/assets/money-D3tjJvRJ.js">
+		<link rel="modulepreload" crossorigin href="/money-csv/assets/dates-cm8uv2VF.js">
+		<link rel="modulepreload" crossorigin href="/money-csv/assets/roots-CN8sRuNx.js">
+		<link rel="modulepreload" crossorigin href="/money-csv/assets/account-icons-bSEVI1zg.js">
+		<link rel="stylesheet" crossorigin href="/money-csv/assets/index-Cz2L95Mi.css">
+	<link rel="manifest" href="/money-csv/manifest.webmanifest"></head>
+	<body>
+		<div id="app">
+			<!-- THE PAGE A FETCH GETS.
+			
+			     Everything in this program is drawn by JavaScript into the empty div
+			     this block sits in, and until 2026-09-22 that div was all a crawler,
+			     a link preview or an assistant ever saw: a title, a description and
+			     nothing else. The app is a spreadsheet you type into and cannot be
+			     rendered ahead of time in any useful sense — there is no account, no
+			     page of data to render, and the journal is in the reader's own browser —
+			     but the LANDING is prose about the program, which is exactly what a
+			     fetch should come away with, and it can be written once, here, as
+			     the HTML it already is in spirit.
+			
+			     It is removed the moment the app mounts (src/main.ts), so a reader
+			     sees it only for the few hundred milliseconds before the bundle
+			     runs — where it is doing a second job, since what it draws is the
+			     app's own landing and the page it hands over to looks the same. A
+			     reader with no JavaScript keeps it, which is why it scrolls itself
+			     (`body` is `overflow: hidden`, the app being a shell rather than a
+			     page) and why the note at the foot says what they are missing.
+			
+			     IT IS A COPY, and it cannot be anything else: the words below are
+			     also in Views/Home.svelte, the format section is the guide's and
+			     the paragraphs about privacy are the privacy page's. Nothing here
+			     may say something those pages do not — an assistant quoting this
+			     file is quoting the program — so a claim that changes there
+			     changes here too. tests/landing_html.test.ts holds the parts that
+			     can be checked mechanically: the name and tagline against
+			     brand.ts, the column names against the parser, the roots against
+			     ACCOUNT_PREFIXES, and that this block still holds real prose. -->
+			<div id="static-landing">
+				<main>
+					<h1>
+						<b>money.csv</b>
+						<span><span class="dash">– </span>private personal plain-text finance app</span>
+					</h1>
+
+					<p>
+						Your money lives in one CSV file that you own. Every transaction is a single line – a
+						date, a payee, the two accounts it moved between, an amount – so you can open it in any
+						spreadsheet or text editor, and it will outlive this app. Nothing leaves your device.
+					</p>
+
+					<p>
+						It never connects to your bank. If you have been looking for a private budgeting app
+						with no bank login – a Mint or YNAB alternative with nothing to sign up for and no
+						account aggregator in the middle – this is one. If you just want a CSV finance tracker
+						you can read in a spreadsheet, it is that too.
+					</p>
+
+					<table>
+						<thead>
+							<tr>
+								<th>Date</th>
+								<th>Payee</th>
+								<th>From</th>
+								<th>To</th>
+								<th class="num">Amount</th>
+								<th>Notes</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>2026-04-01</td>
+								<td>Grocery Store</td>
+								<td>Assets:Chequing</td>
+								<td>Expenses:Food</td>
+								<td class="num">85.50</td>
+								<td>Groceries</td>
+							</tr>
+							<tr>
+								<td>2026-04-03</td>
+								<td>Employer</td>
+								<td>Income:Salary</td>
+								<td>Assets:Chequing</td>
+								<td class="num">3200.00</td>
+								<td>April pay</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<h2>The file</h2>
+					<p>
+						A journal is a CSV. The first line names the columns – date, payee, from_account,
+						to_account, amount, notes, and an id the app fills in for you. Amounts are always
+						positive; the direction comes from the two accounts. Every account name starts with one
+						of five roots: Assets, Liabilities, Income, Expenses, Equity. If you budget, a sixth
+						root, Budget, holds what you set aside. That is the whole format. It is double-entry
+						bookkeeping underneath, but you never have to say the words.
+					</p>
+
+					<h2>What it does</h2>
+					<ul>
+						<li>
+							<b>Type like a spreadsheet.</b> Click a cell, drag a range, fill down, paste. There is
+							a running balance, filters on any account, payee or #tag, and undo.
+						</li>
+						<li>
+							<b>Budget by category.</b> What repeats, what is flexible and what is irregular are
+							told apart from your own history, not guessed at.
+						</li>
+						<li>
+							<b>See where it went.</b> Income against spending by week, month or year. Break it
+							down by account or payee, watch it flow, or check what you are worth.
+						</li>
+						<li>
+							<b>Look ahead.</b> The bills that repeat, found in your own ledger, and a forecast
+							built from the return your own holdings measured.
+						</li>
+						<li>
+							<b>Work offline.</b> Install it as a web app and it opens with no network at all.
+						</li>
+					</ul>
+
+					<h2>What it costs</h2>
+					<p>
+						The app is free, and there is nothing to sign up for. No trial, no plan, no payment of
+						any kind in it. I will keep it that way for as long as I can: it runs in your browser,
+						the journal is a file you own, and neither one depends on me being paid.
+					</p>
+
+					<h2>What it runs on</h2>
+					<p>
+						Any modern browser, on any operating system. There is nothing to download to try it.
+						Install it as a web app and it opens in a window of its own on macOS, Windows, Linux,
+						Android and iOS, and works with no network at all. Your journal stays in that browser on
+						that device, plus whatever CSV you save. To use it on another device, open the CSV
+						there.
+					</p>
+
+					<h2>Privacy</h2>
+					<p>
+						No ads, no trackers, no analytics, no crash reporting. The page loads its own code and
+						its own fonts from pucula.com and nothing else. Your journal is kept in this browser and
+						in the CSV you save, and is never sent anywhere: there is no account and no server copy.
+					</p>
+					<p>
+						pucula.com is served by GitHub Pages. Like any web host, GitHub receives each request
+						your browser makes for the app's files, with your IP address and your browser's name.
+						Those requests carry nothing of your journal.
+					</p>
+
+					<h2>Who made it</h2>
+					<p>
+						One person, not a company. I am
+						<a href="https://github.com/lazydancer" rel="noopener noreferrer">@lazydancer</a>, and I
+						write it. Something wrong or missing goes to
+						<a
+							href="https://github.com/lazydancer/whoami-money/issues/new/choose"
+							rel="noopener noreferrer"
+							>github.com/lazydancer/whoami-money</a
+						>, where every issue is public. The check that does not depend on trusting me is your
+						browser's own network log – it shows every request this page sends.
+					</p>
+
+					<p class="foot">
+						The program itself – the ledger you type into, the sheet you add rows on, the reports –
+						runs in this page, and needs JavaScript to do it.
+						<noscript>
+							It is switched off in this browser, so what you have read here is all there is.
+						</noscript>
+					</p>
+				</main>
+			</div>
+		</div>
+	</body>
+</html>

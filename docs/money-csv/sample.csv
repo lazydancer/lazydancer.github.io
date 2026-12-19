@@ -1,0 +1,932 @@
+date,payee,from_account,to_account,amount,notes,id
+2025-02-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,edde6674
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,de167fa1
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,4421bd28
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,f49cebc4
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,29a614b1
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,02ccb799
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,d91d29a6
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,1dec964a
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,60c3c422
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5020004
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5020007
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5020008
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5020009
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5020011
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5020012
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5020014
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5020015
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5020017
+2025-02-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5020018
+2025-02-01,Opening Balance,Equity:Opening-Balances,Assets:Cash:Savings,5000,Initial savings,e1811c42
+2025-02-01,Opening Balance,Equity:Opening-Balances,Assets:Investments:Retirement,2000,Initial investment,6a936b49
+2025-02-02,Regal,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,30.6,,8341f57e
+2025-02-02,Macy's,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,93.5,,6379dc59
+2025-02-02,Shell,Liabilities:Credit:Visa,Expenses:Transport:Gas,96.82,,a6b1c730
+2025-02-03,Lyft,Liabilities:Credit:Mastercard,Expenses:Transport:Public,94.54,,47f8e9fd
+2025-02-03,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,5.04,,b0c91bb2
+2025-02-04,Home Depot,Assets:Cash:Chequing,Expenses:Shopping:Household,56.31,,bbe5734e
+2025-02-04,Local Cafe,Assets:Cash:Chequing,Expenses:Food:Coffee,25.82,,000b2026
+2025-02-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,09219ea7
+2025-02-05,Uniqlo,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,89.62,,0a1ef39e
+2025-02-05,IKEA,Liabilities:Credit:Visa,Expenses:Shopping:Household,36.92,,4f93d8a5
+2025-02-05,Lyft,Liabilities:Credit:Visa,Expenses:Transport:Public,43.1,,2aad2219
+2025-02-01,Savings Target,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,2e4d389e
+2025-02-06,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,43.86,,be5c5e43
+2025-02-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,3930ae56
+2025-02-07,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,156.2,Weekly Groceries,cd5fc89a
+2025-02-08,Exxon,Liabilities:Credit:Visa,Expenses:Transport:Gas,6.78,,6a0711c2
+2025-02-09,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,91.48,,4f474fbe
+2025-02-09,Target,Liabilities:Credit:Visa,Expenses:Shopping:Household,83.86,,4962736a
+2025-02-09,Lyft,Liabilities:Credit:Visa,Expenses:Transport:Public,37.56,,a617fa9d
+2025-02-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,64.51,Electric Bill,2f0d0b80
+2025-02-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,22.36,Water Bill,cced5600
+2025-02-10,Macy's,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,69.8,,bd08b056
+2025-02-10,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,75.38,,5889209c
+2025-02-10,Costco Gas,Liabilities:Credit:Visa,Expenses:Transport:Gas,35.84,,01c6ca79
+2025-02-11,Barnes & Noble,Liabilities:Credit:Mastercard,Expenses:Education:Books,29.59,,5ac989ad
+2025-02-11,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,13.59,,e32d36e0
+2025-02-13,Nintendo,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,71.55,,c7063c92
+2025-02-13,City Transit,Assets:Cash:Chequing,Expenses:Transport:Public,59.58,,1fc1b4e8
+2025-02-13,Barnes & Noble,Liabilities:Credit:Visa,Expenses:Education:Books,45.02,,8ae56e0a
+2025-02-14,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,67.02,Weekly Groceries,4ec7e47c
+2025-02-01,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,7a258d3b
+2025-02-01,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,54.67,,abfccac3
+2025-02-01,Metro,Liabilities:Credit:Mastercard,Expenses:Transport:Public,90.67,,577d9d74
+2025-02-01,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,dd0b966d
+2025-02-16,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,88.03,,ca7b531f
+2025-02-16,Costco,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,69.98,,590a5924
+2025-02-16,Target,Liabilities:Credit:Visa,Expenses:Shopping:Household,7.83,,128d7585
+2025-02-17,Uniqlo,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,74.7,,555b9391
+2025-02-17,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,74.79,,ba1f4318
+2025-02-18,Whole Foods,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,12.96,,08493390
+2025-02-19,Barnes & Noble,Assets:Cash:Chequing,Expenses:Education:Books,50.26,,a8ed6977
+2025-02-19,Chevron,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,97.69,,53110686
+2025-02-19,Costco Gas,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,4.96,,168bf5fc
+2025-02-20,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,14.79,,87fb9138
+2025-02-21,IKEA,Liabilities:Credit:Visa,Expenses:Shopping:Household,19.91,,1adaf172
+2025-02-21,Uniqlo,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,77.47,,a5be32d9
+2025-02-21,Nintendo,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,82.52,,ed530b2d
+2025-02-21,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,120.43,Weekly Groceries,daf98f50
+2025-02-22,Spotify,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,42.57,,79028cb0
+2025-02-22,IKEA,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,10.61,,92be5a01
+2025-02-22,City Hospital,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,37.9,,8b03da89
+2025-02-24,Nintendo,Assets:Cash:Chequing,Expenses:Entertainment:Games,23.49,,e3d23e3f
+2025-02-24,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,37.76,,0a74d445
+2025-02-25,Regal,Assets:Cash:Chequing,Expenses:Entertainment:Movies,33.63,,0f687eae
+2025-02-25,Sushi Bar,Liabilities:Credit:Mastercard,Expenses:Food:Dining,98.21,,c4fca6e4
+2025-02-25,Dental Care,Assets:Cash:Chequing,Expenses:Health:Doctor,24.87,,751afbe0
+2025-02-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,970.73,Credit Card Payment,ac63a8f7
+2025-02-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,938.01,Credit Card Payment,8a60f3e5
+2025-02-26,Uniqlo,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,95.89,,7d922c32
+2025-02-26,Best Buy,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,59.48,,2633879c
+2025-02-26,Spotify,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,18.89,,ded26f93
+2025-02-27,Hulu,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,60.05,,6cdd4fd3
+2025-02-27,Netflix,Assets:Cash:Chequing,Expenses:Entertainment:Movies,49.8,,39c061de
+2025-02-27,Amazon,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,25.47,,999bcf6c
+2025-02-28,Amazon,Liabilities:Credit:Mastercard,Expenses:Education:Books,57.16,,f23218d3
+2025-02-28,Apple Store,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,37.74,,998445ec
+2025-02-28,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,152.04,Weekly Groceries,16d1df07
+2025-02-28,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,26.61,,852c3fed
+2025-02-28,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,13.3,,f012e25c
+2025-02-28,City Hospital,Liabilities:Credit:Visa,Expenses:Health:Doctor,80.13,,a4c30f9b
+2025-02-28,Dr. Smith,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,78,,97638903
+2025-02-28,Metro,Liabilities:Credit:Visa,Expenses:Transport:Public,23.79,,3db6bbb0
+2025-02-28,Best Buy,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,75.8,,7ad2e495
+2025-02-28,Macy's,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,3.78,,6272eb8f
+2025-02-28,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,12.29,,6f2596b5
+2025-02-28,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,7.69,,b4902a5d
+2025-03-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,b0ebae26
+2025-03-01,Shell,Liabilities:Credit:Visa,Expenses:Transport:Gas,99.36,,de22f4fb
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,3f91301d
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,23601868
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,cbd79570
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,b3ba6b17
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,968f91f5
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,8ab08ed7
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5030004
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5030007
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5030008
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5030009
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5030011
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5030012
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5030013
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5030014
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5030015
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5030016
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5030017
+2025-03-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5030018
+2025-03-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5030020
+2025-03-02,Dental Care,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,94.48,,59d298d4
+2025-03-02,Nintendo,Liabilities:Credit:Visa,Expenses:Entertainment:Games,16.88,,97650a13
+2025-03-03,Amazon,Liabilities:Credit:Mastercard,Expenses:Education:Books,63.16,,b3ed58c6
+2025-03-03,AMC,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,34.69,,e5a89fea
+2025-03-04,Sushi Bar,Liabilities:Credit:Mastercard,Expenses:Food:Dining,56.75,,fc0e0474
+2025-03-04,Pizza Place,Liabilities:Credit:Mastercard,Expenses:Food:Dining,17.49,,75d858a8
+2025-03-04,Costco Gas,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,58,,53f49a19
+2025-03-04,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,154.23,Weekly Groceries,ad4f783b
+2025-03-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,8b942db1
+2025-03-06,Hulu,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,49.61,,8a5ff1e8
+2025-03-07,Barnes & Noble,Assets:Cash:Chequing,Expenses:Education:Books,70.87,,861fab1a
+2025-03-08,Amazon Prime,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,9.99,,ec76a888
+2025-03-09,Exxon,Assets:Cash:Chequing,Expenses:Transport:Gas,52.97,,f87e2696
+2025-03-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,79.29,Electric Bill,e9ddd821
+2025-03-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,23.69,Water Bill,e18dc8d7
+2025-03-11,Local Market,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,99.79,,1950a49d
+2025-03-11,Steam,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,74.12,,ecdfa336
+2025-03-11,Lyft,Liabilities:Credit:Visa,Expenses:Transport:Public,31.37,,8a098198
+2025-03-11,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,91.2,Weekly Groceries,380ea1b9
+2025-03-12,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,56.52,,552ccdd3
+2025-03-12,Metro,Liabilities:Credit:Visa,Expenses:Transport:Public,83.64,,cc4d88cd
+2025-03-12,IKEA,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,58.72,,28faca05
+2025-03-13,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,6.67,,f1267195
+2025-03-14,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,71.65,,cc3258fb
+2025-03-14,Pizza Place,Liabilities:Credit:Mastercard,Expenses:Food:Dining,38.11,,11bdfdd3
+2025-03-14,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,32.53,,307c5baf
+2025-03-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,9e061e64
+2025-03-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,2b41c90c
+2025-03-16,PlayStation,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,31.34,,9d5de3e8
+2025-03-16,Dental Care,Liabilities:Credit:Visa,Expenses:Health:Doctor,40.31,,ec0067cc
+2025-03-16,Netflix,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,83.92,,db929050
+2025-03-17,City Transit,Liabilities:Credit:Mastercard,Expenses:Transport:Public,31.46,,0d426b63
+2025-03-18,Burger Joint,Liabilities:Credit:Mastercard,Expenses:Food:Dining,57.89,,3b94b15a
+2025-03-18,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,197.36,Weekly Groceries,1303a613
+2025-03-19,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,28.39,,222f4713
+2025-03-21,Target,Assets:Cash:Chequing,Expenses:Shopping:Household,36.41,,046f480b
+2025-03-21,Costco Gas,Liabilities:Credit:Visa,Expenses:Transport:Gas,66.38,,9e9ebf31
+2025-03-21,Fancy Restaurant,Liabilities:Credit:Mastercard,Expenses:Food:Dining,58.79,,d4384d29
+2025-03-24,Uniqlo,Assets:Cash:Chequing,Expenses:Shopping:Clothing,8.94,,006b8aec
+2025-03-24,Peets,Assets:Cash:Chequing,Expenses:Food:Coffee,48.83,,d814c3a4
+2025-03-25,IKEA,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,67.78,,3793fc79
+2025-03-25,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,189.57,Weekly Groceries,8ca14a0f
+2025-03-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1874.29,Credit Card Payment,36158dc6
+2025-03-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,1208.31,Credit Card Payment,360dbb1b
+2025-03-27,Local Cafe,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,45.01,,05def9fa
+2025-03-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,275bba9b
+2025-04-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,e39674ed
+2025-04-01,Uber,Assets:Cash:Chequing,Expenses:Transport:Public,22.51,,062c60ad
+2025-04-01,Local Cafe,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,73.97,,5f236e70
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,28504fca
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,c82d13f4
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,0d3c43cc
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,183fe9cb
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,4d6d4b21
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,bdab3dd2
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5040004
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5040007
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5040008
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5040009
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5040011
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5040012
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5040013
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5040014
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5040015
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5040016
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5040017
+2025-04-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5040018
+2025-04-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5040020
+2025-04-02,Dr. Smith,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,53.91,,6e9b5057
+2025-04-03,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,20.21,,53448f8c
+2025-04-03,Regal,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,26.89,,1926bfed
+2025-04-03,Metro,Assets:Cash:Chequing,Expenses:Transport:Public,37.96,,42507984
+2025-04-04,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,33.55,,1bf6dea4
+2025-04-04,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,174.41,Weekly Groceries,ee07dcc6
+2025-04-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,698277fb
+2025-04-05,Metro,Liabilities:Credit:Mastercard,Expenses:Transport:Public,14.84,,5322d8a3
+2025-04-06,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,82.82,,aebce645
+2025-04-06,Barnes & Noble,Liabilities:Credit:Visa,Expenses:Education:Books,37.72,,a04f0d9c
+2025-04-07,Taco Truck,Liabilities:Credit:Visa,Expenses:Food:Dining,43.74,,54030a32
+2025-04-07,Uber,Assets:Cash:Chequing,Expenses:Transport:Public,26.76,,d3a5af28
+2025-04-07,Sushi Bar,Assets:Cash:Chequing,Expenses:Food:Dining,61,,d027e0ea
+2025-04-08,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,46.49,,2beec748
+2025-04-08,Pizza Place,Liabilities:Credit:Visa,Expenses:Food:Dining,98.66,,9a4cad46
+2025-04-08,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,100.04,,0a9aafda
+2025-04-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,68.94,Electric Bill,c5880d21
+2025-04-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,21.71,Water Bill,9886ca34
+2025-04-10,Gap,Assets:Cash:Chequing,Expenses:Shopping:Clothing,95.5,,a0fb7f30
+2025-04-11,Metro,Assets:Cash:Chequing,Expenses:Transport:Public,72.81,,6022a92c
+2025-04-11,AMC,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,22.77,,edfe3eec
+2025-04-11,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,142.51,Weekly Groceries,8852e026
+2025-04-13,Uber,Liabilities:Credit:Visa,Expenses:Transport:Public,19.5,,467c26d8
+2025-04-13,Hulu,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,64.22,,2398a550
+2025-04-13,Uniqlo,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,77.2,,75321b9a
+2025-04-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,1a71c869
+2025-04-15,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,82.55,,cce66376
+2025-04-15,Uber,Liabilities:Credit:Mastercard,Expenses:Transport:Public,10.83,,d8094ca7
+2025-04-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,5459a207
+2025-04-16,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,16.31,,8d5d540c
+2025-04-16,Chevron,Liabilities:Credit:Visa,Expenses:Transport:Gas,56.57,,df3000c5
+2025-04-17,Amazon,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,59.21,,dfe59c27
+2025-04-18,Amazon Prime,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,8.15,,0a47f66f
+2025-04-18,Pizza Place,Assets:Cash:Chequing,Expenses:Food:Dining,4.03,,d795f2e6
+2025-04-18,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,111.33,Weekly Groceries,13b31712
+2025-04-19,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,96.84,,577f48ef
+2025-04-19,Local Market,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,75.29,,4f5642d1
+2025-04-19,IKEA,Liabilities:Credit:Visa,Expenses:Shopping:Household,95.26,,b66c2100
+2025-04-20,Target,Assets:Cash:Chequing,Expenses:Shopping:Household,99.53,,9a4530cc
+2025-04-20,Amazon,Assets:Cash:Chequing,Expenses:Shopping:Electronics,22.64,,65c7c081
+2025-04-20,Transfer to Investment,Assets:Cash:Chequing,Assets:Investments:Retirement,500,Quarterly investment,3686d3c4
+2025-04-21,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,80.6,,f7610f6c
+2025-04-23,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,77.81,,310870eb
+2025-04-25,Shell,Liabilities:Credit:Visa,Expenses:Transport:Gas,7.89,,12aba270
+2025-04-25,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,137.55,Weekly Groceries,822ae3a0
+2025-04-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1325.59,Credit Card Payment,13c9e578
+2025-04-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,847.73,Credit Card Payment,abf8a777
+2025-04-27,Netflix,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,46.85,,d23be7af
+2025-04-27,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,84.92,,65d9b346
+2025-04-27,Uniqlo,Assets:Cash:Chequing,Expenses:Shopping:Clothing,95.28,,579cdc2d
+2025-04-28,Local Cafe,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,37.64,,0e4a21f9
+2025-04-29,Target,Liabilities:Credit:Visa,Expenses:Shopping:Household,18.83,,21874904
+2025-04-29,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,75.74,,7fa458dc
+2025-04-30,PlayStation,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,5.64,,aa795326
+2025-04-30,Shell,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,87.97,,f269efe6
+2025-04-30,Uber,Liabilities:Credit:Visa,Expenses:Transport:Public,89.54,,6477d5e8
+2025-04-30,Amazon Prime,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,57.47,,3c03e9a1
+2025-04-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,c7a17f70
+2025-05-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,9f29e1f9
+2025-05-01,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,38.61,,9dd3701e
+2025-05-01,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,193.57,Weekly Groceries,dbebf45b
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,81a4df78
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,5af02728
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,5d0c4a37
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,2f0fcd7e
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,81d5c827
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,4eada413
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5050004
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5050007
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5050008
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5050009
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5050011
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5050012
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5050013
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5050014
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5050015
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5050016
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5050017
+2025-05-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5050018
+2025-05-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5050020
+2025-05-03,Spotify,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,46.25,,a9b152bf
+2025-05-03,Steam,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,38.73,,c7257e0a
+2025-05-04,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,51.41,,cd114c7d
+2025-05-04,Taco Truck,Liabilities:Credit:Mastercard,Expenses:Food:Dining,24.55,,c7354857
+2025-05-04,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,89.19,,e169520e
+2025-05-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,ad993120
+2025-05-06,Macy's,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,95.38,,622e447c
+2025-05-06,Gap,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,5.29,,0337c0b5
+2025-05-06,Costco Gas,Liabilities:Credit:Visa,Expenses:Transport:Gas,21.17,,ac923c38
+2025-05-07,Dental Care,Assets:Cash:Chequing,Expenses:Health:Doctor,79.52,,d31ad091
+2025-05-07,Barnes & Noble,Assets:Cash:Chequing,Expenses:Education:Books,95.76,,c02f8afa
+2025-05-08,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,105.63,Weekly Groceries,161086b6
+2025-05-09,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,85.58,,4caeffda
+2025-05-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,65.55,Electric Bill,8aee2920
+2025-05-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,21.78,Water Bill,7d60ac8b
+2025-05-11,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,4.88,,a22d9516
+2025-05-11,Amazon Prime,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,49.15,,f57b71ec
+2025-05-14,CVS,Assets:Cash:Chequing,Expenses:Health:Pharmacy,51.42,,d9419f89
+2025-05-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,29bdd57c
+2025-05-15,City Hospital,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,16.84,,6a8fd54a
+2025-05-15,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,37,,be286629
+2025-05-15,PlayStation,Liabilities:Credit:Visa,Expenses:Entertainment:Games,81.14,,eafd4538
+2025-05-15,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,106.56,Weekly Groceries,5a2b2969
+2025-05-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,87cd231b
+2025-05-17,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,35.3,,7e1f27c7
+2025-05-17,Pizza Place,Liabilities:Credit:Mastercard,Expenses:Food:Dining,90.7,,5cb3a76f
+2025-05-17,Sushi Bar,Liabilities:Credit:Visa,Expenses:Food:Dining,82.83,,59bb44ee
+2025-05-18,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,56.46,,c15bc3ec
+2025-05-18,Hulu,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,44.35,,b1e498a3
+2025-05-18,Sushi Bar,Liabilities:Credit:Mastercard,Expenses:Food:Dining,56.31,,476c3585
+2025-05-19,Barnes & Noble,Liabilities:Credit:Visa,Expenses:Education:Books,15.56,,cf6423d4
+2025-05-19,City Hospital,Liabilities:Credit:Visa,Expenses:Health:Doctor,33.22,,767e6791
+2025-05-20,Uniqlo,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,55.86,,0cfce1a4
+2025-05-20,Regal,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,43.87,,f76f70ed
+2025-05-21,City Transit,Liabilities:Credit:Visa,Expenses:Transport:Public,58.88,,e4533be0
+2025-05-22,Hulu,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,28.55,,b6c3bc7a
+2025-05-22,Amazon,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,76.69,,a155052b
+2025-05-22,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,68.82,Weekly Groceries,43044db5
+2025-05-24,Dr. Smith,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,61.26,,a0f049d5
+2025-05-24,Gap,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,57.06,,12ebc1b5
+2025-05-25,Regal,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,8.19,,329b5dc5
+2025-05-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1269.68,Credit Card Payment,3a9e0d5e
+2025-05-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,960.19,Credit Card Payment,847d5970
+2025-05-27,Fancy Restaurant,Liabilities:Credit:Mastercard,Expenses:Food:Dining,46.5,,7795c7b4
+2025-05-29,Gap,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,57.93,,e8fba340
+2025-05-29,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,13.66,,0e6d1e40
+2025-05-29,Chevron,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,75.16,,bd4a6da9
+2025-05-29,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,148.42,Weekly Groceries,a2889d5b
+2025-05-30,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,33.73,,db3d6872
+2025-05-30,Shell,Liabilities:Credit:Visa,Expenses:Transport:Gas,14.7,,b19b1b7b
+2025-05-30,Local Cafe,Liabilities:Credit:Visa,Expenses:Food:Coffee,87.27,,39bcea57
+2025-05-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,b05d1532
+2025-06-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,c131f78e
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,e84c2ddf
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,a7961d68
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,36d9fa05
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,cacfd4db
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,9f176601
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,f90ba0c0
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5060004
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5060007
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5060008
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5060009
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5060011
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5060012
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5060013
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5060014
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5060015
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5060016
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5060017
+2025-06-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5060018
+2025-06-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5060020
+2025-06-02,City Transit,Liabilities:Credit:Visa,Expenses:Transport:Public,71.42,,77ca2408
+2025-06-03,Sushi Bar,Liabilities:Credit:Mastercard,Expenses:Food:Dining,26.58,,c9260b03
+2025-06-03,Taco Truck,Assets:Cash:Chequing,Expenses:Food:Dining,6.75,,c4070627
+2025-06-03,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,84.75,,d5eedb02
+2025-06-04,Nintendo,Assets:Cash:Chequing,Expenses:Entertainment:Games,62.92,,03e1859b
+2025-06-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,ede9ef6c
+2025-06-05,Lyft,Liabilities:Credit:Visa,Expenses:Transport:Public,84.59,,efed92aa
+2025-06-05,Amazon,Liabilities:Credit:Visa,Expenses:Education:Books,64.2,,f00cae37
+2025-06-06,IKEA,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,5.79,,6315dd57
+2025-06-06,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,53.7,,62092d4c
+2025-06-06,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,198.11,Weekly Groceries,3163a3b3
+2025-06-07,Chevron,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,26.61,,8d5303f5
+2025-06-07,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,13.11,,b30b2ff7
+2025-06-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,61.47,Electric Bill,1dcc6879
+2025-06-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,20.56,Water Bill,74aeb58a
+2025-06-10,Macy's,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,33.09,,60e8a679
+2025-06-10,PlayStation,Liabilities:Credit:Visa,Expenses:Entertainment:Games,40.84,,24e30e5f
+2025-06-10,Macy's,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,73.37,,4252a783
+2025-06-11,University Bookstore,Assets:Cash:Chequing,Expenses:Education:Books,34.62,,c5ddb7bb
+2025-06-11,Amazon,Assets:Cash:Chequing,Expenses:Shopping:Electronics,21.35,,149d2cfe
+2025-06-12,Taco Truck,Liabilities:Credit:Visa,Expenses:Food:Dining,56.66,,6c1e8e85
+2025-06-12,Amazon Prime,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,87.35,,50f2cefe
+2025-06-13,Local Cafe,Assets:Cash:Chequing,Expenses:Food:Coffee,83.85,,19e6c74e
+2025-06-13,Regal,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,20.04,,17edef6c
+2025-06-13,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,68.43,,3cfa7773
+2025-06-13,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,92.21,Weekly Groceries,e4c89d5b
+2025-06-14,City Hospital,Assets:Cash:Chequing,Expenses:Health:Doctor,17.82,,6d59b256
+2025-06-14,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,93.67,,bbd5a842
+2025-06-14,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,47.21,,2383628a
+2025-06-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,88aae3a6
+2025-06-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,86fafe2d
+2025-06-16,Costco Gas,Assets:Cash:Chequing,Expenses:Transport:Gas,31.02,,9602b881
+2025-06-16,Local Cafe,Assets:Cash:Chequing,Expenses:Food:Coffee,67.98,,868d06ff
+2025-06-16,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,62.45,,11dd0282
+2025-06-18,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,34.04,,c5284dc4
+2025-06-20,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,111.04,Weekly Groceries,3e93b319
+2025-06-21,Local Cafe,Liabilities:Credit:Visa,Expenses:Food:Coffee,20.82,,d131bf04
+2025-06-21,Costco Gas,Liabilities:Credit:Visa,Expenses:Transport:Gas,59.94,,8b08775b
+2025-06-21,Nintendo,Liabilities:Credit:Visa,Expenses:Entertainment:Games,8.05,,e40fb9c7
+2025-06-22,CVS,Assets:Cash:Chequing,Expenses:Health:Pharmacy,29.75,,5b206f47
+2025-06-22,Target,Liabilities:Credit:Visa,Expenses:Shopping:Household,35.32,,e75930c5
+2025-06-22,Dental Care,Liabilities:Credit:Visa,Expenses:Health:Doctor,94.07,,380f8354
+2025-06-24,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,89.87,,1d3968fd
+2025-06-24,Amazon,Liabilities:Credit:Visa,Expenses:Education:Books,13.37,,75c8bf7e
+2025-06-24,City Transit,Assets:Cash:Chequing,Expenses:Transport:Public,28.23,,a70776f4
+2025-06-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1278.69,Credit Card Payment,a3ab583e
+2025-06-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,894.09,Credit Card Payment,0dd356d5
+2025-06-27,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,94.36,,65015b34
+2025-06-27,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,100.03,,71de6cc3
+2025-06-27,Local Cafe,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,21.92,,f07cfe45
+2025-06-27,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,109.1,Weekly Groceries,b8ffe0b6
+2025-06-28,Pizza Place,Assets:Cash:Chequing,Expenses:Food:Dining,81.81,,d17a4105
+2025-06-30,Burger Joint,Assets:Cash:Chequing,Expenses:Food:Dining,18.49,,30e1ad3b
+2025-06-30,Shell,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,8.48,,88bbd9db
+2025-06-30,Macy's,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,8.83,,2c751d76
+2025-06-30,Barnes & Noble,Assets:Cash:Chequing,Expenses:Education:Books,9.32,,71ea0b2a
+2025-06-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,79564e08
+2025-07-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,9b7beea8
+2025-07-01,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,70.02,,1b210107
+2025-07-01,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,21.37,,cf86f44d
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,eff372d4
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,5cd72767
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,b4060b0c
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,8b508271
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,090b4405
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,10ec60fe
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5070004
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5070007
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5070008
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5070009
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5070011
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5070012
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5070013
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5070014
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5070015
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5070016
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5070017
+2025-07-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5070018
+2025-07-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5070020
+2025-07-02,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,16.35,,d5ed9818
+2025-07-03,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,100.5,Weekly Groceries,147bd648
+2025-07-04,Local Cafe,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,11.34,,f8f9bf86
+2025-07-04,Spotify,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,9.61,,5a1c7287
+2025-07-04,Whole Foods,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,96.35,,dd47392a
+2025-07-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,815efaf6
+2025-07-05,Fancy Restaurant,Liabilities:Credit:Visa,Expenses:Food:Dining,81.06,,c091c522
+2025-07-05,Local Cafe,Liabilities:Credit:Visa,Expenses:Food:Coffee,41.42,,677d0e91
+2025-07-06,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,4.19,,36273cbd
+2025-07-06,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,59.4,,25ecaa47
+2025-07-07,Netflix,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,47.55,,def029d6
+2025-07-07,Nintendo,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,17.79,,a414ab9b
+2025-07-07,Sushi Bar,Assets:Cash:Chequing,Expenses:Food:Dining,88.83,,75fc81e3
+2025-07-08,Dr. Smith,Liabilities:Credit:Visa,Expenses:Health:Doctor,49.29,,42c6af6c
+2025-07-08,Amazon,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,78.02,,f6412828
+2025-07-08,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,23.71,,8cd5d879
+2025-07-09,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,55.72,,3c3cf1ba
+2025-07-09,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,7.86,,002d0b68
+2025-07-09,Home Depot,Assets:Cash:Chequing,Expenses:Shopping:Household,85.93,,07a59a2e
+2025-07-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,65.38,Electric Bill,44d8baa0
+2025-07-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,22.48,Water Bill,7e9c80f6
+2025-07-10,Costco Gas,Liabilities:Credit:Visa,Expenses:Transport:Gas,88.06,,aecbdc17
+2025-07-10,CVS,Assets:Cash:Chequing,Expenses:Health:Pharmacy,86.43,,c17d613d
+2025-07-10,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,98.9,,0e76e42f
+2025-07-10,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,87.25,Weekly Groceries,31a74135
+2025-07-13,Gap,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,55.11,,d2253ed4
+2025-07-13,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,77.15,,78050e52
+2025-07-13,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,53.31,,34787520
+2025-07-14,Steam,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,68.04,,c013af4f
+2025-07-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,64d45183
+2025-07-15,Dental Care,Assets:Cash:Chequing,Expenses:Health:Doctor,26.96,,42198ba8
+2025-07-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,8adf4463
+2025-07-17,Dental Care,Liabilities:Credit:Visa,Expenses:Health:Doctor,76.61,,f4f8c09a
+2025-07-17,Hulu,Assets:Cash:Chequing,Expenses:Entertainment:Movies,64.83,,18c543ae
+2025-07-17,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,114.76,Weekly Groceries,0500b9f7
+2025-07-18,Amazon,Assets:Cash:Chequing,Expenses:Shopping:Electronics,52.43,,f5d80e95
+2025-07-20,Transfer to Investment,Assets:Cash:Chequing,Assets:Investments:Retirement,500,Quarterly investment,7b02523e
+2025-07-21,Nintendo,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,52.45,,8616c23c
+2025-07-21,Barnes & Noble,Assets:Cash:Chequing,Expenses:Education:Books,87.38,,75e1151d
+2025-07-22,Barnes & Noble,Assets:Cash:Chequing,Expenses:Education:Books,67.27,,fa33493b
+2025-07-22,Hulu,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,50.54,,75833726
+2025-07-23,Gap,Assets:Cash:Chequing,Expenses:Shopping:Clothing,80.61,,e13ad5da
+2025-07-24,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,12.28,,8252d863
+2025-07-24,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,107.23,Weekly Groceries,e485f791
+2025-07-25,Starbucks,Assets:Cash:Chequing,Expenses:Food:Coffee,34.86,,bfad64a4
+2025-07-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1313.05,Credit Card Payment,5be50f2e
+2025-07-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,861.85,Credit Card Payment,5a5060a3
+2025-07-27,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,58.49,,4fb0c690
+2025-07-27,Exxon,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,71.76,,7c1ad648
+2025-07-27,Best Buy,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,69.85,,f4b93694
+2025-07-29,Fancy Restaurant,Liabilities:Credit:Visa,Expenses:Food:Dining,28.66,,4f5c6853
+2025-07-29,Gap,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,3.88,,c28f59e7
+2025-07-30,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,54.93,,0693dd67
+2025-07-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,d72343e0
+2025-08-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,7322aba2
+2025-08-01,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,178.09,Weekly Groceries,b80404ac
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,3e663eb0
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,95a61fe1
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,4dc413f2
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,bc22dd2a
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,7d4289b8
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,dd01a632
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5080004
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5080007
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5080008
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5080009
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5080011
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5080012
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5080013
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5080014
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5080015
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5080016
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5080017
+2025-08-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5080018
+2025-08-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5080020
+2025-08-02,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,47.61,,a6803a65
+2025-08-02,Regal,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,21.51,,967bb12a
+2025-08-04,Hulu,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,65.33,,246eba40
+2025-08-04,IKEA,Assets:Cash:Chequing,Expenses:Shopping:Household,44.7,,5145c868
+2025-08-04,Burger Joint,Assets:Cash:Chequing,Expenses:Food:Dining,29,,4a42fa13
+2025-08-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,056743ea
+2025-08-05,IKEA,Liabilities:Credit:Visa,Expenses:Shopping:Household,29.84,,af444478
+2025-08-06,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,6.95,,f9554853
+2025-08-06,Taco Truck,Liabilities:Credit:Visa,Expenses:Food:Dining,52.21,,c7288072
+2025-08-06,City Transit,Liabilities:Credit:Visa,Expenses:Transport:Public,93.01,,19ce61be
+2025-08-08,City Hospital,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,50.17,,647122d8
+2025-08-08,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,188.24,Weekly Groceries,38f1e613
+2025-08-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,63.8,Electric Bill,00360a0b
+2025-08-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,25.49,Water Bill,929ccb14
+2025-08-10,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,35.46,,0adb0f1f
+2025-08-10,Metro,Liabilities:Credit:Visa,Expenses:Transport:Public,40.42,,32a3ac78
+2025-08-12,IKEA,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,66.18,,52782968
+2025-08-12,Hulu,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,78.92,,c70ae398
+2025-08-12,Dr. Smith,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,55.6,,b09a116c
+2025-08-14,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,49.37,,897a8d69
+2025-08-14,Lyft,Liabilities:Credit:Mastercard,Expenses:Transport:Public,91.01,,f231eccb
+2025-08-14,Hulu,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,20.76,,02c6001a
+2025-08-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,29c2c448
+2025-08-15,Barnes & Noble,Liabilities:Credit:Mastercard,Expenses:Education:Books,16.14,,ce847e08
+2025-08-15,Local Cafe,Liabilities:Credit:Visa,Expenses:Food:Coffee,72.42,,8b2972ce
+2025-08-15,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,66.04,,177b13d1
+2025-08-15,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,182.53,Weekly Groceries,503de6a6
+2025-08-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,a620e702
+2025-08-16,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,13.5,,8c86be03
+2025-08-17,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,7.11,,415fe2a0
+2025-08-17,Fancy Restaurant,Liabilities:Credit:Visa,Expenses:Food:Dining,89.38,,b9370e38
+2025-08-18,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,81.28,,79349d3f
+2025-08-20,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,96.18,,a8272ae8
+2025-08-20,Shell,Assets:Cash:Chequing,Expenses:Transport:Gas,48.87,,b0f888c5
+2025-08-20,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,69.99,,52a86332
+2025-08-22,Lyft,Assets:Cash:Chequing,Expenses:Transport:Public,16.76,,2a1c2634
+2025-08-22,IKEA,Assets:Cash:Chequing,Expenses:Shopping:Household,78.63,,f957ef1e
+2025-08-22,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,178,Weekly Groceries,0c41adeb
+2025-08-23,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,37.45,,11b0e094
+2025-08-24,PlayStation,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,93.04,,20a015aa
+2025-08-24,Uniqlo,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,35.58,,bda5d9e0
+2025-08-25,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,66.4,,d43cc995
+2025-08-25,AMC,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,55.81,,8ccb2678
+2025-08-25,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,15.91,,93dae40a
+2025-08-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1443.81,Credit Card Payment,ef8b69c3
+2025-08-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,866.18,Credit Card Payment,30ad36cd
+2025-08-26,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,64.17,,97915ddc
+2025-08-27,Amazon Prime,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,11.24,,62e6cf84
+2025-08-27,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,88.49,,a438000f
+2025-08-27,Nintendo,Assets:Cash:Chequing,Expenses:Entertainment:Games,97.77,,5a56616e
+2025-08-28,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,84.22,,b8e06378
+2025-08-28,University Bookstore,Assets:Cash:Chequing,Expenses:Education:Books,74.57,,8f7a6400
+2025-08-28,Costco,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,71.64,,e15fe9d2
+2025-08-29,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,81.2,,bf7b78ae
+2025-08-29,Nintendo,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,33.6,,89dd8fcc
+2025-08-29,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,176.93,Weekly Groceries,63234941
+2025-08-30,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,12.45,,f33e7829
+2025-08-31,Steam,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,22.79,,fef86bbe
+2025-08-31,AMC,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,75.9,,2f1d253e
+2025-08-31,Dr. Smith,Liabilities:Credit:Visa,Expenses:Health:Doctor,25.39,,cd4031ac
+2025-08-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,fae85388
+2025-09-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,e7919bce
+2025-09-01,Shell,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,69.92,,5948485b
+2025-09-01,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,37.05,,bc9da957
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,f603890a
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,c20e18d9
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,d780ed35
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,10a0ac67
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,5f7f4b36
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,483eab23
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5090004
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5090007
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5090008
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5090009
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5090011
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5090012
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5090013
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5090014
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5090015
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5090016
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5090017
+2025-09-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5090018
+2025-09-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5090020
+2025-09-02,Dental Care,Liabilities:Credit:Visa,Expenses:Health:Doctor,87.31,,3f0cc329
+2025-09-02,Spotify,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,54.79,,1dad218c
+2025-09-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,fc989c65
+2025-09-05,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,126.76,Weekly Groceries,d93a6c81
+2025-09-06,Metro,Liabilities:Credit:Mastercard,Expenses:Transport:Public,18.3,,b180e08b
+2025-09-06,Uniqlo,Assets:Cash:Chequing,Expenses:Shopping:Clothing,99.01,,879d0f51
+2025-09-06,Local Market,Assets:Cash:Chequing,Expenses:Food:Groceries,68.97,,3537337c
+2025-09-08,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,79.43,,37912429
+2025-09-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,62.99,Electric Bill,e8a85d6e
+2025-09-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,24.58,Water Bill,1488b148
+2025-09-10,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,78.7,,1873b7af
+2025-09-10,City Hospital,Assets:Cash:Chequing,Expenses:Health:Doctor,84.46,,24f47247
+2025-09-10,Steam,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,76.25,,4ea609f4
+2025-09-12,Chevron,Liabilities:Credit:Visa,Expenses:Transport:Gas,64.62,,f8d57ca7
+2025-09-12,Gap,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,97.04,,6a732c17
+2025-09-12,Shell,Assets:Cash:Chequing,Expenses:Transport:Gas,50.95,,81c1b097
+2025-09-12,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,70.22,Weekly Groceries,8e7e9449
+2025-09-13,Barnes & Noble,Liabilities:Credit:Mastercard,Expenses:Education:Books,61.99,,80de0b34
+2025-09-14,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,58.84,,2d5f4292
+2025-09-14,Costco Gas,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,13.21,,e66fa8cb
+2025-09-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,35b70786
+2025-09-15,Starbucks,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,33.72,,496ba4ce
+2025-09-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,a68f2285
+2025-09-16,Sushi Bar,Liabilities:Credit:Visa,Expenses:Food:Dining,72.86,,d2df69dc
+2025-09-16,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,22.28,,02c8386e
+2025-09-16,Target,Assets:Cash:Chequing,Expenses:Shopping:Clothing,60.12,,885ba000
+2025-09-17,City Transit,Liabilities:Credit:Mastercard,Expenses:Transport:Public,25.57,,db72ba26
+2025-09-18,Uber,Assets:Cash:Chequing,Expenses:Transport:Public,64.69,,fcd0208f
+2025-09-18,Lyft,Assets:Cash:Chequing,Expenses:Transport:Public,81.38,,ac221c9f
+2025-09-18,Costco Gas,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,53.27,,72e4b60b
+2025-09-19,Netflix,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,18.68,,03fd4219
+2025-09-19,Uniqlo,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,77.16,,2cd08140
+2025-09-19,Starbucks,Assets:Cash:Chequing,Expenses:Food:Coffee,83.27,,efab6200
+2025-09-19,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,160.93,Weekly Groceries,d2aa0145
+2025-09-20,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,84.91,,3b7266e3
+2025-09-21,IKEA,Assets:Cash:Chequing,Expenses:Shopping:Household,58.12,,935a25d2
+2025-09-22,University Bookstore,Assets:Cash:Chequing,Expenses:Education:Books,27.83,,0163919b
+2025-09-22,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,10.76,,fad848e8
+2025-09-22,Starbucks,Liabilities:Credit:Visa,Expenses:Food:Coffee,7.45,,4d25d989
+2025-09-25,City Hospital,Assets:Cash:Chequing,Expenses:Health:Doctor,40.83,,70ff8012
+2025-09-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1688.86,Credit Card Payment,0f4ee465
+2025-09-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,996.67,Credit Card Payment,a46f0862
+2025-09-26,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,178.92,Weekly Groceries,afd4698c
+2025-09-27,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,12.82,,44ce914a
+2025-09-28,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,22.4,,7b2143aa
+2025-09-29,Taco Truck,Liabilities:Credit:Mastercard,Expenses:Food:Dining,59.52,,34e1de33
+2025-09-29,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,82.79,,dfc086e6
+2025-09-29,Exxon,Liabilities:Credit:Visa,Expenses:Transport:Gas,72.37,,c2ba29c0
+2025-09-30,Fancy Restaurant,Assets:Cash:Chequing,Expenses:Food:Dining,34.42,,3b9f50a0
+2025-09-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,b6103871
+2025-10-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,2eb9a9bf
+2025-10-01,Lyft,Liabilities:Credit:Mastercard,Expenses:Transport:Public,53.84,,bab92e3b
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,5ce435f4
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,ad538a11
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,d9779b1a
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,0a40d7d6
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,1aeb31ab
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,a2d13dcb
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5100004
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5100007
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5100008
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5100009
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5100011
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5100012
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5100013
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5100014
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5100015
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5100016
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5100017
+2025-10-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5100018
+2025-10-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5100020
+2025-10-02,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,69.57,,54789e35
+2025-10-02,Amazon,Liabilities:Credit:Mastercard,Expenses:Education:Books,80.52,,543cd29f
+2025-10-02,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,89.25,Weekly Groceries,05d236b0
+2025-10-03,Costco,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,64.03,,b4e4af32
+2025-10-03,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,51.22,,f376dbcb
+2025-10-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,b79075e1
+2025-10-06,Local Cafe,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,23.99,,bfd56b2b
+2025-10-07,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,51.18,,f189350c
+2025-10-07,Uber,Liabilities:Credit:Visa,Expenses:Transport:Public,55.17,,84a1bd23
+2025-10-07,Safeway,Liabilities:Credit:Mastercard,Expenses:Food:Groceries,40.66,,b462b23e
+2025-10-08,Dental Care,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,59.97,,565a744a
+2025-10-08,Amazon,Liabilities:Credit:Mastercard,Expenses:Education:Books,57.54,,0b90283a
+2025-10-08,Hulu,Assets:Cash:Chequing,Expenses:Entertainment:Subscriptions,43.41,,c30eae4e
+2025-10-09,Costco Gas,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,60.64,,f3384e80
+2025-10-09,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,129.22,Weekly Groceries,68b1987b
+2025-10-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,59.06,Electric Bill,85a3ae2e
+2025-10-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,25.37,Water Bill,cf0d589e
+2025-10-10,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,94.36,,bba75bb4
+2025-10-10,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,35.42,,55ae8b54
+2025-10-10,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,76.11,,e02f2f29
+2025-10-11,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,100.47,,2211db5c
+2025-10-11,Sushi Bar,Liabilities:Credit:Visa,Expenses:Food:Dining,13.99,,402cd06c
+2025-10-11,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,5.56,,37bb78ea
+2025-10-12,Best Buy,Assets:Cash:Chequing,Expenses:Shopping:Electronics,27.54,,be3c3220
+2025-10-13,Shell,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,81.12,,2d784793
+2025-10-13,Amazon,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,80.67,,7a9a4ef3
+2025-10-13,Local Cafe,Liabilities:Credit:Visa,Expenses:Food:Coffee,59.84,,1f13fea4
+2025-10-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,e2383d02
+2025-10-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,ea4a0b2b
+2025-10-16,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,127.18,Weekly Groceries,8b15adac
+2025-10-17,Barnes & Noble,Liabilities:Credit:Visa,Expenses:Education:Books,90,,aae1435e
+2025-10-18,Peets,Assets:Cash:Chequing,Expenses:Food:Coffee,5.94,,a99654b2
+2025-10-18,Netflix,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,86.32,,90bcb5c1
+2025-10-18,City Transit,Assets:Cash:Chequing,Expenses:Transport:Public,38.45,,ed2ddc3a
+2025-10-19,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,7.95,,b9bbf79b
+2025-10-20,Uber,Assets:Cash:Chequing,Expenses:Transport:Public,13.07,,a8772aa2
+2025-10-20,City Hospital,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,85.52,,1c53947c
+2025-10-20,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,95.43,,bb094482
+2025-10-20,Transfer to Investment,Assets:Cash:Chequing,Assets:Investments:Retirement,500,Quarterly investment,77d24b8c
+2025-10-21,Shell,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,99.6,,2a9dabaf
+2025-10-21,PlayStation,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,89.65,,716fcae0
+2025-10-21,Dental Care,Liabilities:Credit:Visa,Expenses:Health:Doctor,98.32,,edefeb2d
+2025-10-22,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,5.63,,ae5a83d4
+2025-10-23,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,33.2,,21202a19
+2025-10-23,Taco Truck,Liabilities:Credit:Visa,Expenses:Food:Dining,50.19,,a5beb749
+2025-10-23,Nintendo,Liabilities:Credit:Visa,Expenses:Entertainment:Games,94.54,,80006a60
+2025-10-23,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,194.59,Weekly Groceries,d7d119b0
+2025-10-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1345.12,Credit Card Payment,8a2aee12
+2025-10-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,934.29,Credit Card Payment,17036d65
+2025-10-26,Exxon,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,88.49,,6312fb08
+2025-10-26,Nintendo,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,75.25,,b880df04
+2025-10-26,Hulu,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,24.44,,0591782a
+2025-10-27,Exxon,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,76.66,,ae7ad74c
+2025-10-27,Dr. Smith,Liabilities:Credit:Visa,Expenses:Health:Doctor,64.41,,bd7684b9
+2025-10-27,Netflix,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,72.67,,992c0991
+2025-10-29,Dr. Smith,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,68.33,,6a1d3bf6
+2025-10-30,Nintendo,Assets:Cash:Chequing,Expenses:Entertainment:Games,44.54,,d90c5ec0
+2025-10-30,Spotify,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,68.49,,ee9fd956
+2025-10-30,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,86.95,Weekly Groceries,82221929
+2025-10-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,745e33a5
+2025-11-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,b7beb36d
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,4a01a53d
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,dd7726cc
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,c44aed81
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,407bdee1
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,64b49c1c
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,3fe09faf
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5110004
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5110007
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5110008
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5110009
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5110011
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5110012
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5110013
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5110014
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5110015
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5110016
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5110017
+2025-11-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5110018
+2025-11-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5110020
+2025-11-02,Nintendo,Liabilities:Credit:Visa,Expenses:Entertainment:Games,57.43,,344c191c
+2025-11-03,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,14.79,,fcf1de1b
+2025-11-03,University Bookstore,Assets:Cash:Chequing,Expenses:Education:Books,55.28,,b5fa184c
+2025-11-03,Uber,Liabilities:Credit:Mastercard,Expenses:Transport:Public,8.86,,eb1b5d76
+2025-11-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,a0e2e04a
+2025-11-05,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,15.12,,1c2be266
+2025-11-05,Metro,Liabilities:Credit:Visa,Expenses:Transport:Public,24.02,,94c3b8da
+2025-11-06,Amazon,Liabilities:Credit:Mastercard,Expenses:Education:Books,28.97,,7c458b4b
+2025-11-06,Uniqlo,Assets:Cash:Chequing,Expenses:Shopping:Clothing,32.18,,0d5900a0
+2025-11-07,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,147.66,Weekly Groceries,23b12cba
+2025-11-08,Regal,Assets:Cash:Chequing,Expenses:Entertainment:Movies,81.37,,cb271e80
+2025-11-08,Starbucks,Liabilities:Credit:Visa,Expenses:Food:Coffee,32.87,,e5405c01
+2025-11-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,78.67,Electric Bill,83dde420
+2025-11-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,20.53,Water Bill,f281ddfc
+2025-11-13,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,56.46,,a13641a7
+2025-11-13,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,26.63,,3c4eab06
+2025-11-13,City Hospital,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,15.78,,580728d5
+2025-11-14,Metro,Liabilities:Credit:Visa,Expenses:Transport:Public,21.59,,55a60649
+2025-11-14,Fancy Restaurant,Liabilities:Credit:Visa,Expenses:Food:Dining,96.04,,06680be8
+2025-11-14,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,4.25,,082b4187
+2025-11-14,Whole Foods,Liabilities:Credit:Visa,Expenses:Food:Groceries,74.09,Weekly Groceries,1898eab5
+2025-11-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,0fe9f2e2
+2025-11-15,Barnes & Noble,Liabilities:Credit:Visa,Expenses:Education:Books,88.93,,f95b7e39
+2025-11-15,Spotify,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,96.63,,3ff00acd
+2025-11-15,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,85.05,,ac4a07ba
+2025-11-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,b5263f8c
+2025-11-16,Starbucks,Liabilities:Credit:Visa,Expenses:Food:Coffee,36.17,,01722a28
+2025-11-17,City Hospital,Liabilities:Credit:Visa,Expenses:Health:Doctor,74.94,,3ed9143d
+2025-11-17,Peets,Liabilities:Credit:Visa,Expenses:Food:Coffee,43.64,,99be4596
+2025-11-18,Best Buy,Assets:Cash:Chequing,Expenses:Shopping:Electronics,97.17,,ae5c7355
+2025-11-18,Lyft,Liabilities:Credit:Mastercard,Expenses:Transport:Public,95.2,,4c697aaf
+2025-11-18,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,91.93,,ae7d45a4
+2025-11-20,Barnes & Noble,Liabilities:Credit:Mastercard,Expenses:Education:Books,33.55,,bdea0518
+2025-11-21,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,80.86,Weekly Groceries,a3b14d5d
+2025-11-23,Uniqlo,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,73.39,,6d152755
+2025-11-23,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,46.65,,91ad08c2
+2025-11-23,Local Cafe,Liabilities:Credit:Visa,Expenses:Food:Coffee,30.86,,ebd704ca
+2025-11-24,AMC,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,42.22,,0ca71fb3
+2025-11-25,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,80.51,,7ea54922
+2025-11-25,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,94.16,,54529442
+2025-11-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1521.45,Credit Card Payment,7ce4555c
+2025-11-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,1013.93,Credit Card Payment,91e108f2
+2025-11-26,AMC,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,25.78,,e35ce33c
+2025-11-26,City Hospital,Liabilities:Credit:Visa,Expenses:Health:Doctor,63.67,,25f60eff
+2025-11-26,Burger Joint,Liabilities:Credit:Mastercard,Expenses:Food:Dining,80.61,,9d7be99b
+2025-11-27,Apple Store,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,61.25,,6f748339
+2025-11-27,Target,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,29.85,,695f44c4
+2025-11-27,Macy's,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,43.69,,4a3997bc
+2025-11-28,Safeway,Liabilities:Credit:Visa,Expenses:Food:Groceries,143.02,Weekly Groceries,278c8163
+2025-11-29,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,83.49,,42b83e43
+2025-11-30,Macy's,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,40.25,,d0a73414
+2025-11-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,9766912b
+2025-12-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,c654f9a4
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,e3cdb53d
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,6e6516e2
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,7ebf1ff5
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,2d4d1da2
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,ba497db0
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,b8005ce8
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b5120004
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b5120007
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b5120008
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b5120009
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b5120011
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b5120012
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b5120013
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b5120014
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b5120015
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b5120016
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b5120017
+2025-12-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b5120018
+2025-12-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b5120020
+2025-12-02,Spotify,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,95.4,,cf033269
+2025-12-02,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,91.9,,7f0f5a8c
+2025-12-02,Peets,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,29.31,,b56f0610
+2025-12-04,IKEA,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,100.2,,a985c615
+2025-12-04,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,79.42,Weekly Groceries,3d7beea3
+2025-12-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,ab32adc9
+2025-12-06,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,86.26,,b9468ca3
+2025-12-06,Lyft,Liabilities:Credit:Visa,Expenses:Transport:Public,17.6,,84768de1
+2025-12-06,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,60.37,,3058251b
+2025-12-08,Gap,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,47.39,,c3e5b039
+2025-12-08,Dental Care,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,52.22,,b78aa5e2
+2025-12-08,Uber,Liabilities:Credit:Visa,Expenses:Transport:Public,48.82,,d5620e83
+2025-12-09,Macy's,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,4.36,,c9e3de6e
+2025-12-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,77.66,Electric Bill,e43818bf
+2025-12-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,25.49,Water Bill,5b6b39d7
+2025-12-11,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,76.23,,afbe0944
+2025-12-11,Peets,Liabilities:Credit:Visa,Expenses:Food:Coffee,29.29,,8b140f9c
+2025-12-11,Chevron,Assets:Cash:Chequing,Expenses:Transport:Gas,14.41,,ea8dc219
+2025-12-11,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,137.26,Weekly Groceries,39df99de
+2025-12-13,PlayStation,Liabilities:Credit:Mastercard,Expenses:Entertainment:Games,30.97,,782db5fc
+2025-12-13,Whole Foods,Assets:Cash:Chequing,Expenses:Food:Groceries,43.15,,72e38ea2
+2025-12-13,City Hospital,Assets:Cash:Chequing,Expenses:Health:Doctor,38.16,,33725f86
+2025-12-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,b312377e
+2025-12-15,CVS,Assets:Cash:Chequing,Expenses:Health:Pharmacy,60.21,,e74a680a
+2025-12-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,cd665a3f
+2025-12-16,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,56.93,,ed01e5c7
+2025-12-16,Sushi Bar,Liabilities:Credit:Visa,Expenses:Food:Dining,7.82,,027efb86
+2025-12-16,Gap,Assets:Cash:Chequing,Expenses:Shopping:Clothing,64.64,,a20644d5
+2025-12-17,Exxon,Assets:Cash:Chequing,Expenses:Transport:Gas,54.16,,a1ef047b
+2025-12-18,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,177.64,Weekly Groceries,1072dd57
+2025-12-19,Dr. Smith,Liabilities:Credit:Mastercard,Expenses:Health:Doctor,13.13,,79f20778
+2025-12-19,City Transit,Liabilities:Credit:Mastercard,Expenses:Transport:Public,13.23,,e017c5f0
+2025-12-20,Exxon,Liabilities:Credit:Mastercard,Expenses:Transport:Gas,89.24,,986fecca
+2025-12-20,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,6.63,,56e2362b
+2025-12-20,Uniqlo,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,39.85,,822421a7
+2025-12-21,Macy's,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,62.19,,663ce28b
+2025-12-22,Sushi Bar,Assets:Cash:Chequing,Expenses:Food:Dining,80.53,,be414ece
+2025-12-24,Walgreens,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,78.99,,9a97ce1d
+2025-12-24,Burger Joint,Liabilities:Credit:Visa,Expenses:Food:Dining,17.96,,0d4afa0b
+2025-12-24,Pizza Place,Liabilities:Credit:Mastercard,Expenses:Food:Dining,86.89,,89d6196f
+2025-12-25,AMC,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,63.64,,783c112c
+2025-12-25,Macy's,Liabilities:Credit:Mastercard,Expenses:Shopping:Clothing,90.11,,19b42b30
+2025-12-25,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,77.56,Weekly Groceries,b566ca39
+2025-12-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1213.79,Credit Card Payment,b2af0d26
+2025-12-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,1197.94,Credit Card Payment,cfc71665
+2025-12-26,Target,Liabilities:Credit:Visa,Expenses:Shopping:Household,35.2,,51dd0995
+2025-12-26,Dr. Smith,Liabilities:Credit:Visa,Expenses:Health:Doctor,99.56,,33d70174
+2025-12-27,Chevron,Assets:Cash:Chequing,Expenses:Transport:Gas,75.45,,91a9bd34
+2025-12-28,CVS,Liabilities:Credit:Visa,Expenses:Health:Pharmacy,86.01,,ebcfb33e
+2025-12-28,University Bookstore,Liabilities:Credit:Visa,Expenses:Education:Books,47.74,,3d4df023
+2025-12-29,Nintendo,Liabilities:Credit:Visa,Expenses:Entertainment:Games,51.72,,ed9dc240
+2025-12-29,AMC,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,82.54,,01b0e5e4
+2025-12-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,e37d23cf
+2026-01-01,Tech Corp Inc.,Income:Salary,Assets:Cash:Chequing,5000,Monthly Salary,b27263e5
+2026-01-01,Regal,Liabilities:Credit:Mastercard,Expenses:Entertainment:Movies,92.13,,7687b7e5
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Home:Rent,1210,,49bfce7f
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Food:Groceries,720,,0c0d317d
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Food:Dining,200,,ad14bf65
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Gas,180,,6e2246ec
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Transport:Public,160,,d133fddb
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Subscriptions,140,,e43ff306
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Food:Coffee,150,,b6010004
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Electric,70,,b6010007
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Water,25,,b6010008
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Home:Utilities:Internet,55,,b6010009
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Movies,115,,b6010011
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Entertainment:Games,165,,b6010012
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Clothing,215,,b6010013
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Electronics,140,,b6010014
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Shopping:Household,180,,b6010015
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Health:Pharmacy,240,,b6010016
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Health:Doctor,170,,b6010017
+2026-01-01,Monthly Budget,Budget:Unallocated,Budget:Education:Books,180,,b6010018
+2026-01-01,Retirement Savings,Budget:Unallocated,Budget:Savings:Retirement,385,Retirement contribution,b6010020
+2026-01-02,Costco,Liabilities:Credit:Visa,Expenses:Food:Groceries,100.15,Weekly Groceries,01bbb4b9
+2026-01-03,Apple Store,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,66.04,,9568f54a
+2026-01-03,Steam,Liabilities:Credit:Visa,Expenses:Entertainment:Games,17.24,,57e329f0
+2026-01-04,Netflix,Liabilities:Credit:Mastercard,Expenses:Entertainment:Subscriptions,78.61,,0a998a22
+2026-01-05,Landlord Properties,Assets:Cash:Chequing,Expenses:Home:Rent,1206,Rent Payment,93b53e23
+2026-01-05,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,24.38,,d8adfa93
+2026-01-05,Uber,Liabilities:Credit:Mastercard,Expenses:Transport:Public,40.98,,feeb9a18
+2026-01-05,Sushi Bar,Liabilities:Credit:Visa,Expenses:Food:Dining,8.28,,d2c49840
+2026-01-07,University Bookstore,Liabilities:Credit:Mastercard,Expenses:Education:Books,38.01,,cb5f6f8d
+2026-01-07,Amazon,Assets:Cash:Chequing,Expenses:Shopping:Electronics,33.37,,23322ea2
+2026-01-07,Best Buy,Liabilities:Credit:Mastercard,Expenses:Shopping:Electronics,74.28,,98904bb3
+2026-01-08,Pizza Place,Liabilities:Credit:Visa,Expenses:Food:Dining,4.11,,329fd658
+2026-01-09,Regal,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,43.74,,03945c02
+2026-01-09,IKEA,Liabilities:Credit:Visa,Expenses:Shopping:Household,35.52,,7877342f
+2026-01-09,Chevron,Liabilities:Credit:Visa,Expenses:Transport:Gas,41.08,,28e85e15
+2026-01-09,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,177.68,Weekly Groceries,8fe8dae1
+2026-01-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Electric,67.55,Electric Bill,d3341a09
+2026-01-10,City Utilities,Assets:Cash:Chequing,Expenses:Home:Utilities:Water,23.74,Water Bill,57fed08c
+2026-01-10,AMC,Liabilities:Credit:Visa,Expenses:Entertainment:Movies,11.58,,4bd4e972
+2026-01-10,Local Cafe,Assets:Cash:Chequing,Expenses:Food:Coffee,50.99,,e4d40c7b
+2026-01-10,Nintendo,Liabilities:Credit:Visa,Expenses:Entertainment:Games,71.57,,6d53bd6e
+2026-01-11,Peets,Liabilities:Credit:Visa,Expenses:Food:Coffee,93.48,,1487296e
+2026-01-11,Barnes & Noble,Liabilities:Credit:Mastercard,Expenses:Education:Books,10.26,,7f11581d
+2026-01-12,Uber,Liabilities:Credit:Mastercard,Expenses:Transport:Public,7.45,,92591b46
+2026-01-12,Amazon,Liabilities:Credit:Visa,Expenses:Education:Books,49.78,,eaa7aa02
+2026-01-13,Taco Truck,Liabilities:Credit:Visa,Expenses:Food:Dining,71.45,,0f4b2c14
+2026-01-13,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,72.92,,8d6ddd8e
+2026-01-14,Pizza Place,Liabilities:Credit:Mastercard,Expenses:Food:Dining,22.89,,45d27fb6
+2026-01-15,Comcast,Assets:Cash:Chequing,Expenses:Home:Utilities:Internet,53.59,Internet,27600a0e
+2026-01-15,Fancy Restaurant,Liabilities:Credit:Mastercard,Expenses:Food:Dining,47.64,,80c2d023
+2026-01-15,Transfer to Savings,Assets:Cash:Chequing,Assets:Cash:Savings,200,Monthly savings,731a3164
+2026-01-16,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,146.32,Weekly Groceries,e1c965ba
+2026-01-18,Starbucks,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,49.52,,33d0163d
+2026-01-18,Fancy Restaurant,Assets:Cash:Chequing,Expenses:Food:Dining,83.03,,e64c8587
+2026-01-18,PlayStation,Liabilities:Credit:Visa,Expenses:Entertainment:Games,64.59,,be005c8f
+2026-01-19,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,3.42,,9934b9ee
+2026-01-20,Transfer to Investment,Assets:Cash:Chequing,Assets:Investments:Retirement,500,Quarterly investment,4574e6cf
+2026-01-21,Starbucks,Liabilities:Credit:Mastercard,Expenses:Food:Coffee,94.34,,b6b07790
+2026-01-21,Walgreens,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,87.48,,fb35e077
+2026-01-21,Home Depot,Liabilities:Credit:Mastercard,Expenses:Shopping:Household,87.64,,ef75aeca
+2026-01-22,CVS,Liabilities:Credit:Mastercard,Expenses:Health:Pharmacy,19.98,,37572c1f
+2026-01-22,Spotify,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,56.43,,580776e5
+2026-01-23,Dr. Smith,Assets:Cash:Chequing,Expenses:Health:Doctor,43.69,,3d6ce97a
+2026-01-23,Local Market,Assets:Cash:Chequing,Expenses:Food:Groceries,88.17,,50a8b2fd
+2026-01-23,Trader Joes,Liabilities:Credit:Visa,Expenses:Food:Groceries,83.98,Weekly Groceries,c7a75fd4
+2026-01-25,Fancy Restaurant,Liabilities:Credit:Mastercard,Expenses:Food:Dining,68.76,,cbaf0a88
+2026-01-25,Walgreens,Assets:Cash:Chequing,Expenses:Health:Pharmacy,53.83,,1410d1e0
+2026-01-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Visa,1642.08,Credit Card Payment,2d6534de
+2026-01-25,Payment,Assets:Cash:Chequing,Liabilities:Credit:Mastercard,705.83,Credit Card Payment,d982fda0
+2026-01-26,Best Buy,Liabilities:Credit:Visa,Expenses:Shopping:Electronics,5.71,,92335160
+2026-01-27,Sushi Bar,Liabilities:Credit:Visa,Expenses:Food:Dining,76.51,,ae4fff20
+2026-01-28,Amazon Prime,Liabilities:Credit:Visa,Expenses:Entertainment:Subscriptions,18.75,,53898acc
+2026-01-28,Hulu,Assets:Cash:Chequing,Expenses:Entertainment:Movies,59.87,,50bb2ec0
+2026-01-29,Home Depot,Liabilities:Credit:Visa,Expenses:Shopping:Household,97.24,,d4f09d4f
+2026-01-30,Local Market,Liabilities:Credit:Visa,Expenses:Food:Groceries,171.63,Weekly Groceries,96059ed7
+2026-01-31,Uniqlo,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,77.1,,daaeb7b1
+2026-01-31,Gap,Liabilities:Credit:Visa,Expenses:Shopping:Clothing,88.11,,6b5f777a
+2026-01-31,Amazon,Liabilities:Credit:Mastercard,Expenses:Education:Books,57.49,,4fb2f5c7
+2026-01-01,Emergency Fund,Budget:Unallocated,Budget:Savings:Emergency,300,Emergency fund contribution,4ad20c2e
